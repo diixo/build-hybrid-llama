@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_path.py::test_question_path_is_checked_at_the_answer_slot",
     "tests/test_audit_binding.py::test_pair_decomposition_and_strict_query_switch",
     "tests/test_binding_schedule.py::test_cycle_and_common_holdout_are_balanced",
     "tests/test_binding.py::test_binding_splits_isolate_roles_and_balance_keys",
