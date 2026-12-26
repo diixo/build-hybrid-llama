@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "template",
+  "experiment": "E0",
+  "id": null,
+  "comparison_id": null,
+  "branch": null,
+  "model": {
+    "git_sha": null,
+    "initialization": "from_scratch",
+    "parameters": null,
+    "checkpoint_sha256": null,
+    "tokenizer_sha256": null,
+    "config_sha256": null,
+    "objective": "masked_diffusion",
+    "logit_shift": 0,
+    "attention": "bidirectional",
+    "mask_id": null,
+    "pad_id": null,
+    "eos_id": null,
+    "allowed_tokens_sha256": null
+  },
+  "data": {
+    "revision": null,
+    "split_sha256": null,
+    "example_order_sha256": null,
+    "task": null,
+    "prompt_template_sha256": null,
+    "capacity": 8,
+    "group_key": "group",
+    "eval_n": null
+  },
+  "training": {
+    "seed": 17,
+    "data_seed": 17,
+    "precision": "fp32",
+    "epsilon": 0.001,
+    "optimizer": "AdamW",
+    "learning_rate": null,
+    "world_size": 1,
+    "accumulation": 1,
+    "steps_completed": null,
+    "examples": null,
+    "tokens_valid": null,
+    "tokens_eligible": null,
+    "tokens_hidden": null,
+    "targets_content": null,
+    "targets_eos": null,
+    "training_seconds": null
+  },
+  "decode": {
+    "policy": "ancestral",
+    "requested_steps": 8,
+    "temperature": 1,
+    "seed": 101,
+    "cache": "off",
+    "batch_size": 1
+  },
+  "environment": {
+    "python": null,
+    "torch": null,
+    "accelerator": null,
+    "device_count": null,
+    "driver": null,
+    "cuda": null,
+    "attention_backend": null
+  },
+  "metrics": {
+    "weighted_ce": null,
+    "ar_nll": null,
+    "exact_match": null,
+    "f1": null,
+    "valid_json": null,
+    "memory_pair_accuracy": null,
+    "truncation_rate": null,
+    "empty_rate": null,
+    "mean_nfe": null,
+    "ttft_stable_ms_p50": null,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "visible_tokens_per_second": null,
+    "peak_memory_bytes": null,
+    "ci95_paired": null
+  },
+  "checks": {
+    "train_split_isolated": null,
+    "no_prompt_leakage": null,
+    "remaining_masks": null,
+    "regression_passed": null
+  },
+  "notes": []
+}

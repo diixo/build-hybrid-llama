@@ -1,4 +1,11 @@
-# build-hybrid-llama
+# Masked Diffusion Transformer
+
+This branch develops a text Transformer that learns to reconstruct masked tokens from scratch.
+The original autoregressive GPT-R is the control. See the [development log](docs/gptr-diffusion/STATUS.md)
+and [experiment protocol](docs/gptr-diffusion/EXPERIMENTS.md).
+
+## Original GPT-R training
+
 * [modeling_gptr.py](modeling_gptr.py) - implementation of GPT-R model
 * run `wikipedia.py` to download and prepare the wikipedia dataset
 * run `main_ddp.py` for a distributed data parallel (DDP) pre-training loop across multiple GPUs

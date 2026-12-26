@@ -1,0 +1,44 @@
+{
+  "sdlc": {
+    "sha": "7b3a1b7f0b6a38aea18153c11660f08dce246d6e",
+    "lf_sha256": {
+      "AGENT_GUIDE.md": "31429fd8b1a85e4b2e6d93e4e60a9cde588a58d021b5fc8ab306719a422558b6",
+      "AGENTS.md": "2f6bbe0b221edadd83d00a5da9a35f1aa513e950655f3a161f6d38be18826eae",
+      "CLAUDE.md": "18c2f65e2f388770c16895efefe65f7b385740005ec1d7ab85b91934af54c73e",
+      ".codex/config.toml": "6762f599e8c3c1d2c77571515af8477bc752010f702ce0f38705b1f00c99d7bf",
+      ".github/pull_request_template.md": "46d511fb0c386c695c134b47dafe89dda4afda989253ee8852cb10912b4e2c5e",
+      "docs/adr/0000-template.md": "99e0a98c83e57fc8e6ec6b95e2879060a5270724759106fa07f231e35d238b9c",
+      "tests/test_guard_dangerous_command.py": "c294e06e8a6de5ef2652c206ea412efd8c8f143306e03ff5d404d938e77dcaf1",
+      "tools/ci-annotate.sh": "9f3190876292e43c6b984d12d84166005440e471dbf5b24e2d2ff3ff2b334cdc",
+      ".github/workflows/ci.yml": "a73430c468a49f7de2b75b21357d54598bcddfa803f92e555158b4b71ff135c4",
+      ".agents/skills/plan/SKILL.md": "7985ca3149901cc7f01515f93928fbaefaf0cd5460e801f869f64e93531f7b2b",
+      ".agents/skills/quality-gate/SKILL.md": "380da1e520aa5a92b91b0240e28ab0b37d69b4480931d20f79434e37156346d7",
+      ".agents/skills/reviewer/SKILL.md": "01262ef8e3f8c982e988ce3317d6f22b4aca2c328d50adaba9643774a736b392",
+      ".claude/agents/reviewer.md": "50d5e76587173c3558ef9639d3d1ca455521db8b4df9a7a1acb198e9b496ff21",
+      ".claude/hooks/guard_dangerous_command.py": "8e41de7c1b60e3fddec08a0a40332073dbc7608a60a1f69b8b6919e6f0470084",
+      ".claude/settings.json": "14d9b7cb665b00ae07860b16709ec633dd187d8b32859b535555838246dea8c6",
+      ".claude/skills/plan/SKILL.md": "0d50ff107c4eff61df80f6dd3327b5403863cc086c6c62c831eb829f0cff44ac",
+      ".claude/skills/quality-gate/SKILL.md": "ca35d089136ca19486bbd84f278099fce9318fc7e8d1d7dc3f08aa2e94249d99"
+    }
+  },
+  "build-hybrid-llama": {
+    "sha": "b01cb954601601c4840ed362fec2c0e7f8dd71d0",
+    "lf_sha256": {
+      "modeling_gptr.py": "9c684e60909df1304c2bbdc9264342fb9f05a80290c1ddcae4700e4139e81765",
+      "auto_config.py": "ba420842de4225e51ff7cacae6a873f7612fee4d2f6a90f3a10ad69a39e2296a",
+      "main.py": "5c5de18a816e1af4f8e41bdb240eff707ea3a1a204a3e0247ab7bcc5b53c0c79",
+      "main_ddp.py": "2efad8ab4813cb4ec32c122a07a53c883e10cbed702f97a4d51632014b2a6ddd",
+      "dataloader.py": "5cd072c7f717de8cd91c84534227208217e0865c8e1a322f5a1f86cef2b60cc3",
+      "train_open_orca.py": "54633662a3aaa6c13031f55149706a8071d71d96e5b4af1375771e5e3f93fa52",
+      "warmup_train.py": "b163e53bde35770fb1af6b5cac2c1e2eec7e68709b2e838bf255d9fcce147be4",
+      "requirements.txt": "650d7d4958fb87fc9b92afd29acf16c9ff906f92343f571e1c94ffac3ca86d83",
+      "tests/test_save_model_config.py": "a4ade1574363463174cf815cf3a675399f84f97537a4672bf1789ef4a7dbd1c5",
+      "data/gpt-noomo-32k/vocab.json": "9fdee466668bb95a30fa45cec929ba89f8aabb855b0b06f2c84b99065c7a62ff",
+      "data/gpt-noomo-32k/added_tokens.json": "895d1bc74cda1d2b8e0e9f2ddd6de7ce76ecca715634b365a50a3cb4271bfd8d",
+      "compare_llama.py": "667a562d2e45f5fd368e29582136eda4b7a535eb3a97d409e279a74601fe4540",
+      "utils.py": "0a69e695f8f73e672aa7676ff9d24e7532dfb437fb2c320788f0f7f09f9fd592",
+      "data/dataset.txt": "b10cf68f0641532a49b8254387fadae520a92bec4415bfb0acb2807a4f5635cc",
+      "requirements.lock.txt": "ad29600aac26e3f5d865e51eebb3e87627dfddbe999340a622b33bec3fe2c5c9"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{"id":"t1","group":"m1","task":"memory","memory":"Код коробки — 4.","user":"Какой код у коробки? Ответь одной цифрой.","answer":"4"}
+{"id":"t2","group":"m1","task":"memory","memory":"Код коробки — 7.","user":"Какой код у коробки? Ответь одной цифрой.","answer":"7"}
+{"id":"t3","group":"m2","task":"memory","memory":"Ключ в ящике A.","user":"В каком ящике ключ? Ответь буквой.","answer":"A"}
+{"id":"t4","group":"m2","task":"memory","memory":"Ключ в ящике B.","user":"В каком ящике ключ? Ответь буквой.","answer":"B"}
+{"id":"t5","group":"qa1","task":"qa","memory":"","user":"Два плюс три. Ответь цифрой.","answer":"5"}
+{"id":"t6","group":"qa2","task":"qa","memory":"","user":"Четыре плюс два. Ответь цифрой.","answer":"6"}
+{"id":"t7","group":"ner1","task":"ner","memory":"","user":"Извлеки город в JSON. Лена приехала в Киев.","answer":"{\"city\":\"Киев\"}"}
+{"id":"t8","group":"srl1","task":"srl","memory":"","user":"Укажи агента и объект в JSON. Ира открыла дверь.","answer":"{\"agent\":\"Ира\",\"object\":\"дверь\"}"}

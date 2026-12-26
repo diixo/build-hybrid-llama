@@ -1,0 +1,329 @@
+{
+  "search": [
+    {
+      "key": "Q1",
+      "query": "(ti:\"diffusion language\" OR ti:\"language diffusion\" OR ti:\"diffusion LLM\" OR ti:\"diffusion large language\" OR ti:\"masked diffusion\" OR ti:\"text diffusion\" OR ti:\"diffusion for text\" OR ti:\"discrete diffusion\" OR ti:\"block diffusion\" OR ti:\"diffusion transformer\" OR ti:\"autoregressive to diffusion\") AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:54:24.434046+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 2207,
+          "sha256": "2717a91cf7e91c9c75eb7e7799f73d82a56da05c69333823ea9656a50f551cb0",
+          "file": "Q1_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 2207,
+          "sha256": "45e84856dc01146b12a9e101bab4260825b81fa8531400f00aa0137c88af9093",
+          "file": "Q1_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 400,
+          "reported": 2207,
+          "sha256": "9470d91cf8b181be56e0a1b98bc319e0ff18c421305f7de05b6d8bb501c3baa4",
+          "file": "Q1_2026-12-25_400_800.xml"
+        },
+        {
+          "start": 1200,
+          "size": 400,
+          "reported": 2207,
+          "sha256": "ad1e86eed06b4c1d3f752ae936d21b56d08dfce1e241bb760a9fe4c86b490056",
+          "file": "Q1_2026-12-25_400_1200.xml"
+        },
+        {
+          "start": 1600,
+          "size": 400,
+          "reported": 2207,
+          "sha256": "5b69ca2d4db9238442b5a65be15ee905e4e0f3ae0665d77fc8a448a86bdf71b5",
+          "file": "Q1_2026-12-25_400_1600.xml"
+        },
+        {
+          "start": 2000,
+          "size": 207,
+          "reported": 2207,
+          "sha256": "2ce4d03487fe5604730a94096eeee77d65833ae067f17b4917be02cbf2b8a7e7",
+          "file": "Q1_2026-12-25_400_2000.xml"
+        }
+      ],
+      "unique": 2207,
+      "complete": true
+    },
+    {
+      "key": "Q2",
+      "query": "(abs:\"diffusion language model\" OR abs:\"diffusion large language model\" OR abs:\"language diffusion model\" OR abs:\"diffusion LLM\" OR abs:\"masked diffusion language\" OR abs:\"diffusion-based language model\" OR abs:\"block diffusion language\" OR abs:\"text diffusion model\" OR ti:\"dLLM\" OR ti:\"LLaDA\") AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:54:56.735436+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 1005,
+          "sha256": "12f315c3cdd7eb9ac5c6199b1321bbf77dc65550a82a8b66285b11d22e6b47d0",
+          "file": "Q2_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 1005,
+          "sha256": "45e1e27abc2a489bb7bb2ca7d2ca9b2e1ed273942fa45e4f02733a209b208618",
+          "file": "Q2_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 205,
+          "reported": 1005,
+          "sha256": "1d8aaadf403cea4512c43190f38f1be64ae6f9c3db1c648bca654814ad494cb7",
+          "file": "Q2_2026-12-25_400_800.xml"
+        }
+      ],
+      "unique": 1005,
+      "complete": true
+    },
+    {
+      "key": "Q3",
+      "query": "((ti:diffusion OR ti:denoising) AND (ti:\"text generation\" OR ti:\"generating text\" OR ti:\"text modeling\" OR ti:\"language modeling\" OR ti:\"language modelling\" OR ti:\"sequence to sequence\" OR ti:\"non autoregressive\" OR ti:\"token generation\" OR ti:\"autoregressive models\" OR ti:\"machine translation\" OR ti:\"code generation\" OR ti:\"text infilling\" OR ti:\"categorical data\" OR ti:\"discrete spaces\")) AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:55:26.957696+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 928,
+          "sha256": "21bcc7a18088593633a09db5509301563af59e116225ff7c72f1742499f5a596",
+          "file": "Q3_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 928,
+          "sha256": "980cba617b04082aa5afecdff8eda28a4a63741d26da9e0491a1e88a9922cb81",
+          "file": "Q3_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 128,
+          "reported": 928,
+          "sha256": "d62874b39f28a9a3cfd4f337855684d2833d35a7d592c734cb79435d107980e9",
+          "file": "Q3_2026-12-25_400_800.xml"
+        }
+      ],
+      "unique": 928,
+      "complete": true
+    },
+    {
+      "key": "Q4",
+      "query": "(abs:\"diffusion transformer\" OR ti:\"diffusion transformers\" OR ti:\"diffusion-transformer\") AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:56:27.070568+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 2176,
+          "sha256": "aab8821bd401c979a3f48444046e8dbbd5ea9d90f8c2d42b659bb7ab8f9aa0c7",
+          "file": "Q4_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 2176,
+          "sha256": "3b67db46e005cc882c7be771a8e9d62cde9628535a712ca9744ccdd71e4b4a67",
+          "file": "Q4_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 400,
+          "reported": 2176,
+          "sha256": "7c7c4b530be3bab45e54fd5f55d62941c39126e6404fe6424e5c07493b88f389",
+          "file": "Q4_2026-12-25_400_800.xml"
+        },
+        {
+          "start": 1200,
+          "size": 400,
+          "reported": 2176,
+          "sha256": "c5aa54d28e47fbad2ce9c0d0397bccb22eede21c81cf4af12d67483142dcd1c8",
+          "file": "Q4_2026-12-25_400_1200.xml"
+        },
+        {
+          "start": 1600,
+          "size": 400,
+          "reported": 2176,
+          "sha256": "fd5b0fd4b8b7f24d3a6a0e16c80195978c26b67ea22b6eae3b7124081e812533",
+          "file": "Q4_2026-12-25_400_1600.xml"
+        },
+        {
+          "start": 2000,
+          "size": 176,
+          "reported": 2176,
+          "sha256": "a1ec123d1bc5ca1229260f6261f092275229bccb899c60af07a11858f79bd31a",
+          "file": "Q4_2026-12-25_400_2000.xml"
+        }
+      ],
+      "unique": 2176,
+      "complete": true
+    },
+    {
+      "key": "Q5",
+      "query": "((abs:\"discrete diffusion\" OR abs:\"masked diffusion\" OR abs:\"block diffusion\" OR abs:\"absorbing diffusion\" OR abs:\"categorical diffusion\" OR abs:\"mask diffusion\" OR abs:\"uniform-state diffusion\") AND (cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.AI OR cat:cs.IT OR cat:math.PR)) AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:56:54.890245+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 989,
+          "sha256": "a696ef7e9a175d4030cdfaa90574cf8415046896c1aeb134c13595c32c1f9272",
+          "file": "Q5_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 989,
+          "sha256": "e9dd81667557b89125495e0a0d035b97f9a342e456325b803cce1467dbb31245",
+          "file": "Q5_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 189,
+          "reported": 989,
+          "sha256": "2351b416753d9338754b2afb376e2242d704b7ccbe4d9c76675b575be6fb7e7f",
+          "file": "Q5_2026-12-25_400_800.xml"
+        }
+      ],
+      "unique": 989,
+      "complete": true
+    },
+    {
+      "key": "Q6",
+      "query": "((ti:diffusion OR ti:diffusive OR ti:diffusing) AND (cat:cs.CL OR abs:\"non-autoregressive text\" OR abs:\"text generation\" OR abs:\"language modeling\" OR abs:\"autoregressive language models\" OR abs:\"discrete tokens\")) AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:57:41.406656+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 400,
+          "reported": 2077,
+          "sha256": "f05e665788b5afa7f8f4fe16b80645fc2494e48750606275e78555360b79d2ed",
+          "file": "Q6_2026-12-25_400_0.xml"
+        },
+        {
+          "start": 400,
+          "size": 400,
+          "reported": 2077,
+          "sha256": "1a6fe7f233f6ded2bfedd86d9d30050fa981c3df64beeae7f539e39d6f3b3a91",
+          "file": "Q6_2026-12-25_400_400.xml"
+        },
+        {
+          "start": 800,
+          "size": 400,
+          "reported": 2077,
+          "sha256": "6c69831eaa6913735173873d3479970a01c3c5c022a977540a4220677f77611c",
+          "file": "Q6_2026-12-25_400_800.xml"
+        },
+        {
+          "start": 1200,
+          "size": 400,
+          "reported": 2077,
+          "sha256": "8a2450649e1367a4eb6b4bc9688838db071a5667062778d26e7e21c1a981d025",
+          "file": "Q6_2026-12-25_400_1200.xml"
+        },
+        {
+          "start": 1600,
+          "size": 400,
+          "reported": 2077,
+          "sha256": "6cc202faf7a88f13ccef938bb431f365534337aafd78647db28512be0930e7a0",
+          "file": "Q6_2026-12-25_400_1600.xml"
+        },
+        {
+          "start": 2000,
+          "size": 77,
+          "reported": 2077,
+          "sha256": "c086e9801f46ad3b840625e0679d17239a1968928005f13acc92b082668aeeac",
+          "file": "Q6_2026-12-25_400_2000.xml"
+        }
+      ],
+      "unique": 2077,
+      "complete": true
+    },
+    {
+      "key": "Q7",
+      "query": "((ti:DiT OR ti:DiTs OR ti:\"transformer diffusion\" OR ti:\"diffusion with transformers\" OR ti:\"diffusion models with transformers\") AND (abs:diffusion OR ti:diffusion)) AND submittedDate:[201501010000 TO 202612252359]",
+      "cutoff": "2026-12-25",
+      "sort": "submittedDate ascending",
+      "page_size": 400,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "time": "2026-12-25T16:57:48.786898+00:00",
+      "pages": [
+        {
+          "start": 0,
+          "size": 165,
+          "reported": 165,
+          "sha256": "669fe0c0b3b22a0f6f3c987a11ae6375b16fb553d860c4726e8b67daccd915f8",
+          "file": "Q7_2026-12-25_400_0.xml"
+        }
+      ],
+      "unique": 165,
+      "complete": true
+    }
+  ],
+  "id_list": [
+    {
+      "ids": [
+        "1503.03585",
+        "1706.03762",
+        "1810.04805",
+        "1901.02860",
+        "1904.09324",
+        "1907.05600",
+        "2002.05202",
+        "2006.11239",
+        "2010.02502",
+        "2011.13456",
+        "2104.09864",
+        "2106.09685",
+        "2112.10752",
+        "2202.04200",
+        "2205.14987",
+        "2208.00638",
+        "2209.03003",
+        "2302.13971",
+        "2304.12519",
+        "2306.08456",
+        "2310.09930",
+        "2312.07066",
+        "2406.01572",
+        "2505.20147",
+        "2509.06040",
+        "2509.25681",
+        "2511.01718",
+        "2512.17065"
+      ],
+      "sha256": "7e3b50855f812647c4d6e370ff61ea2854258217514ae46dba06e2bddcfd22fb",
+      "file": "extra.xml",
+      "request": "https://export.arxiv.org/api/query?id_list=1503.03585%2C1706.03762%2C1810.04805%2C1901.02860%2C1904.09324%2C1907.05600%2C2002.05202%2C2006.11239%2C2010.02502%2C2011.13456%2C2104.09864%2C2106.09685%2C2112.10752%2C2202.04200%2C2205.14987%2C2208.00638%2C2209.03003%2C2302.13971%2C2304.12519%2C2306.08456%2C2310.09930%2C2312.07066%2C2406.01572%2C2505.20147%2C2509.06040%2C2509.25681%2C2511.01718%2C2512.17065&max_results=28"
+    }
+  ],
+  "seeds_sha256": "b2532959dc3eab5602c81f6100713935ddc3a2765fadb8f2c31cefe7d5f36afe"
+}

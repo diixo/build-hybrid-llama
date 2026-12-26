@@ -1,0 +1,27 @@
+{
+  "cutoff": "2026-12-25",
+  "queries": {
+    "Q1": 2207,
+    "Q2": 1005,
+    "Q3": 928,
+    "Q4": 2176,
+    "Q5": 989,
+    "Q6": 2077,
+    "Q7": 165
+  },
+  "raw": 9547,
+  "query_union": 5036,
+  "supplement": 28,
+  "index": 5064,
+  "survey": 550,
+  "queues": {
+    "core": 92,
+    "other": 212,
+    "discrete": 441,
+    "language": 2357,
+    "dit": 1962
+  },
+  "candidate_pairs": 1053,
+  "candidate_papers": 1051,
+  "candidate_repositories": 1035
+}
