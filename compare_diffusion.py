@@ -1,4 +1,4 @@
-"""Compare four independently trained text Transformers on the four E0 memory prompts."""
+"""Compare text Transformers on four synthetic or eight locally tokenized E0 examples."""
 import argparse
 import json
 from time import perf_counter
@@ -174,14 +174,35 @@ def compare(models=tuple(MODELS), *, steps=100, replicas=1, seed=17, decode_step
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", nargs="+", choices=MODELS, default=list(MODELS))
+    parser.add_argument("--dataset", choices=("toy4", "toy8"), default="toy4")
+    parser.add_argument("--models", nargs="+", choices=MODELS)
     parser.add_argument("--steps", type=int, default=100)
-    parser.add_argument("--replicas", type=int, default=1, help="Copies of each training example per update")
-    parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--replicas", type=int, default=1, help="Copies per toy4 example per update")
+    seed_args = parser.add_mutually_exclusive_group()
+    seed_args.add_argument("--seed", type=int, default=17)
+    seed_args.add_argument("--seeds", nargs="+", type=int, help="List of toy8 training seeds")
     parser.add_argument("--decode-steps", type=int, default=8, help="Only for diffusion models")
+    parser.add_argument("--microbatch-size", type=int, help="toy8 examples per forward, default 4")
+    parser.add_argument("--save", help="New toy8 checkpoint file for a single run")
+    parser.add_argument("--resume", help="Continue a toy8 run up to --steps total updates")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    print(json.dumps(compare(**vars(args)), indent=2, allow_nan=False))
+    if args.dataset == "toy8":
+        from diffusion.real import MODELS as real_models, compare_toy8
+
+        if args.replicas != 1:
+            parser.error("--replicas is only supported for toy4")
+        report = compare_toy8(
+            args.models or real_models, steps=args.steps, seeds=args.seeds or [args.seed],
+            microbatch_size=4 if args.microbatch_size is None else args.microbatch_size,
+            decode_steps=args.decode_steps, save=args.save, resume=args.resume,
+        )
+    else:
+        if args.seeds or args.save or args.resume or args.microbatch_size is not None:
+            parser.error("--seeds, --save, --resume and --microbatch-size require --dataset toy8")
+        report = compare(args.models or tuple(MODELS), steps=args.steps, seed=args.seed,
+                         replicas=args.replicas, decode_steps=args.decode_steps)
+    print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

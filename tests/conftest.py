@@ -4,6 +4,8 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_sft.py::test_noomo_all_eight_preserve_role_boundary_and_json",
+    "tests/test_training.py::test_toy8_cli_uses_the_full_vocabulary_and_all_examples",
     "tests/test_uniform.py::test_gidd_loss_matches_scalar_including_unchanged_tokens",
     "tests/test_compare_diffusion.py::test_e0_comparison_cli_outputs_four_independent_runs",
     "tests/test_diffusion_batch.py::test_e0_memorizes_four_pairs_and_can_resume",
