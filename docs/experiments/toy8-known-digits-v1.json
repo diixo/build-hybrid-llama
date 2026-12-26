@@ -1,0 +1,7 @@
+{
+  "id": "known_digits",
+  "factor": "arithmetic_answers",
+  "m1": ["5", "6"],
+  "answer_sources": ["t5", "t6"],
+  "base_sha256": "deeb9274bfbefa9480389e033f85f0d0b6ac0f495b078dc2a4544873b47499a9"
+}
