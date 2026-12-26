@@ -76,14 +76,17 @@ def summarize(trials):
     return summary
 
 
-def _load_or_train(path, model, groups, allowed, seed, steps, train_missing, *, noise_pairs=()):
+def _load_or_train(path, model, groups, allowed, seed, steps, train_missing, *,
+                   noise_pairs=(), uniform_loss="gidd"):
     """Always evaluate the serialized checkpoint, including on the first run."""
     if train_missing and not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         train(model, groups, allowed, steps=steps, seed=seed,
-              microbatch_size=MICROBATCH_SIZE, save=path, noise_pairs=noise_pairs)
+              microbatch_size=MICROBATCH_SIZE, save=path, noise_pairs=noise_pairs,
+              uniform_loss=uniform_loss)
     state = torch.load(path, map_location="cpu", weights_only=True)
-    setup = _setup(model, groups, allowed, seed, MICROBATCH_SIZE, noise_pairs=noise_pairs)
+    setup = _setup(model, groups, allowed, seed, MICROBATCH_SIZE,
+                   noise_pairs=noise_pairs, uniform_loss=uniform_loss)
     if state["setup"] != setup:
         raise ValueError(f"Training settings differ for {path.name}")
     if state["step"] != steps:

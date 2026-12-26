@@ -66,8 +66,13 @@ def summarize_noise(trials):
     return summary
 
 
-def compare_noise(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
-                  decode_seeds=DECODE_SEEDS, train_missing=False):
+def compare_noise(checkpoint_dir=CHECKPOINTS, **options):
+    """Vary only the coupling of the Uniform noise in memory pairs."""
+    return _compare_memory(checkpoint_dir, vary_loss=False, **options)
+
+
+def _compare_memory(checkpoint_dir, *, vary_loss, steps=500, seeds=SEEDS,
+                    decode_seeds=DECODE_SEEDS, train_missing=False):
     """Keep the original prompt, sampler, initialization and draw budget in both arms."""
     _validate_run(steps, seeds, decode_seeds)
     rows = _rows()
@@ -77,19 +82,28 @@ def compare_noise(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
     groups = toy_groups(tokenizer, memory_order="memory_first")
     exchanged = exchanged_groups(groups, pairs)
     runs = []
-    totals = {"independent": [], "shared": []}
+    if vary_loss:
+        factor = "uniform_loss"
+        variants = (("gidd", "memory_first", (), "gidd"), ("ce", "denoise_ce", (), "ce"))
+    else:
+        factor = "noise"
+        variants = (("independent", "memory_first", (), "gidd"), ("shared", "paired_noise", pairs, "gidd"))
+    totals = {mode: [] for mode, *_ in variants}
     for seed in seeds:
         signature = None
         windows = {}
-        for mode, name, links in (("independent", "memory_first", ()), ("shared", "paired_noise", pairs)):
+        for mode, name, links, objective in variants:
             model = _build("uniform_diffusion", tokenizer, allowed, seed)
             initial = weight_digest(model)
             path = Path(checkpoint_dir) / f"{name}-{seed}.pt"
             changed, rng = _load_or_train(path, model, groups, allowed, seed, steps, train_missing,
-                                          noise_pairs=links)
-            if signature is not None and signature != (initial, rng):
-                raise RuntimeError("Different initialization or training random streams")
-            signature = initial, rng
+                                          noise_pairs=links, uniform_loss=objective)
+            # Shared draws can change the number of actual replacements. A change
+            # of loss alone must preserve it as well as the full draw budget.
+            current = initial, rng, changed if vary_loss else None
+            if signature is not None and signature != current:
+                raise RuntimeError("Different initialization, random streams or replacement counts")
+            signature = current
             frozen = weight_digest(model)
             trials = []
             for decode_seed in decode_seeds:
@@ -105,12 +119,17 @@ def compare_noise(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
             if weight_digest(model) != frozen:
                 raise RuntimeError("Weights changed while evaluating prompts")
             totals[mode].extend(trials)
-            runs.append({"noise": mode, "seed": seed, "checkpoint": path.name,
+            runs.append({factor: mode, "seed": seed, "checkpoint": path.name,
                          "initial_sha256": initial, "weights_sha256": frozen, "rng_sha256": rng,
                          "changed_tokens": changed, "summary": summarize_noise(trials), "trials": trials})
     summary = {mode: summarize_noise(trials) for mode, trials in totals.items()}
-    return {**_report(steps, summary, runs), "memory_order": "memory_first",
-            "shared_pairs": [list(pair) for pair in pairs]}
+    report = _report(steps, summary, runs)
+    report["memory_order"] = "memory_first"
+    if vary_loss:
+        report["noise"] = "independent"
+    else:
+        report["shared_pairs"] = [list(pair) for pair in pairs]
+    return report
 
 
 if __name__ == "__main__":

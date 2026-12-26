@@ -38,8 +38,17 @@ def _pair_rows(model, groups, noise_pairs):
     return result
 
 
-def backward_window(model, groups, allowed, generator, microbatch_size, *, noise_pairs=()):
+def _check_uniform_loss(model, uniform_loss):
+    if uniform_loss not in ("gidd", "ce"):
+        raise ValueError("Expected Uniform loss 'gidd' or 'ce'")
+    if uniform_loss == "ce" and not isinstance(model, UniformDiffusionTransformer):
+        raise ValueError("The denoising CE loss requires Uniform")
+
+
+def backward_window(model, groups, allowed, generator, microbatch_size, *,
+                    noise_pairs=(), uniform_loss="gidd"):
     """Accumulate the mean over examples, including a smaller final microbatch."""
+    _check_uniform_loss(model, uniform_loss)
     total = sum(len(g.ids) for g in groups)
     loss_sum, changed = 0., 0
     by_group = _pair_rows(model, groups, noise_pairs)
@@ -58,7 +67,9 @@ def backward_window(model, groups, allowed, generator, microbatch_size, *, noise
             part = slice(start, start + microbatch_size)
             logits = model(inputs[part], valid[part], logits_to_keep=width).logits
             x, mask = clean[part], eligible[part]
-            if draw is None:
+            # AR has already shifted its inputs. Uniform uses the noisy window
+            # and predicts every clean target in place, including repeated EOS.
+            if draw is None or uniform_loss == "ce":
                 scores = logits.masked_fill(~allowed, -torch.inf)
                 ce = F.cross_entropy(scores.transpose(1, 2), x, reduction="none")
                 mean = ((ce * mask).sum(1) / mask.sum(1)).mean()
@@ -72,7 +83,8 @@ def backward_window(model, groups, allowed, generator, microbatch_size, *, noise
     return loss_sum, changed
 
 
-def _setup(model, groups, allowed, seed, microbatch_size, *, noise_pairs=()):
+def _setup(model, groups, allowed, seed, microbatch_size, *, noise_pairs=(), uniform_loss="gidd"):
+    _check_uniform_loss(model, uniform_loss)
     # Bind the fixed data order, template, capacity and clean vocabulary to the checkpoint.
     data = [(g.ids, g.capacity, [x.tolist() for x in g.batch]) for g in groups]
     digest = sha256(json.dumps([data, allowed.tolist()]).encode()).hexdigest()
@@ -83,18 +95,21 @@ def _setup(model, groups, allowed, seed, microbatch_size, *, noise_pairs=()):
     # Keep independent-noise checkpoints compatible with the original setup.
     if noise_pairs:
         setup["noise_pairs"] = noise_pairs
+    if uniform_loss != "gidd":
+        setup["uniform_loss"] = uniform_loss
     return setup
 
 
 def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, resume=None,
-          noise_pairs=()):
+          noise_pairs=(), uniform_loss="gidd"):
     """Run to a total number of updates. Fixed LR, CPU FP32, no dropout or shuffling."""
     if not groups or not 1 <= steps <= 500 or not 1 <= microbatch_size <= 8:
         raise ValueError("Expected examples, 1–500 updates and a microbatch size of 1–8")
     if save is not None and Path(save).exists():
         raise FileExistsError(save)
     noise_pairs = tuple(tuple(pair) for pair in noise_pairs)
-    setup = _setup(model, groups, allowed, seed, microbatch_size, noise_pairs=noise_pairs)
+    setup = _setup(model, groups, allowed, seed, microbatch_size,
+                   noise_pairs=noise_pairs, uniform_loss=uniform_loss)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
     generator = torch.Generator().manual_seed(seed)
     start = changed = 0
@@ -114,7 +129,7 @@ def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, re
     for _ in range(start, steps):
         optimizer.zero_grad(set_to_none=True)
         loss, replacements = backward_window(model, groups, allowed, generator, microbatch_size,
-                                             noise_pairs=noise_pairs)
+                                             noise_pairs=noise_pairs, uniform_loss=uniform_loss)
         torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
         optimizer.step()
         changed += replacements
