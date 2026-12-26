@@ -10,7 +10,7 @@ from .real import DECODE_SEED, _build
 from .sft import TOKENIZER, grade, noomo_tokenizer, support, toy_groups
 from .tiny import TOY
 from .training import train
-from .uniform import sample_uniform
+from .uniform import reverse_probs, sample_uniform
 
 
 BUDGETS = (1, 4, 8, 16)
@@ -106,16 +106,23 @@ def _trace(model, group, steps, rng):
     batch = group.batch
     start = None
     predictions = []
+    posterior_mode = None
     calls = 0
 
     def record(module, args, output):
-        nonlocal start, calls
+        nonlocal start, calls, posterior_mode
         calls += 1
         if calls == 1:
             start = args[0].clone()
         if calls in (1, steps):
             scores = output.logits[:, -width:].masked_fill(~model.allowed_tokens, -torch.inf)
             predictions.append(scores.argmax(-1))
+        if calls == steps:
+            # At the final transition t=1/steps, s=0, the likelihood still matters.
+            posterior_mode = reverse_probs(
+                output.logits[:, -width:], args[0][:, -width:], model.allowed_tokens,
+                t=1 / steps, s=0.,
+            ).argmax(-1)
 
     hook = model.register_forward_hook(record)
     try:
@@ -125,7 +132,7 @@ def _trace(model, group, steps, rng):
         hook.remove()
     if calls != steps:
         raise RuntimeError("Unexpected number of model calls")
-    return start, predictions[0], sampled, predictions[-1]
+    return start, predictions[0], sampled, posterior_mode, predictions[-1]
 
 
 @torch.no_grad()
@@ -136,6 +143,7 @@ def probe(model, tokenizer, groups, *, decode_seed):
     first, memory = [], {}
     sampled = {n: [] for n in BUDGETS}
     greedy = {n: [] for n in BUDGETS}
+    clean = {n: [] for n in BUDGETS}
     for group in groups:
         # Only the original eight-step run advances the stream between task groups.
         # Every other budget starts from exactly the same generator state for this group.
@@ -143,7 +151,7 @@ def probe(model, tokenizer, groups, *, decode_seed):
         observed = None
         for n in BUDGETS:
             rng = reference if n == REFERENCE_STEPS else torch.Generator().set_state(state)
-            inputs, initial, answer, last = _trace(model, group, n, rng)
+            inputs, initial, answer, last, raw = _trace(model, group, n, rng)
             if observed is None:
                 observed = inputs
                 first.append(initial)
@@ -151,6 +159,7 @@ def probe(model, tokenizer, groups, *, decode_seed):
                 raise RuntimeError("Initial noise or first prediction differs across budgets")
             sampled[n].append(answer)
             greedy[n].append(last)
+            clean[n].append(raw)
         memory.update(memory_probe(model, tokenizer, group, observed, rows))
 
     def score(windows):
@@ -160,6 +169,7 @@ def probe(model, tokenizer, groups, *, decode_seed):
         "decode_seed": decode_seed, "memory_probe": memory, "first": score(first),
         "sample": {str(n): score(sampled[n]) for n in BUDGETS},
         "last_argmax": {str(n): score(greedy[n]) for n in BUDGETS},
+        "last_clean": {str(n): score(clean[n]) for n in BUDGETS},
     }
 
 
@@ -200,10 +210,10 @@ def summarize(report):
 
     summary = {
         "trials": len(trials), "first": totals([t["first"] for t in trials]),
-        "sample": {}, "last_argmax": {}, "paired": {}, "memory_probe": {},
+        "sample": {}, "last_argmax": {}, "last_clean": {}, "paired": {}, "memory_probe": {},
     }
     for key in map(str, report["budgets"]):
-        for mode in ("sample", "last_argmax"):
+        for mode in ("sample", "last_argmax", "last_clean"):
             summary[mode][key] = totals([t[mode][key] for t in trials])
         argmax_only = sample_only = 0
         for trial in trials:

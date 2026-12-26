@@ -113,6 +113,7 @@ def test_summary_counts_paired_rescues_and_losses_without_excluding_failures():
         "first": scores(["a", "b"]),
         "sample": {"1": scores(["b", "c"])},
         "last_argmax": {"1": scores(["a", "b"])},
+        "last_clean": {"1": scores(["a", "b"])},
         "memory_probe": {"m": {"switches": 1, "margins": [[3., -2.], [1., 2.]]}},
     }
     result = summarize({"budgets": [1], "runs": [{"trials": [trial, trial]}, {"trials": [trial]}]})
@@ -149,7 +150,7 @@ def test_trace_separates_first_prediction_last_prediction_and_random_draw(monkey
         return torch.tensor([[2, 1]])
 
     monkeypatch.setattr(diagnose, "sample_uniform", run)
-    _, first, sampled, last = diagnose._trace(Spy(), group, 2, None)
+    _, first, sampled, last, _ = diagnose._trace(Spy(), group, 2, None)
     assert first.tolist() == [[1, 1]] and last.tolist() == [[2, 2]]
     assert sampled.tolist() == [[2, 1]]
 
@@ -169,3 +170,29 @@ def test_diagnostic_rejects_changes_to_model_during_the_sweep(monkeypatch):
     monkeypatch.setattr(diagnose, "probe", change_weights)
     with pytest.raises(RuntimeError, match="weights changed"):
         diagnose.diagnose(seeds=[17], decode_seeds=[101], steps=1)
+
+
+def test_last_mode_includes_bayes_likelihood_of_observed_tokens(monkeypatch):
+    from diffusion import diagnose
+
+    tok = noomo_tokenizer()
+    row = {"user": "Which?", "memory": "A", "answer": "A"}
+    group = Group(("a",), chat_batch([row], tok, capacity=2), 2)
+
+    class Spy(torch.nn.Module):
+        allowed_tokens = torch.tensor([False, True, True])
+
+        def forward(self, x):
+            logits = torch.tensor([10., .4, .6]).log().expand(1, x.size(1), 3)
+            return SimpleNamespace(logits=logits)
+
+    def run(model, prefix, valid, *, capacity, steps, generator):
+        # At t=.5 the last observation has likelihood .75 for itself, .25 otherwise.
+        for _ in range(steps):
+            model(torch.cat((prefix, torch.tensor([[1, 2]])), dim=1))
+        return torch.tensor([[2, 2]])
+
+    monkeypatch.setattr(diagnose, "sample_uniform", run)
+    trace = diagnose._trace(Spy(), group, 2, None)
+    assert trace[3].tolist() == [[1, 2]]
+    assert trace[4].tolist() == [[2, 2]]
