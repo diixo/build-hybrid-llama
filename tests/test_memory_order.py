@@ -77,6 +77,22 @@ def test_paired_trials_preserve_baseline_and_intervene_on_the_same_weights(token
     assert weight_digest(model) == before
 
 
+def test_prompt_layout_rejects_control_with_same_text_but_different_score(monkeypatch):
+    from diffusion import memory_order
+
+    scores = iter((["t5"], []))
+
+    def replay(*args, **kwargs):
+        control = {"text": {k: "5" for k in ("t5", "t6", "t7", "t8")},
+                   "correct_ids": next(scores)}
+        return {"first": control, "sample": control}, []
+
+    monkeypatch.setattr(memory_order, "reference_trial", replay)
+    inputs = {"memory_first": [], "user_first": []}
+    with pytest.raises(ValueError, match="control t5"):
+        memory_order.paired_trial(None, None, inputs, decode_seed=101)
+
+
 def test_switch_summary_separates_memory_from_arithmetic_and_json():
     from diffusion.memory_order import summarize
 

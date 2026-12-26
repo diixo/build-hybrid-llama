@@ -93,6 +93,7 @@ def test_shared_training_resumes_exactly_and_rejects_another_pairing(tmp_path):
     resumed = run(4, "resumed.pt", checkpoint)
     direct = run(4, "direct.pt")
     assert resumed.pop("setup") == direct.pop("setup")
+    assert resumed.pop("initial_sha256") == direct.pop("initial_sha256")
     torch.testing.assert_close(resumed, direct, rtol=0, atol=0)
     for other in [(), (("right", "left"),), (("control", "right"),)]:
         with pytest.raises(ValueError, match="differ"):

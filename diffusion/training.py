@@ -1,5 +1,6 @@
 """One fixed-order CPU SFT update over all task windows, with exact resumption."""
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -10,6 +11,13 @@ from modeling_diffusion import UniformDiffusionTransformer
 from modeling_gptr import GPTRForCausalLM
 from .sft import autoregressive_targets
 from .uniform import corrupt_uniform, gidd_loss
+
+
+def weight_digest(model):
+    """Fingerprint the current state dict for matched initialization and replay checks."""
+    with BytesIO() as stream:
+        torch.save(model.state_dict(), stream)
+        return sha256(stream.getbuffer()).hexdigest()
 
 
 def targets(model, batch):
@@ -113,10 +121,13 @@ def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, re
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
     generator = torch.Generator().manual_seed(seed)
     start = changed = 0
+    initial = weight_digest(model) if save is not None and resume is None else None
     if resume is not None:
         state = torch.load(resume, map_location="cpu", weights_only=True)
         if state["setup"] != setup:
             raise ValueError("Saved and requested SFT settings differ")
+        # A legacy checkpoint cannot tell us which initial weights were used.
+        initial = state.get("initial_sha256")
         start = state["step"]
         if not 1 <= start <= steps:
             raise ValueError("Requested total precedes the checkpoint")
@@ -138,6 +149,7 @@ def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, re
         with Path(save).open("xb") as stream:
             torch.save({
                 "setup": setup, "step": steps, "model": model.state_dict(),
+                "initial_sha256": initial,
                 "optimizer": optimizer.state_dict(), "rng": generator.get_state(),
                 "loss": loss, "changed": changed,
             }, stream)

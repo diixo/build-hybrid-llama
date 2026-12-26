@@ -50,6 +50,8 @@ def _training_loss(name, model, batch, generator):
         return F.cross_entropy(_scores(name, model, logits), tokens[eligible])
     if name == "masked_diffusion":
         draw = corrupt(*batch, mask_id=MASK, generator=generator)
+        if not draw.hidden.any():
+            return None  # Empty global window on this single-process path.
         logits = model(draw.tokens, valid).logits
         return masked_loss(logits, tokens, eligible, draw.hidden, draw.times, model.allowed_tokens)
     if name == "uniform_diffusion":
@@ -147,20 +149,27 @@ def compare(models=tuple(MODELS), *, steps=100, replicas=1, seed=17, decode_step
         optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
         initial = _evaluate(name, model, batch, decode, 1)
         model.train()
+        skipped = 0
+        last_loss = None
         start = perf_counter()
         for _ in range(steps):
             optimizer.zero_grad(set_to_none=True)
             loss = _training_loss(name, model, data, generator)
+            if loss is None:
+                skipped += 1
+                continue
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"Non-finite objective for {name}")
             loss.backward()
             optimizer.step()
+            last_loss = loss.item()
         duration = perf_counter() - start
         runs[name] = {
             "vocab_size": model.config.vocab_size,
             "parameters": sum(p.numel() for p in model.parameters()),
-            "updates": steps, "examples_seen": steps * len(data.tokens),
-            "training_seconds": duration, "last_training_loss": loss.item(),
+            "updates": steps - skipped, "skipped_empty": skipped,
+            "examples_seen": steps * len(data.tokens),
+            "training_seconds": duration, "last_training_loss": last_loss,
             "initial_content_ce": initial["content_ce"],
             **_evaluate(name, model, batch, decode, decode_steps),
         }

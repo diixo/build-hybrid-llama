@@ -40,6 +40,15 @@ def reference_trial(model, tokenizer, groups, rows, *, decode_seed):
     }, noise
 
 
+def check_controls(previous, current, keys):
+    """A decoded string can hide a different leading-space ID or missing EOS."""
+    for mode in ("first", "sample"):
+        for key in keys:
+            if (current[mode]["text"][key] != previous[mode]["text"][key]
+                    or (key in current[mode]["correct_ids"]) != (key in previous[mode]["correct_ids"])):
+                raise ValueError(f"Mismatch with the original reference control {key} in {mode}")
+
+
 def paired_trial(model, tokenizer, inputs, *, decode_seed):
     """Change only the prompt layout and reuse the eight-step sampler's random stream."""
     rows = _rows()
@@ -51,11 +60,8 @@ def paired_trial(model, tokenizer, inputs, *, decode_seed):
         if noise is not None and any(not torch.equal(a, b) for a, b in zip(noise, windows, strict=True)):
             raise RuntimeError("Initial noise differs across prompt layouts")
         noise = windows
-    for key, row in rows.items():
-        if not row["memory"]:
-            for mode in ("first", "sample"):
-                if len({v[mode]["text"][key] for v in result.values()}) != 1:
-                    raise RuntimeError("Prompt layout changed a control answer without memory")
+    controls = [key for key, row in rows.items() if not row["memory"]]
+    check_controls(result["memory_first"], result["user_first"], controls)
     return result
 
 
@@ -79,6 +85,7 @@ def summarize(trials):
 def _load_or_train(path, model, groups, allowed, seed, steps, train_missing, *,
                    noise_pairs=(), uniform_loss="gidd"):
     """Always evaluate the serialized checkpoint, including on the first run."""
+    initial = weight_digest(model)
     if train_missing and not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         train(model, groups, allowed, steps=steps, seed=seed,
@@ -91,6 +98,8 @@ def _load_or_train(path, model, groups, allowed, seed, steps, train_missing, *,
         raise ValueError(f"Training settings differ for {path.name}")
     if state["step"] != steps:
         raise ValueError(f"Expected {steps} steps, got {state['step']} in {path.name}")
+    if state.get("initial_sha256") is not None and state["initial_sha256"] != initial:
+        raise ValueError(f"Unexpected initial weights for {path.name}")
     model.load_state_dict(state["model"])
     model.eval().requires_grad_(False)
     return state["changed"], sha256(bytes(state["rng"].tolist())).hexdigest()
@@ -151,9 +160,9 @@ def compare_orders(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
     return _report(steps, summary, runs)
 
 
-def _cli(compare, description):
+def _cli(compare, description, *, checkpoint_dir=CHECKPOINTS):
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--checkpoint-dir", type=Path, default=CHECKPOINTS)
+    parser.add_argument("--checkpoint-dir", type=Path, default=checkpoint_dir)
     parser.add_argument("--steps", type=int, default=500, help="Expected updates per checkpoint")
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     parser.add_argument("--decode-seeds", nargs="+", type=int, default=DECODE_SEEDS)

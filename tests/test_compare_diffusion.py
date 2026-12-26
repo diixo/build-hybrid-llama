@@ -167,6 +167,29 @@ def test_masked_comparison_trains_on_partial_answers_and_uses_per_example_loss()
     torch.testing.assert_close(actual, expected)
 
 
+def test_globally_empty_mask_does_not_advance_adamw(monkeypatch):
+    import compare_diffusion as comparison
+    from diffusion.noise import Corruption
+
+    draws = iter((True, True, False, False))
+
+    def draw(tokens, valid, eligible, *, mask_id, generator):
+        hidden = eligible & next(draws)
+        return Corruption(tokens.masked_fill(hidden, mask_id), hidden, torch.ones(len(tokens), 1))
+
+    monkeypatch.setattr(comparison, "corrupt", draw)
+
+    def run(steps):
+        return comparison.compare(["masked_diffusion"], steps=steps, decode_steps=1)["runs"]["masked_diffusion"]
+
+    one, two, empty = run(1), run(2), run(1)
+    assert two["content_ce"] == one["content_ce"]  # Adam's momentum must not move the weights.
+    assert two["last_training_loss"] == one["last_training_loss"]
+    assert two["updates"] == 1 and two["skipped_empty"] == 1 and two["examples_seen"] == 8
+    assert empty["updates"] == 0 and empty["skipped_empty"] == 1
+    assert empty["last_training_loss"] is None and empty["content_ce"] == empty["initial_content_ce"]
+
+
 def test_report_preserves_repetitions_and_stops_at_first_eos(monkeypatch):
     import compare_diffusion as comparison
     from diffusion.tiny import EOS, toy_examples

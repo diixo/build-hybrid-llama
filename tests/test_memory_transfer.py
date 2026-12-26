@@ -121,6 +121,30 @@ def test_known_digit_control_is_separate_and_changes_only_the_box_code():
         build_cases(tok, spec)
 
 
+@pytest.mark.parametrize("stage", ["first", "sample"])
+@pytest.mark.parametrize("task", ["t3", "t5"])
+def test_controls_reject_equal_text_with_different_exactness(task, stage):
+    from copy import deepcopy
+    from diffusion.memory_order import check_controls
+    from diffusion.memory_transfer import protocol
+    from diffusion.sft import grade
+
+    tok = noomo_tokenizer()
+    expected = [868, 32256]
+    alias = grade(tok, [20, 32256], expected)
+    assert alias["text"] == grade(tok, expected, expected)["text"] == "5" and not alias["exact"]
+    _, baseline = protocol()
+    old = baseline["runs"][0]["trials"][0]
+    drift = deepcopy(old)
+    correct = drift[stage]["correct_ids"]
+    if task in correct:
+        correct.remove(task)
+    else:
+        correct.append(task)
+    with pytest.raises(ValueError, match="control"):
+        check_controls(old, drift, (task,))
+
+
 def test_known_digit_summary_excludes_drawers_and_rejects_control_drift():
     from copy import deepcopy
     from diffusion.memory_transfer import check_drawers, protocol, summarize

@@ -90,6 +90,8 @@ def test_loss_is_bound_to_the_checkpoint_and_ce_resumes_exactly(tmp_path):
     assert not (tmp_path / "invalid.pt").exists()
     continued = fit("continued.pt", 4, "ce", tmp_path / "ce.pt")
     full = fit("full.pt", 4, "ce")
+    assert len(full["initial_sha256"]) == 64
+    assert continued.pop("initial_sha256") == full.pop("initial_sha256")
     assert full.pop("setup") == continued.pop("setup")
     torch.testing.assert_close(continued, full, rtol=0, atol=0)
 

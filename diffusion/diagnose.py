@@ -1,7 +1,6 @@
 """Paired CPU decoding diagnostics on the eight local examples, with frozen weights."""
 import argparse
 from hashlib import sha256
-from io import BytesIO
 import json
 
 import torch
@@ -9,7 +8,7 @@ import torch
 from .real import DECODE_SEED, _build
 from .sft import TOKENIZER, grade, noomo_tokenizer, support, toy_groups
 from .tiny import TOY
-from .training import train
+from .training import train, weight_digest
 from .uniform import reverse_probs, sample_uniform
 
 
@@ -17,13 +16,6 @@ BUDGETS = (1, 4, 8, 16)
 REFERENCE_STEPS = 8
 SEEDS = (17, 23, 42)
 DECODE_SEEDS = tuple(range(DECODE_SEED, DECODE_SEED + 5))
-
-
-def weight_digest(model):
-    """In-process guard against updating parameters between decoding runs."""
-    with BytesIO() as stream:
-        torch.save(model.state_dict(), stream)
-        return sha256(stream.getbuffer()).hexdigest()
 
 
 def json_scores(text, expected):

@@ -85,6 +85,7 @@ def test_resume_matches_training_with_uniform_noise(tmp_path):
     saved, report = run(5, "rest.pt", tmp_path / "first.pt")
     direct, baseline = run(5, "direct.pt")
     assert saved.pop("setup") == direct.pop("setup")
+    assert saved.pop("initial_sha256") == direct.pop("initial_sha256")
     torch.testing.assert_close(saved, direct, rtol=0, atol=0)
     assert report == baseline and report["updates"] == 5
     assert report["examples_seen"] == 25 and report["targets_seen"] == 70

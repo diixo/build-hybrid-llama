@@ -10,7 +10,7 @@ import torch
 from .data import AnswerBatch
 from .diagnose import REFERENCE_STEPS, weight_digest
 from .memory_noise import exchanged_groups, final_probe, memory_pairs
-from .memory_order import CHECKPOINTS, _load_or_train, _rows, reference_trial
+from .memory_order import CHECKPOINTS, _load_or_train, _rows, check_controls, reference_trial
 from .real import _build
 from .sft import TOKENIZER, Group, chat_batch, noomo_tokenizer, support, toy_groups
 from .tiny import TOY
@@ -117,15 +117,11 @@ def check_reference(run, digest, previous, current, final):
         raise ValueError("Unexpected frozen weights")
     if previous["memory_probe"] != current["memory_probe"] or previous["final_probe"] != final:
         raise ValueError("Paired reference predictions changed")
-    for mode in ("first", "sample"):
-        for key in ("t1", "t2", "t3", "t4", "t5", "t6"):
-            a, b = previous[mode], current[mode]
-            if (a["text"][key] != b["text"][key]
-                    or (key in a["correct_ids"]) != (key in b["correct_ids"])):
-                raise ValueError("Mismatch with the original reference answers")
+    check_controls(previous, current, ("t1", "t2", "t3", "t4", "t5", "t6"))
 
 
 def check_drawers(previous, current, final):
+    check_controls(previous, current, ("t3", "t4"))
     if (previous["memory_probe"]["m2"] != current["memory_probe"]["m2"]
             or previous["final_probe"]["m2"] != final["m2"]):
         raise ValueError("The fixed drawer control changed")
@@ -147,11 +143,10 @@ def _trial(model, tokenizer, group, rows, previous, windows, run, digest, name):
     if name == "known_digits":
         check_drawers(previous, result, final)
         initial, final = {"m1": initial["m1"]}, {"m1": final["m1"]}
+    for current in (result, swapped):
+        check_controls(previous, current, ("t5", "t6"))
     out = {"decode_seed": seed}
     for mode in ("first", "sample"):
-        for key in ("t5", "t6"):
-            if any(r[mode]["text"][key] != previous[mode]["text"][key] for r in (result, swapped)):
-                raise RuntimeError("An arithmetic control changed")
         out[mode] = [k for k in result[mode]["correct_ids"] if rows[k]["group"] in initial]
     for label, values in (("initial", initial), ("final", final)):
         out[label + "_pairs"] = {k: v["switches"] for k, v in values.items()}
