@@ -9,7 +9,13 @@ from diffusion.sft import noomo_tokenizer
 
 
 def test_cycle_and_common_holdout_are_balanced():
-    from diffusion.binding_schedule import design
+    from diffusion.binding_schedule import design, manifest
+
+    assert manifest() == {
+        "fixed": "dc58ac6e5de8fe3cd7141d160e7afa1d68f28415fe3192956ae1b8b0830b0f23",
+        "varied": "810dcd19d3529561cde9f941d6f9853129f2b10f4a40684a73ce1c11fcc3e591",
+        "held": "f012f84b90d8834f0c7592fc8322520b859c200529ac2c367d5e5a2ff339666a",
+    }
 
     baseline = build_rows()["train"]
     fixed, varied, held = design()
