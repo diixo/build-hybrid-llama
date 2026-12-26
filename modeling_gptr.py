@@ -197,84 +197,59 @@ class CausalSelfAttention(nn.Module):
                                         .view(1, 1, config.block_size, config.block_size))
 
 
-    def forward(self, x, attention_mask=None):
+    def _visibility(self, x, attention_mask, segment_ids, causal):
+        """True means a visible key. The manual backend inverts this once."""
+        batch, length, _ = x.shape
+        if attention_mask is None and segment_ids is None:
+            if causal and not self.flash_attn:
+                return self.bias[:, :, :length, :length].bool(), None
+            return None, None  # SDPA can use its native causal fast path.
 
-        B, T, C = x.size() # batch size, sequence length, embedding dimensionality (n_embd)
-        # calculate query, key, values for all heads in batch and move head forward to be the batch dim
-        # nh is "number of heads", hs is "head size", and C (number of channels) = nh * hs
-        # e.g. in GPT-2 (124M), n_head=12, hs=64, so nh*hs=C=768 channels in the Transformer
-        qkv = self.c_attn(x)
-        q, k, v = qkv.split(self.n_embd, dim=2)
-        k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
-        q = q.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
-        v = v.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
-
-        # attention_mask: (B, T) -> (B, 1, 1, T) for broadcast
-
-        # attention_mask: (B, T), where 1=real token, 0=pad
-        if attention_mask is not None:
-            # fix flash_attn with PyTorch back-end of scaled_dot_product_attention compatibility with is_causal=True
-            # if self.flash_attn and torch.all(attention_mask == 1):
-            # but make force solution more universally for both modes
-            if torch.all(attention_mask == 1):
-                # force fire-down attention mask for Flash Attention
-                attn_mask = None
-            else:
-                # use attention_mask for manual attention implementation
-                assert attention_mask.size(0) == B
-                assert attention_mask.size(1) == T
-                attn_mask = (attention_mask == 0)[:, None, None, :].to(device=x.device, dtype=torch.bool)  # (B,1,1,T)
+        if attention_mask is None:
+            valid = torch.ones((batch, length), dtype=torch.bool, device=x.device)
         else:
-            attn_mask = None
+            if attention_mask.shape != (batch, length):
+                raise ValueError("attention_mask must match the input batch and length")
+            valid = attention_mask.to(device=x.device, dtype=torch.bool)
+            if not valid.any(dim=1).all():
+                raise ValueError("Each example must contain at least one valid token")
 
+        allowed = valid[:, :, None] & valid[:, None, :]
+        if segment_ids is not None:
+            if segment_ids.shape != (batch, length):
+                raise ValueError("segment_ids must match the input batch and length")
+            groups = segment_ids.to(x.device)
+            allowed &= groups[:, :, None] == groups[:, None, :]
+        if causal:
+            allowed.tril_()
+        # A padded query needs one harmless key to keep softmax and gradients finite.
+        allowed[:, :, 0] |= ~valid
+        return allowed[:, None, :, :], valid
+
+    def forward(self, x, attention_mask=None, *, causal=True, segment_ids=None):
+        B, T, C = x.size()
+        allowed, valid = self._visibility(x, attention_mask, segment_ids, causal)
+        q, k, v = (
+            part.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)
+            for part in self.c_attn(x).chunk(3, dim=-1)
+        )
         if self.use_rope:
             q = self.rope.apply_rotary(q, T)
             k = self.rope.apply_rotary(k, T)
 
-        if self.n_head == 1 or not self.flash_attn:
-            # manual attention implementation
-            attn = (q @ k.transpose(-2, -1)) / math.sqrt(k.size(-1)) # (B, nh, T, T)
-
-            # causal mask: as bool view(1, 1, T, T)
-            causal_mask = (self.bias[:, :, :T, :T] == 0)
-
-            # combine both masks
-            if attn_mask is not None:
-                # invert: True = masked
-                full_mask = causal_mask | attn_mask
-            else:
-                full_mask = causal_mask
-
-            # apply mask
-            attn = attn.masked_fill(full_mask, float('-inf'))
-
-            attn = F.softmax(attn, dim=-1)
-            y = attn @ v  # (B, nh, T, hs)
+        if self.flash_attn:
+            y = F.scaled_dot_product_attention(
+                q, k, v, attn_mask=allowed, is_causal=causal and allowed is None,
+            )
         else:
-            # For Flash Attention, we need to combine the causal mask
-            # and the padding mask into a single mask.
-            # SDPA with Flash Attention works efficiently with boolean masks.
+            scores = (q @ k.transpose(-2, -1)) / math.sqrt(k.size(-1))
+            if allowed is not None:
+                scores = scores.masked_fill(~allowed, float("-inf"))
+            y = F.softmax(scores, dim=-1) @ v
 
-            # 1. Create the causal mask (lower triangular)
-            # We can either use self.bias or build it on the fly
-            causal_mask = torch.tril(torch.ones(T, T, device=x.device, dtype=torch.bool)).view(1, 1, T, T)
-
-            # 2. Combine it with the padding mask
-            # padding_keep_mask has True where tokens are real (not padding)
-            if attention_mask is not None:
-                padding_keep_mask = (attention_mask == 1)[:, None, None, :].to(device=x.device, dtype=torch.bool)
-                full_mask = causal_mask & padding_keep_mask
-            else:
-                full_mask = causal_mask
-
-            # Use SDPA with the combined mask
-            # Set is_causal=False because causality is already included in full_mask
-            y = F.scaled_dot_product_attention(q, k, v, attn_mask=full_mask, is_causal=False)
-
-
-        y = y.transpose(1, 2).contiguous().view(B, T, C) # re-assemble all head outputs side by side
-        # output projection
-        y = self.c_proj(y)
+        y = self.c_proj(y.transpose(1, 2).contiguous().view(B, T, C))
+        if valid is not None:
+            y = y.masked_fill(~valid[:, :, None], 0)
         return y
 
 
@@ -311,8 +286,10 @@ class Block(nn.Module):
         self.ln_2 = RMSNorm(config.n_embd)
         self.mlp = MLP(config)
 
-    def forward(self, x, attention_mask=None):
-        x = x + self.attn(self.ln_1(x), attention_mask=attention_mask)
+    def forward(self, x, attention_mask=None, *, causal=True, segment_ids=None):
+        x = x + self.attn(
+            self.ln_1(x), attention_mask=attention_mask, causal=causal, segment_ids=segment_ids,
+        )
         x = x + self.mlp(self.ln_2(x))
         return x
 
