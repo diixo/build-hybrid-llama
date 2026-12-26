@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_diffusion_batch.py::test_e0_memorizes_four_pairs_and_can_resume",
     "tests/test_save_model_config.py::"
     "test_save_model_config_writes_config_to_output_dir_and_checkpoint_dir",
     "tests/test_guard_dangerous_command.py::HookSettingsTests::"

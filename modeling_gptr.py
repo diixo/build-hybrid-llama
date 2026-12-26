@@ -191,7 +191,6 @@ class CausalSelfAttention(nn.Module):
 
         # causal mask via register_buffer
         if not self.flash_attn:
-            print("WARNING: using slow attention. Flash Attention requires PyTorch >= 2.0")
             # causal mask to ensure that attention is only applied to the left in the input sequence
             self.register_buffer("bias", torch.tril(torch.ones(config.block_size, config.block_size))
                                         .view(1, 1, config.block_size, config.block_size))
