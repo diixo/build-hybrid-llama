@@ -28,8 +28,10 @@ These rules apply whether the repository is being changed with Claude Code, Code
 
 ## Repository checks
 
-- Windows: `py -3 -m unittest discover -s tests -p "test_*.py" -v`
-- macOS/Linux: `python3 -m unittest discover -s tests -p "test_*.py" -v`
+- Use Python 3.12 with `python -m pip install -r requirements-cpu.txt` in a dedicated CPU environment.
+- Verify collection with `python -m pytest --collect-only -q tests --require-core-tests`.
+- Run `python -m pytest -q tests --require-core-tests --junitxml=results.xml`.
+- For a targeted run omit `--require-core-tests` and specify a test path. Keep `test_hf.py` out of offline CI.
 - GitHub Actions runs the tests on pushes and pull requests. On failure, the first errors appear as annotations (`tools/ci-annotate.sh`), readable with `gh run view <run-id>` even without admin rights to the job logs.
 
 ## Working with GitHub

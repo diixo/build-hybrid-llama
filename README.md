@@ -4,6 +4,21 @@ This branch develops a text Transformer that learns to reconstruct masked tokens
 The original autoregressive GPT-R is the control. See the [development log](docs/gptr-diffusion/STATUS.md)
 and [experiment protocol](docs/gptr-diffusion/EXPERIMENTS.md).
 
+## CPU checks
+
+In a dedicated Python 3.12 environment, use the CPU requirements. The training
+environment has its own CUDA dependencies. Run these commands from the repository root.
+
+```bash
+python -m pip install -r requirements-cpu.txt
+python -m pytest --collect-only -q tests --require-core-tests
+python -m pytest -q tests --require-core-tests --junitxml=results.xml
+```
+
+The suite uses synthetic inputs and local files. Collection checks for the original
+config test and guard tests even when other tests pass. For one file, run
+`python -m pytest -q tests/test_save_model_config.py`.
+
 ## Original GPT-R training
 
 * [modeling_gptr.py](modeling_gptr.py) - implementation of GPT-R model

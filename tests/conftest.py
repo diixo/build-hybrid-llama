@@ -1,0 +1,28 @@
+"""Require the baseline model and guard checks on full CI runs."""
+
+import pytest
+
+
+REQUIRED = {
+    "tests/test_save_model_config.py::"
+    "test_save_model_config_writes_config_to_output_dir_and_checkpoint_dir",
+    "tests/test_guard_dangerous_command.py::HookSettingsTests::"
+    "test_guard_runs_for_bash_and_powershell_tools",
+    "tests/test_guard_dangerous_command.py::GuardDangerousCommandTests::"
+    "test_blocks_known_destructive_git_and_shell_commands",
+}
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--require-core-tests", action="store_true",
+        help="Fail full-suite collection if a required baseline test is missing.",
+    )
+
+
+def pytest_collection_finish(session):
+    if session.testsfailed or not session.config.getoption("--require-core-tests"):
+        return
+    missing = REQUIRED.difference(item.nodeid for item in session.items)
+    if missing:
+        raise pytest.UsageError("Missing required tests: " + ", ".join(sorted(missing)))

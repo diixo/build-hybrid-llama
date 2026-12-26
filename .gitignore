@@ -26,3 +26,9 @@ train_products/
 
 wikipedia/
 datasets/
+
+# Local CPU test output
+.pytest_cache/
+/results.xml
+/collection.log
+/test.log

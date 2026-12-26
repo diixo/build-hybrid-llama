@@ -1,0 +1,4 @@
+# Linux / Windows CPU test environment, Python 3.12
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+pytest==8.4.1
