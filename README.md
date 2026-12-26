@@ -30,6 +30,8 @@ python compare_diffusion.py --steps 500 --replicas 8 --decode-steps 8
 
 The first command compares the two models for 100 updates. The second trains all four.
 Each replica repeats the same four examples, drawing fresh noise for the denoisers.
+For Masked, an attempt with no hidden tokens skips AdamW. The report separates
+`updates` from `skipped_empty` and counts all attempted examples in `examples_seen`.
 The JSON report counts an answer in `exact` only when both the word and EOS match.
 The `answers` field stops at the first EOS. Use `generated_ids` to inspect the full window. EOS has ID 1. For denoisers,
 `one_pass_exact` checks the greedy prediction before any refinement.
@@ -162,7 +164,7 @@ Use `--output train_products/loss.json` with a new filename for a full report.
 
 These are repeated evaluations on eight training examples. With CE, training seed
 17 still failed all ten paired box-code checks. Seeds 23 and 42 each passed nine.
-GIDD remains the default pending evaluation on new examples. See the
+GIDD remains the baseline for broader comparisons. See the
 [protocol](docs/adr/0009-uniform-ce.md) and [predictions by seed](docs/experiments/toy8-memory-loss-2026-12-26.json).
 
 ## Does the model read new facts or recall familiar answers?
@@ -177,7 +179,8 @@ python -m diffusion.memory_transfer
 python -m diffusion.memory_transfer --known-digits
 ```
 
-For each question the model receives two facts with the same initial noise.
+In two separate prompts, the model sees the same question with a different fact
+and the same initial noise.
 A pair counts only when both generated answers match their targets and end with EOS.
 
 | Memory condition | GIDD, correct pairs | CE, correct pairs |
@@ -193,6 +196,41 @@ The [additional control](docs/experiments/toy8-known-digits-2026-12-26.json) use
 transfer across wordings and no successful pairs for new values. These are repeated
 measurements on a few prompts. See the [protocol](docs/adr/0010-memory-transfer.md)
 and [per-seed results](docs/experiments/toy8-transfer-2026-12-26.json).
+
+## Can Uniform combine familiar questions and values?
+
+The [balanced dialogue experiment](docs/adr/0011-memory-grid.md) holds out entire
+pairs before training. It uses 24 training dialogues and three probes of 12 dialogues
+each. The first two commands inspect the split. The third trains missing checkpoints
+in `train_products/memory-grid-v1/`. The last one replays them without training.
+
+```bash
+python -m diffusion.memory_grid
+python -m diffusion.memory_grid --split combinations
+python -m diffusion.grid_experiment --train-missing
+python -m diffusion.grid_experiment
+```
+
+A pair succeeds only if **both answers match exactly and include EOS** when the
+fact changes and the random draws stay fixed. Each held-out score covers six groups,
+two sampling slots, three training seeds and five decoding seeds.
+
+| Paired checks after eight steps | GIDD | Cross-entropy |
+|---|---:|---:|
+| Training dialogues | 0/360 | 338/360 |
+| New combinations of familiar questions and values | 0/180 | 176/180 |
+| Familiar values with reordered questions | 0/180 | 157/180 |
+| Values absent from clean training data | 0/180 | 0/180 |
+
+CE combined familiar elements in this small experiment. On the unseen values,
+each of the six models predicted a familiar training value followed by EOS in
+all 60 initial attempts, for 180 attempts per objective. Each prompt contains
+a single fact. Selecting the right fact among several is still untested.
+
+See the [per-seed results](docs/experiments/memory-grid-2026-12-26.json) and
+[review of earlier experiments](docs/gptr-diffusion/RECHECK-2026-12-26.md).
+After the toy8 loss comparison, `python -m tools.audit_ce_bridge` runs a separate
+[CE sampling check](docs/experiments/toy8-ce-bridge-2026-12-26.json) on frozen weights.
 
 ## Original masked smoke test
 
