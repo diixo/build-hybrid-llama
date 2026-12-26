@@ -2,3 +2,4 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.8.0+cpu
 pytest==8.4.1
+tokenizers==0.22.1

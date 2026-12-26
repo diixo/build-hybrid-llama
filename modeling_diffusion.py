@@ -104,8 +104,9 @@ class DiffusionTransformer(TransformerBase):
             raise ValueError("Expected at least two clean output classes")
         self.register_buffer("allowed_tokens", allowed, persistent=False)
 
-    def forward(self, input_ids, attention_mask=None, *, segment_ids=None):
-        logits = self._logits(input_ids, attention_mask, causal=False, segment_ids=segment_ids)
+    def forward(self, input_ids, attention_mask=None, *, segment_ids=None, logits_to_keep=0):
+        logits = self._logits(input_ids, attention_mask, causal=False, segment_ids=segment_ids,
+                              logits_to_keep=logits_to_keep)
         return GPTOutput(logits=logits)
 
     def load_state_dict(self, state_dict, strict=True, assign=False):

@@ -406,20 +406,25 @@ class TransformerBase(nn.Module):
             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
 
-    def _logits(self, input_ids, attention_mask, *, causal, segment_ids=None):
+    def _logits(self, input_ids, attention_mask, *, causal, segment_ids=None, logits_to_keep=0):
         return self._embedding_logits(
             self.transformer.wte(input_ids), attention_mask, causal=causal, segment_ids=segment_ids,
+            logits_to_keep=logits_to_keep,
         )
 
-    def _embedding_logits(self, x, attention_mask, *, causal, segment_ids=None):
+    def _embedding_logits(self, x, attention_mask, *, causal, segment_ids=None, logits_to_keep=0):
         length = x.size(1)
         if not 0 < length <= self.config.block_size:
             raise ValueError(f"Invalid sequence length {length} for context {self.config.block_size}")
+        if type(logits_to_keep) is not int or not 0 <= logits_to_keep <= length:
+            raise ValueError("Invalid logit suffix length")
         if not self.config.use_rope:
             positions = torch.arange(length, device=x.device)
             x = x + self.transformer.wpe(positions)
         for block in self.transformer.h:
             x = block(x, attention_mask=attention_mask, causal=causal, segment_ids=segment_ids)
+        if logits_to_keep:
+            x = x[:, -logits_to_keep:]
         return self.lm_head(self.transformer.ln_f(x))
 
 
@@ -430,8 +435,11 @@ class GPTRForCausalLM(TransformerBase):
             "attention_mask": attention_mask,
         }
 
-    def forward(self, input_ids, attention_mask=None, labels=None, return_dict: bool = True):
-        logits = self._logits(input_ids, attention_mask, causal=True)
+    def forward(self, input_ids, attention_mask=None, labels=None, return_dict: bool = True,
+                *, logits_to_keep=0):
+        if logits_to_keep and labels is not None:
+            raise ValueError("Labels require full logits")
+        logits = self._logits(input_ids, attention_mask, causal=True, logits_to_keep=logits_to_keep)
         loss = None
         if labels is not None:
             if attention_mask is not None:
