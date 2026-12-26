@@ -1,0 +1,891 @@
+{
+  "trials_sha256": "3a5646f5593f2324e3b5a03ce0702559e782e404168ce4f491facf914b5dfc7f",
+  "runs": [
+    {
+      "loss": "gidd",
+      "arm": "fixed",
+      "seed": 17,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 3.004271337781264e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.030443058574240366,
+            "block2": 0.03074736895691101,
+            "normalized": 0.019134334451921902,
+            "D": -5.324681599934896e-07,
+            "abs_D": 0.0018874247868855794
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.8476332254029346e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.03060709134651353,
+            "block2": 0.03096019777815905,
+            "normalized": 0.019151014300510773,
+            "D": 4.96948206866229e-06,
+            "abs_D": 0.025784476377345898
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 360,
+            "correct": 180,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "fixed",
+      "seed": 17,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.703729087071699e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.0005404977328642052,
+            "block2": 0.0014047557511546187,
+            "normalized": 0.0012354859384915925,
+            "D": 2.463658650716146e-06,
+            "abs_D": 0.0006743272145589193
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 3.2373154578864936e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.0004935359930994539,
+            "block2": 0.0012738690686846471,
+            "normalized": 0.0010658209939011698,
+            "D": 1.1722467563770435e-05,
+            "abs_D": 0.0022316943716119836
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 360,
+            "correct": 180,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "gidd",
+      "arm": "varied",
+      "seed": 17,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 1.7978345383425076e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 9.015139648687759e-05,
+            "block2": 0.0023048206606075556,
+            "normalized": 0.0018530310514722442,
+            "D": -2.7815500895182292e-08,
+            "abs_D": 0.00010803937911987304
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 64,
+            "correct": 32,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.30479419960003e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 8.96968108560956e-05,
+            "block2": 0.0016210851454018693,
+            "normalized": 0.0010062984590500546,
+            "D": 9.558818958423756e-06,
+            "abs_D": 0.00043934362905996815
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 376,
+            "correct": 188,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "varied",
+      "seed": 17,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 3.0571077871480168e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 5.997306256423986e-05,
+            "block2": 0.0007124913814990051,
+            "normalized": 0.0012576239328930096,
+            "D": -1.254876454671224e-05,
+            "abs_D": 0.0014801740646362305
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 3.4946008210662294e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 5.486867697151859e-05,
+            "block2": 0.0017292777372391911,
+            "normalized": 0.003944564543419505,
+            "D": 7.349561761926721e-05,
+            "abs_D": 0.013504584630330404
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 1,
+            "presented": 987,
+            "correct": 493,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "gidd",
+      "arm": "fixed",
+      "seed": 23,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 3.008735964605755e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.01249195564060517,
+            "block2": 0.013775287234917843,
+            "normalized": 0.010243407179054451,
+            "D": -1.0331471761067709e-07,
+            "abs_D": 0.0006869872411092123
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.5574382990639632e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.012442887010346196,
+            "block2": 0.013564412750896634,
+            "normalized": 0.010153082227861116,
+            "D": -3.150944356565122e-05,
+            "abs_D": 0.01486216319931878
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 360,
+            "correct": 180,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "fixed",
+      "seed": 23,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.317968366659373e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.04829050342899935,
+            "block2": 0.04799471748419972,
+            "normalized": 0.07158110357289464,
+            "D": -0.06275084018707275,
+            "abs_D": 0.09700485070546468
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 2,
+            "presented": 120,
+            "correct": 58,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.667326330252351e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.04543687160277691,
+            "block2": 0.051738441803036495,
+            "normalized": 0.08013040041480768,
+            "D": -0.025758662930241337,
+            "abs_D": 0.11499001847373115
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 18,
+            "presented": 372,
+            "correct": 183,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "gidd",
+      "arm": "varied",
+      "seed": 23,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 3.2755096262333696e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 4.966155168239904e-06,
+            "block2": 0.0016746667253491362,
+            "normalized": 0.0011017768490280042,
+            "D": -1.73648198445638e-05,
+            "abs_D": 0.0003168503443400065
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.531207494098353e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 4.6604723481743115e-06,
+            "block2": 0.0017639531914571684,
+            "normalized": 0.0013821489447158404,
+            "D": -5.330862822356048e-06,
+            "abs_D": 0.0013412872950236002
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 368,
+            "correct": 184,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "varied",
+      "seed": 23,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.9063648722474356e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 9.11094474802363e-05,
+            "block2": 0.0014640296617137592,
+            "normalized": 0.002646168503204889,
+            "D": -1.3192494710286458e-06,
+            "abs_D": 0.0019036293029785155
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 3.0002867289005697e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 9.071644400563857e-05,
+            "block2": 0.004436378133474161,
+            "normalized": 0.011866514059850581,
+            "D": -0.0005567806738394278,
+            "abs_D": 0.030618635813395183
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 5,
+            "presented": 1014,
+            "correct": 506,
+            "both": 1
+          }
+        }
+      }
+    },
+    {
+      "loss": "gidd",
+      "arm": "fixed",
+      "seed": 42,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.9008133725942284e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.026138022205297963,
+            "block2": 0.026213584601330938,
+            "normalized": 0.024086478362673826,
+            "D": -2.0662943522135417e-07,
+            "abs_D": 0.0005326271057128906
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.3584992266401095e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.026315564659510095,
+            "block2": 0.02638626143345175,
+            "normalized": 0.024246020365143686,
+            "D": -1.6502760074756764e-05,
+            "abs_D": 0.04763789993745309
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 360,
+            "correct": 180,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "fixed",
+      "seed": 42,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.5605516099716508e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.004069134574521159,
+            "block2": 0.006211710838010986,
+            "normalized": 0.0037184032518131726,
+            "D": 1.81118647257487e-05,
+            "abs_D": 0.0008402427037556966
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 3.013924385647515e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.004057049674239966,
+            "block2": 0.006266674451376964,
+            "normalized": 0.003799901835929009,
+            "D": 6.7626988446270976e-06,
+            "abs_D": 0.00817689056749697
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 0,
+            "presented": 360,
+            "correct": 180,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "gidd",
+      "arm": "varied",
+      "seed": 42,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 2.8010237363000103e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 9.545656074101124e-05,
+            "block2": 0.0015352572112567278,
+            "normalized": 0.0012443985257675346,
+            "D": -0.0002172390619913737,
+            "abs_D": 0.0012982924779256185
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 112,
+            "correct": 56,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 2.7591183193575314e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.00011223494871393172,
+            "block2": 0.0016246442851675358,
+            "normalized": 0.0015606107802410682,
+            "D": -0.001556471100559941,
+            "abs_D": 0.004061184547565601
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 6,
+            "presented": 345,
+            "correct": 170,
+            "both": 0
+          }
+        }
+      }
+    },
+    {
+      "loss": "ce",
+      "arm": "varied",
+      "seed": 42,
+      "summary": {
+        "common": {
+          "pairs": 60,
+          "max_blocked": 0.0,
+          "max_error": 4.841098585140272e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.0017362227462029958,
+            "block2": 0.004365102903155237,
+            "normalized": 0.00780343182392495,
+            "D": -4.7087669372558594e-05,
+            "abs_D": 0.013246575991312662
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 60,
+            "block2": 60,
+            "normalized": 60
+          },
+          "counts": {
+            "different": 0,
+            "presented": 120,
+            "correct": 60,
+            "both": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "max_blocked": 0.0,
+          "max_error": 3.558299748410848e-06,
+          "means": {
+            "input": 0.0,
+            "block1": 0.0017173833915089319,
+            "block2": 0.0038231040369715377,
+            "normalized": 0.009787133204344498,
+            "D": 0.0002297207161232277,
+            "abs_D": 0.02188461356692844
+          },
+          "nonzero": {
+            "input": 0,
+            "block1": 540,
+            "block2": 540,
+            "normalized": 540
+          },
+          "counts": {
+            "different": 11,
+            "presented": 966,
+            "correct": 483,
+            "both": 3
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "gidd/fixed/common": {
+      "pairs": 180,
+      "max_blocked": 0.0,
+      "max_error": 3.008735964605755e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.023024345473381166,
+        "block2": 0.023578746931053267,
+        "normalized": 0.01782140666455006,
+        "D": -2.808041042751736e-07,
+        "abs_D": 0.001035679711235894
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 180,
+        "block2": 180,
+        "normalized": 180
+      },
+      "counts": {
+        "different": 0,
+        "presented": 360,
+        "correct": 180,
+        "both": 0
+      }
+    },
+    "gidd/fixed/held": {
+      "pairs": 1620,
+      "max_blocked": 0.0,
+      "max_error": 2.8476332254029346e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.023121847672123275,
+        "block2": 0.02363695732083581,
+        "normalized": 0.017850038964505193,
+        "D": -1.4347573857248565e-05,
+        "abs_D": 0.02942817983803926
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 1620,
+        "block2": 1620,
+        "normalized": 1620
+      },
+      "counts": {
+        "different": 0,
+        "presented": 1080,
+        "correct": 540,
+        "both": 0
+      }
+    },
+    "ce/fixed/common": {
+      "pairs": 180,
+      "max_blocked": 0.0,
+      "max_error": 2.703729087071699e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.017633378578794906,
+        "block2": 0.018537061357788445,
+        "normalized": 0.025511664254399803,
+        "D": -0.020910088221232095,
+        "abs_D": 0.0328398068745931
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 180,
+        "block2": 180,
+        "normalized": 180
+      },
+      "counts": {
+        "different": 2,
+        "presented": 360,
+        "correct": 178,
+        "both": 0
+      }
+    },
+    "ce/fixed/held": {
+      "pairs": 1620,
+      "max_blocked": 0.0,
+      "max_error": 3.2373154578864936e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.016662485756705443,
+        "block2": 0.019759661774366038,
+        "normalized": 0.028332041081545953,
+        "D": -0.00858005925461098,
+        "abs_D": 0.0417995344709467
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 1620,
+        "block2": 1620,
+        "normalized": 1620
+      },
+      "counts": {
+        "different": 18,
+        "presented": 1092,
+        "correct": 543,
+        "both": 0
+      }
+    },
+    "gidd/varied/common": {
+      "pairs": 180,
+      "max_blocked": 0.0,
+      "max_error": 3.2755096262333696e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 6.352470413204293e-05,
+        "block2": 0.0018382481990711398,
+        "normalized": 0.0013997354754225943,
+        "D": -7.821056577894423e-05,
+        "abs_D": 0.0005743940671284994
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 180,
+        "block2": 180,
+        "normalized": 180
+      },
+      "counts": {
+        "different": 0,
+        "presented": 296,
+        "correct": 148,
+        "both": 0
+      }
+    },
+    "gidd/varied/held": {
+      "pairs": 1620,
+      "max_blocked": 0.0,
+      "max_error": 2.7591183193575314e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 6.886407730606721e-05,
+        "block2": 0.0016698942073421913,
+        "normalized": 0.001316352728002321,
+        "D": -0.0005174143814746245,
+        "abs_D": 0.0019472718238830566
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 1620,
+        "block2": 1620,
+        "normalized": 1620
+      },
+      "counts": {
+        "different": 6,
+        "presented": 1089,
+        "correct": 542,
+        "both": 0
+      }
+    },
+    "ce/varied/common": {
+      "pairs": 180,
+      "max_blocked": 0.0,
+      "max_error": 4.841098585140272e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.0006291017520824907,
+        "block2": 0.0021805413154560005,
+        "normalized": 0.0039024080866742828,
+        "D": -2.0318561130099828e-05,
+        "abs_D": 0.0055434597863091364
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 180,
+        "block2": 180,
+        "normalized": 180
+      },
+      "counts": {
+        "different": 0,
+        "presented": 360,
+        "correct": 180,
+        "both": 0
+      }
+    },
+    "ce/varied/held": {
+      "pairs": 1620,
+      "max_blocked": 0.0,
+      "max_error": 3.558299748410848e-06,
+      "means": {
+        "input": 0.0,
+        "block1": 0.0006209895041620297,
+        "block2": 0.0033295866358949633,
+        "normalized": 0.008532737269204862,
+        "D": -8.452144669897763e-05,
+        "abs_D": 0.022002611336884675
+      },
+      "nonzero": {
+        "input": 0,
+        "block1": 1620,
+        "block2": 1620,
+        "normalized": 1620
+      },
+      "counts": {
+        "different": 17,
+        "presented": 2967,
+        "correct": 1482,
+        "both": 4
+      }
+    }
+  }
+}
