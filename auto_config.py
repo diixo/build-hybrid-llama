@@ -1,6 +1,6 @@
 
 import json
-from modeling_gptr import GPTRForCausalLM, GPTConfig
+from modeling_gptr import GPTRForCausalLM, GPTConfig, check_model_type, checkpoint_metadata
 from pathlib import Path
 import torch
 import os
@@ -217,24 +217,14 @@ class AutoConfigModel:
                 checkpoint = torch.load(checkpoint_path, map_location=map_location)
 
 
-        architecture = checkpoint.get("architecture") if isinstance(checkpoint, dict) else None
+        architecture, stored = checkpoint_metadata(checkpoint)
         model_cls = AutoConfigModel._resolve_model_class(architecture)
-        stored = checkpoint.get("config") if isinstance(checkpoint, dict) else None
-        if stored is None and config is None and (local_dir / config_file).is_file():
+        if stored is None and (local_dir / config_file).is_file():
             with open(local_dir / config_file, encoding="utf-8") as file_obj:
                 stored = json.load(file_obj)
 
-        for metadata in (stored, config):
-            if metadata is None:
-                continue
-            values = metadata if isinstance(metadata, dict) else vars(metadata)
-            kind = values.get("model_type")
-            if model_cls is GPTRForCausalLM:
-                mismatch = kind in ("masked_diffusion", "uniform_diffusion", "continuous_diffusion")
-            else:
-                mismatch = kind != model_cls.config_class.model_type
-            if mismatch:
-                raise ValueError("Checkpoint architecture and model_type disagree")
+        check_model_type(model_cls, stored)
+        check_model_type(model_cls, config)
 
         def parse_config(value):
             if type(value) is model_cls.config_class:

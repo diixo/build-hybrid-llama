@@ -16,6 +16,33 @@ from pathlib import Path
 from typing import Optional
 
 
+def checkpoint_metadata(checkpoint):
+    """Read the model identity from export or SFT resume files before applying overrides."""
+    if not isinstance(checkpoint, dict):
+        return None, None
+    setup = checkpoint.get("setup")
+    if not isinstance(setup, dict):
+        setup = {}
+    for key in ("architecture", "config"):
+        if key in setup and key in checkpoint and checkpoint[key] != setup[key]:
+            raise ValueError(f"Conflicting checkpoint architecture metadata for {key}")
+    return (checkpoint.get("architecture", setup.get("architecture")),
+            checkpoint.get("config", setup.get("config")))
+
+
+def check_model_type(model_cls, config):
+    if config is None:
+        return
+    values = config if isinstance(config, dict) else vars(config)
+    kind = values.get("model_type")
+    if model_cls is GPTRForCausalLM:
+        mismatch = kind in ("masked_diffusion", "uniform_diffusion", "continuous_diffusion")
+    else:
+        mismatch = kind != model_cls.config_class.model_type
+    if mismatch:
+        raise ValueError("Checkpoint architecture and model_type disagree")
+
+
 @dataclass
 class GPTConfig:
     block_size: int = 1024  # max sequence length
@@ -523,9 +550,11 @@ class GPTRForCausalLM(TransformerBase):
 
         input_ids = input_ids.to(device=model_device, dtype=torch.long)
 
-        if eos_token_id is not None:
-            eos_token_id = getattr(self.config, "eos_token_id", eos_token_id)
+        if eos_token_id is None:
+            eos_token_id = self.config.eos_token_id
 
+        if pad_token_id is None:
+            pad_token_id = self.config.pad_token_id
         if pad_token_id is None:
             pad_token_id = eos_token_id if eos_token_id is not None else 0
 
@@ -557,6 +586,11 @@ class GPTRForCausalLM(TransformerBase):
 
                 # strong correspondence in length to idx_cond
                 assert am_cond.size(1) == idx_cond.size(1)
+                # A finished row can slide entirely past the last valid prompt token.
+                # Its logits are discarded. Leave live rows and the caller's mask intact.
+                if finished.any():
+                    am_cond = am_cond.clone()
+                    am_cond[finished, -1] = 1
                 logits = self(idx_cond, attention_mask=am_cond).logits  # (B, t, V)
 
             logits = logits[:, -1, :]       # (B, V)
@@ -655,12 +689,7 @@ class GPTRForCausalLM(TransformerBase):
         if local_dir is None:
             raise FileNotFoundError(f"Model path not found: {pretrained_model_name_or_path}")
 
-        # if the user passed config, prefer it; otherwise try to load config from a local config.json if present
-        if config is None:
-            config_path = local_dir / "config.json"
-            if config_path.is_file():
-                config = GPTConfig.from_json_file(str(config_path))
-
+        check_model_type(cls, config)
         if isinstance(config, dict):
             config = GPTConfig.from_dict(config)
         elif config is not None and not isinstance(config, GPTConfig):
@@ -688,9 +717,14 @@ class GPTRForCausalLM(TransformerBase):
             except TypeError:
                 checkpoint = torch.load(checkpoint_path, map_location=map_location)
 
-        checkpoint_config = None
-        if isinstance(checkpoint, dict) and "config" in checkpoint:
-            checkpoint_config = checkpoint["config"]
+        architecture, checkpoint_config = checkpoint_metadata(checkpoint)
+        config_path = local_dir / "config.json"
+        if checkpoint_config is None and config_path.is_file():
+            with config_path.open(encoding="utf-8") as stream:
+                checkpoint_config = json.load(stream)
+        if architecture and architecture != cls.__name__:
+            raise ValueError(f"Checkpoint architecture {architecture} cannot load as {cls.__name__}")
+        check_model_type(cls, checkpoint_config)
 
         if config is None and checkpoint_config is not None:
             if isinstance(checkpoint_config, GPTConfig):

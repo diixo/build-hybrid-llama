@@ -59,6 +59,62 @@ def test_training_scripts_do_not_pass_targets_as_attention_masks(script):
         assert sum(ast.unparse(n.func) == "stream_loss" for n in calls) == 2
 
 
+@pytest.mark.parametrize("config_eos, override", [(30, 30), (30, None), (60, 30)])
+def test_finished_row_can_leave_generation_window(config_eos, override):
+    x = torch.tensor([[10, 20, 30], [40, 50, 60]])
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(17)
+        model = GPTRForCausalLM(vocab_size=80, n_layer=1, n_head=2, n_embd=16,
+                                block_size=3, eos_token_id=config_eos, pad_token_id=0)
+    mask = torch.ones_like(x)
+    out = model.generate(x, attention_mask=mask, eos_token_id=override,
+                         pad_token_id=None if override is None else 0, max_new_tokens=4)
+    assert out[:, 3:].tolist() == [[30, 0, 0, 0], [60, 60, 60, 60]]
+    assert mask.all()
+    with pytest.raises(ValueError, match="valid token"):
+        model.generate(x, attention_mask=torch.zeros_like(x), max_new_tokens=1)
+
+
+@pytest.mark.parametrize("nested", [False, True])
+def test_diffusion_metadata_cannot_be_overridden_by_ar_config(tiny, tmp_path, nested):
+    from auto_config import AutoConfigModel
+    from modeling_diffusion import UniformDiffusionTransformer
+
+    args = dict(vocab_size=80, n_layer=1, n_head=2, n_embd=16, block_size=12,
+                eos_token_id=1, pad_token_id=0)
+    model = UniformDiffusionTransformer(**args).eval()
+    metadata = {"architecture": type(model).__name__, "config": model.config.to_dict()}
+    path = tmp_path / "model.pt"
+    payload = {"model": model.state_dict(), **({"setup": metadata} if nested else metadata)}
+    torch.save(payload, path)
+    for loader in (GPTRForCausalLM, AutoConfigModel):
+        with pytest.raises(ValueError, match="architecture"):
+            loader.from_pretrained(path, config=tiny.config)
+    loaded = AutoConfigModel.from_pretrained(path)
+    assert isinstance(loaded, UniformDiffusionTransformer)
+    x = torch.tensor([[1, 2, 3]])
+    torch.testing.assert_close(model(x).logits, loaded(x).logits)
+    if nested:
+        payload["architecture"] = "GPTRForCausalLM"
+        torch.save(payload, path)
+        with pytest.raises(ValueError, match="architecture"):
+            AutoConfigModel.from_pretrained(path, config=tiny.config)
+
+
+def test_raw_weights_respect_sibling_architecture_with_explicit_config(tmp_path, tiny):
+    from auto_config import AutoConfigModel
+    from modeling_diffusion import UniformDiffusionTransformer
+
+    model = UniformDiffusionTransformer(vocab_size=80, n_layer=1, n_head=2,
+                                        n_embd=16, block_size=12, eos_token_id=1, pad_token_id=0)
+    model.config.save_pretrained(tmp_path)
+    path = tmp_path / "pytorch_model.bin"
+    torch.save(model.state_dict(), path)
+    for loader in (GPTRForCausalLM, AutoConfigModel):
+        with pytest.raises(ValueError, match="architecture"):
+            loader.from_pretrained(path, config=tiny.config)
+
+
 def test_original_logits_greedy_and_checkpoint(tmp_path, tiny):
     x = torch.tensor([[10, 20, 30], [40, 50, 60]])
     logits = tiny(x).logits
