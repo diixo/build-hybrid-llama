@@ -27,27 +27,14 @@ class TrainerConfig:
 
 class AutoGPTModel:
 
-    MODEL_MAP = {
-        "gptr": GPTRForCausalLM,
-        "llama": GPTRForCausalLM,
-    }
-
     MODEL_FACTORY_MAP = {
         "gptr": create_hf_gptr,
         "llama": create_hf_llama,
     }
 
-    CONFIG_MAP = {
-        "gptr": dict(),
-        "llama": dict(rope_base=10000.0, use_rope=True),
-    }
-
 
     @staticmethod
-    def from_config(model_type: str, use_hf=False, tokenizer_type="gpt2"):
-
-        if model_type not in AutoGPTModel.MODEL_MAP:
-            raise ValueError(f"Unknown model_type: {model_type}")
+    def from_config(model_type: str, tokenizer_type: str = "gpt-noomo-32k"):
 
         tokenizer = GPT2TokenizerFast.from_pretrained(f"data/{tokenizer_type}", local_files_only=True)
 
@@ -55,39 +42,20 @@ class AutoGPTModel:
         vocab_sz = len(tokenizer.get_vocab())   # size include special tokens
         print("Vocab size: tokenizer =", vocab_sz)
 
-        if True:
-            # Check alls special tokens
-            print(f"Special tokens =", tokenizer.special_tokens_map)
 
-            # Check eos_token_id and the token itself
-            if tokenizer.pad_token is None:
-                tokenizer.pad_token = tokenizer.eos_token
-            print("EOS token string:", repr(tokenizer.convert_ids_to_tokens(tokenizer.eos_token_id)))
+        # Check alls special tokens
+        print(f"Special tokens =", tokenizer.special_tokens_map)
+
+        # Check eos_token_id and the token itself
+        if tokenizer.pad_token is None:
+            tokenizer.pad_token = tokenizer.eos_token
+        print("EOS token string:", repr(tokenizer.convert_ids_to_tokens(tokenizer.eos_token_id)))
 
 
-        if use_hf:
-            if model_type not in AutoGPTModel.MODEL_FACTORY_MAP:
-                raise ValueError(f"Unknown model_type: {model_type}")
+        if model_type not in AutoGPTModel.MODEL_FACTORY_MAP:
+            raise ValueError(f"Unknown model_type: {model_type}")
 
-            model = AutoGPTModel.MODEL_FACTORY_MAP[model_type](tokenizer)
-        else:
-            config_kwargs = AutoGPTModel.CONFIG_MAP[model_type]
-
-            config_kwargs.update({
-                "block_size": MAX_LEN,
-                "vocab_size": vocab_sz,
-                "n_layer": 12,
-                "n_head": 12,
-                "n_embd": 768,
-                "flash_attn": True,
-                "model_type": model_type,
-            })
-
-            print(f"config_kwargs =\n{json.dumps(config_kwargs, indent=2)}")
-
-            # get the model class
-            model_cls = AutoGPTModel.MODEL_MAP[model_type]
-            model = model_cls(**config_kwargs)
+        model = AutoGPTModel.MODEL_FACTORY_MAP[model_type](tokenizer)
 
         return model, tokenizer
 
@@ -423,16 +391,15 @@ def plot_losses(losses1: list, label1: str, losses2: list, label2: str, x_label:
 
 if __name__ == "__main__":
 
-    model_type = "llama"
     tokenizer_type = "gpt-noomo-32k"
 
 
     train_config = TrainerConfig(epochs=25, batch_size=32, grad_accum_steps=1)
 
     ################################################################################################################
-    model, tokenizer = AutoGPTModel.from_config(model_type=model_type, use_hf=False, tokenizer_type=tokenizer_type)
+    model_gptr, tokenizer = AutoGPTModel.from_config(model_type="gptr", tokenizer_type=tokenizer_type)
 
-    model_hf, tokenizer = AutoGPTModel.from_config(model_type=model_type, use_hf=True, tokenizer_type=tokenizer_type)
+    model_hf, tokenizer = AutoGPTModel.from_config(model_type="llama", tokenizer_type=tokenizer_type)
     ################################################################################################################
 
     dataset = TextDataset("data/dataset.txt", tokenizer, max_seq_length=MAX_LEN)
@@ -443,16 +410,16 @@ if __name__ == "__main__":
     trainer_hf = Trainer(model_hf, dataset, train_config)
 
     train_config.learning_rate = 8e-5
-    trainer = Trainer(model, dataset, train_config)
+    trainer_gptr = Trainer(model_gptr, dataset, train_config)
 
     ################################################################################################################
 
     epoch_losses_hf, step_losses_hf = trainer_hf.train_hf()
 
-    epoch_losses, step_losses = trainer.train()
+    epoch_losses, step_losses = trainer_gptr.train()
 
     ################################################################################################################
 
-    plot_losses(epoch_losses_hf, type(model_hf).__name__, epoch_losses, type(model).__name__, "Epochs")
+    plot_losses(epoch_losses_hf, type(model_hf).__name__, epoch_losses, type(model_gptr).__name__, "Epochs")
 
-    plot_losses(step_losses_hf, type(model_hf).__name__, step_losses, type(model).__name__, "Steps")
+    plot_losses(step_losses_hf, type(model_hf).__name__, step_losses, type(model_gptr).__name__, "Steps")
