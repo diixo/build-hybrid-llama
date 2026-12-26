@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_diagnose.py::test_budgets_share_the_initial_noise_and_replay_the_original_eight_steps",
     "tests/test_sft.py::test_noomo_all_eight_preserve_role_boundary_and_json",
     "tests/test_training.py::test_toy8_cli_uses_the_full_vocabulary_and_all_examples",
     "tests/test_uniform.py::test_gidd_loss_matches_scalar_including_unchanged_tokens",
