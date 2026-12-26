@@ -89,6 +89,32 @@ individual answers. No checkpoints are written. See the
 [protocol](docs/adr/0006-decoding.md), [results](docs/experiments/toy8-decoding-2026-12-26.json)
 and [interpretation](docs/gptr-diffusion/STATUS.md).
 
+## Does moving the fact closer to the answer help?
+
+The [memory-order experiment](diffusion/memory_order.py) trains Uniform on the same
+eight examples with the fact either before the question (`memory_first`, the default)
+or after it (`user_first`). It evaluates both prompt orders on each frozen model.
+From the repository root, run the first command to create any missing checkpoints
+and the second to repeat the evaluation without training.
+
+```bash
+python -m diffusion.memory_order --train-missing
+python -m diffusion.memory_order
+```
+
+The six local checkpoints use about 198 MiB in `train_products/toy8-layout/`.
+Each contains 500 updates for one order and training seed. Use a separate
+`--checkpoint-dir` for a different training budget. Both commands print a summary.
+Add `--output train_products/replay.json` to keep individual answers in a new file.
+An existing output file or incompatible checkpoint stops the run.
+
+In the [recorded run](docs/experiments/toy8-memory-order-2026-12-26.json), the first
+predicted token stayed the same when the fact changed in all 60 paired checks per
+configuration. After eight steps, the default gave 54 exact answers out of 120.
+Training and evaluating with the question first gave 46. These counts come from
+repeated prompts seen during training. See the [protocol](docs/adr/0007-memory-order.md)
+and [results by task](docs/gptr-diffusion/STATUS.md).
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
