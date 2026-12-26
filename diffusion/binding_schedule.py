@@ -36,22 +36,27 @@ def design():
     return [varied[0]] * 6, varied, held
 
 
-def datasets(tokenizer):
-    def group(rows, key):
-        batch = chat_batch([r.chat() for r in rows], tokenizer, capacity=2)
-        return Group(tuple(f"{key}-{i}" for i in range(len(rows))), batch, 2)
+def group(rows, key, tokenizer):
+    batch = chat_batch([r.chat() for r in rows], tokenizer, capacity=2)
+    return Group(tuple(f"{key}-{i}" for i in range(len(rows))), batch, 2)
 
+
+def datasets(tokenizer):
     fixed, varied, held = design()
-    cycle = [group(rows, f"block-{i}") for i, rows in enumerate(varied)]
+    cycle = [group(rows, f"block-{i}", tokenizer) for i, rows in enumerate(varied)]
     return ({"fixed": [cycle[0]] * len(fixed), "varied": cycle},
-            {"common": (fixed[0], cycle[0]), "held": (held, group(held, "held"))})
+            {"common": (fixed[0], cycle[0]), "held": (held, group(held, "held", tokenizer))})
 
 
 def _train(path, model, blocks, allowed, seed, steps, loss, setup):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
-    inputs = torch.empty((steps, *blocks[0].batch.tokens.shape), dtype=torch.long)
+    # GPT-R predicts at the previous position. Its last input is the clean letter.
+    ar = loss == "gptr"
+    source = blocks[0].batch.tokens
+    shape = source[:, :-1].shape if ar else source.shape
+    inputs = torch.empty((steps, *shape), dtype=torch.long)
     model.train()
     for step in range(steps):
         group = blocks[step % len(blocks)]
@@ -61,14 +66,16 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup):
             nonlocal seen
             tokens, valid = args
             part = slice(seen, seen + len(tokens))
-            if not torch.equal(valid, group.batch.valid[part]):
+            expected = group.batch.valid[part]
+            if not torch.equal(valid, expected[:, :-1] if ar else expected):
                 raise ValueError("Unexpected training mask")
             inputs[step, part].copy_(tokens)
             seen += len(tokens)
 
         optimizer.zero_grad(set_to_none=True)
         with model.register_forward_pre_hook(capture):
-            backward_window(model, [group], allowed, rng, MICROBATCH_SIZE, uniform_loss=loss)
+            options = {} if ar else {"uniform_loss": loss}
+            backward_window(model, [group], allowed, rng, MICROBATCH_SIZE, **options)
         if seen != len(group.ids):
             raise ValueError("Incomplete training step")
         torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
@@ -80,11 +87,13 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup):
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False):
-    if arm not in ("fixed", "varied") or len(blocks) != 6 or not 1 <= steps <= STEPS:
+    if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= STEPS:
         raise ValueError("Invalid schedule")
     allowed = support(tokenizer)
-    model = _build("uniform_diffusion", tokenizer, allowed, seed)
-    setup = _setup(model, blocks, allowed, seed, MICROBATCH_SIZE, uniform_loss=loss)
+    ar = loss == "gptr"
+    model = _build("gptr" if ar else "uniform_diffusion", tokenizer, allowed, seed)
+    options = {} if ar else {"uniform_loss": loss}
+    setup = _setup(model, blocks, allowed, seed, MICROBATCH_SIZE, **options)
     setup.update(arm=arm, steps=steps)
     path = Path(directory) / f"{arm}-{loss}-{seed}.pt"
     initial = weight_digest(model)
@@ -98,12 +107,15 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     if state["weights"] != weight_digest(model):
         raise ValueError("Checkpoint weights differ")
     inputs = state["train_inputs"]
-    if inputs.shape != (steps, *blocks[0].batch.tokens.shape) or inputs.dtype != torch.long:
+    source = blocks[0].batch.tokens
+    shape = source[:, :-1].shape if ar else source.shape
+    if inputs.shape != (steps, *shape) or inputs.dtype != torch.long:
         raise ValueError("Invalid shape of training inputs")
     rng = torch.Generator().manual_seed(seed)
     for i, actual in enumerate(inputs):
         batch = blocks[i % len(blocks)].batch
-        if not torch.equal(actual, corrupt_uniform(*batch, allowed, generator=rng).tokens):
+        expected = batch.tokens[:, :-1] if ar else corrupt_uniform(*batch, allowed, generator=rng).tokens
+        if not torch.equal(actual, expected):
             raise ValueError("Unexpected training inputs")
     if not torch.equal(state["rng"], rng.get_state()):
         raise ValueError("Training RNG mismatch")
