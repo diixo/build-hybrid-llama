@@ -115,6 +115,29 @@ Training and evaluating with the question first gave 46. These counts come from
 repeated prompts seen during training. See the [protocol](docs/adr/0007-memory-order.md)
 and [results by task](docs/gptr-diffusion/STATUS.md).
 
+## Does shared noise during training help the model use a fact?
+
+The [paired noise test](diffusion/memory_noise.py) keeps the fact before the question.
+For each pair of different facts it compares independent corruption with a shared
+noise level, replacement positions and random IDs. Each row keeps its own target.
+Arithmetic and JSON examples receive the same draws in both experiments.
+
+```bash
+python -m diffusion.memory_noise --train-missing
+python -m diffusion.memory_noise
+```
+
+The first command reuses `memory_first-*.pt` and trains any missing models, including
+three `paired_noise-*.pt` files (about 99 MiB total), in `train_products/toy8-layout/`.
+The second only evaluates saved weights. Add `--output train_products/noise.json`
+to write a new report with predictions for each seed.
+
+For the question about a box code, success requires answering 4 when the code is 4
+and 7 when the code is 7, starting from the same random answer. Both training modes
+scored 0/60 across the two memory pairs at the first prediction and after eight steps.
+Independent noise remains the default. See the [protocol](docs/adr/0008-paired-noise.md)
+and [per-seed results](docs/experiments/toy8-memory-noise-2026-12-26.json).
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
