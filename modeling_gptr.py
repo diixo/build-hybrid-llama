@@ -345,7 +345,7 @@ class GPTOutput:
         return (self.loss, self.logits)
 
 
-class GPTRForCausalLM(nn.Module):
+class TransformerBase(nn.Module):
     config_class = GPTConfig
 
     def __init__(self, config: GPTConfig | dict | None = None, **kwargs):
@@ -395,6 +395,32 @@ class GPTRForCausalLM(nn.Module):
                 state[head_key] = state[head_key].clone()
         return state
 
+    def _init_weights(self, module):
+        if isinstance(module, nn.Linear):
+            std = 0.02
+            if hasattr(module, 'NANOGPT_SCALE_INIT'):
+                std *= (2 * self.config.n_layer) ** -0.5
+            torch.nn.init.normal_(module.weight, mean=0.0, std=std)
+            if module.bias is not None:
+                torch.nn.init.zeros_(module.bias)
+        elif isinstance(module, nn.Embedding):
+            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
+
+
+    def _logits(self, input_ids, attention_mask, *, causal, segment_ids=None):
+        length = input_ids.size(1)
+        if not 0 < length <= self.config.block_size:
+            raise ValueError(f"Invalid sequence length {length} for context {self.config.block_size}")
+        x = self.transformer.wte(input_ids)
+        if not self.config.use_rope:
+            positions = torch.arange(length, device=input_ids.device)
+            x = x + self.transformer.wpe(positions)
+        for block in self.transformer.h:
+            x = block(x, attention_mask=attention_mask, causal=causal, segment_ids=segment_ids)
+        return self.lm_head(self.transformer.ln_f(x))
+
+
+class GPTRForCausalLM(TransformerBase):
     def prepare_inputs_for_generation(self, input_ids, past_key_values=None, attention_mask=None, **kwargs):
         return {
             "input_ids": input_ids,
@@ -402,25 +428,7 @@ class GPTRForCausalLM(nn.Module):
         }
 
     def forward(self, input_ids, attention_mask=None, labels=None, return_dict: bool = True):
-        # input_ids is of shape (B, T)
-        B, T = input_ids.size()
-        assert T <= self.config.block_size, f"Cannot forward sequence of length {T}, block size is only {self.config.block_size}"
-
-        tok_emb = self.transformer.wte(input_ids) # token embeddings of shape (B, T, n_embd)
-        if self.config.use_rope:
-            x = tok_emb
-        else:
-            # forward the token and posisition embeddings
-            pos = torch.arange(0, T, dtype=torch.long, device=input_ids.device) # shape (T)
-            pos_emb = self.transformer.wpe(pos) # position embeddings of shape (T, n_embd)
-            x = tok_emb + pos_emb
-
-        # forward the blocks of the transformer
-        for block in self.transformer.h:
-            x = block(x, attention_mask=attention_mask)
-        # forward the final layernorm and the classifier
-        x = self.transformer.ln_f(x)
-        logits = self.lm_head(x) # (B, T, vocab_size)
+        logits = self._logits(input_ids, attention_mask, causal=True)
         loss = None
         if labels is not None:
             if attention_mask is not None:
@@ -441,18 +449,6 @@ class GPTRForCausalLM(nn.Module):
         if return_dict:
             return output
         return output.to_tuple()
-
-
-    def _init_weights(self, module):
-        if isinstance(module, nn.Linear):
-            std = 0.02
-            if hasattr(module, 'NANOGPT_SCALE_INIT'):
-                std *= (2 * self.config.n_layer) ** -0.5
-            torch.nn.init.normal_(module.weight, mean=0.0, std=std)
-            if module.bias is not None:
-                torch.nn.init.zeros_(module.bias)
-        elif isinstance(module, nn.Embedding):
-            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
 
     def configure_optimizers(self, weight_decay, learning_rate, device_type, master_process):

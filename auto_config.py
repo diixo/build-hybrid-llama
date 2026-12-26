@@ -1,6 +1,5 @@
 
 import json
-from transformers import GPT2TokenizerFast
 from modeling_gptr import GPTRForCausalLM, GPTConfig
 from pathlib import Path
 import torch
@@ -34,6 +33,10 @@ class AutoConfigModel:
         if not architecture or architecture == GPTRForCausalLM.__name__:
             return GPTRForCausalLM
 
+        if architecture == "MaskedDiffusionTransformer":
+            from modeling_diffusion import MaskedDiffusionTransformer
+            return MaskedDiffusionTransformer
+
         raise ValueError(f"Unsupported architecture: {architecture}")
 
 
@@ -42,6 +45,8 @@ class AutoConfigModel:
 
         if size_type not in AutoConfigModel.SIZE_MAP:
             raise ValueError(f"Unknown size_type: {size_type}")
+
+        from transformers import GPT2TokenizerFast
 
         tokenizer = GPT2TokenizerFast.from_pretrained(f"data/{tokenizer_type}", local_files_only=True)
 
@@ -84,21 +89,7 @@ class AutoConfigModel:
 
         if not os.path.exists(file_path): return None
 
-        ckpt = torch.load(file_path, map_location="cpu", weights_only=False)
-
-        extra = ckpt.get("extra", {})
-        print("extra:", extra)
-
-        config = ckpt['config']
-
-        # get the model class from mapping
-        model_cls = AutoConfigModel._resolve_model_class(ckpt.get("architecture", None))
-
-        # create the model instance use mapped class
-        model = model_cls(**config) if isinstance(config, dict) else model_cls(config)
-        model.load_state_dict(ckpt['model'])
-        model.eval()
-        return model
+        return AutoConfigModel.from_pretrained(file_path, local_files_only=True)
 
 
     @staticmethod
@@ -113,7 +104,7 @@ class AutoConfigModel:
         config: GPTConfig | dict | None = None,
     ):
         """
-        Load a GPTRForCausalLM checkpoint from a local path or a Hugging Face Hub repository.
+        Load a GPT-R or MaskedDiffusionTransformer checkpoint from a local path or a Hugging Face Hub repository.
 
         Supported checkpoint formats:
         1) raw state_dict
@@ -222,33 +213,33 @@ class AutoConfigModel:
                 checkpoint = torch.load(checkpoint_path, map_location=map_location)
 
 
-        if isinstance(config, GPTConfig):
-            model_config = config
-        else:
-            checkpoint_config = None
-            if isinstance(checkpoint, dict) and "config" in checkpoint:
-                checkpoint_config = checkpoint["config"]
-            else:
-                config_path = local_dir / config_file
-                if config_path.is_file():
-                    with open(config_path, "r", encoding="utf-8") as file_obj:
-                        checkpoint_config = json.load(file_obj)
+        architecture = checkpoint.get("architecture") if isinstance(checkpoint, dict) else None
+        model_cls = AutoConfigModel._resolve_model_class(architecture)
+        stored = checkpoint.get("config") if isinstance(checkpoint, dict) else None
+        if stored is None and config is None and (local_dir / config_file).is_file():
+            with open(local_dir / config_file, encoding="utf-8") as file_obj:
+                stored = json.load(file_obj)
 
-            if config is not None:
-                checkpoint_config = config
+        for metadata in (stored, config):
+            if metadata is None:
+                continue
+            values = metadata if isinstance(metadata, dict) else vars(metadata)
+            is_diffusion = values.get("model_type") == "masked_diffusion"
+            if is_diffusion != (model_cls is not GPTRForCausalLM):
+                raise ValueError("Checkpoint architecture and model_type disagree")
 
-            if checkpoint_config is None:
-                raise ValueError(
-                    "Model config not found. Provide config=..., store it inside the checkpoint, "
-                    f"or add {config_file} next to the weights."
-                )
+        def parse_config(value):
+            if type(value) is model_cls.config_class:
+                return value
+            values = value if isinstance(value, dict) else vars(value)
+            return model_cls.config_class(**values)
 
-            if isinstance(checkpoint_config, GPTConfig):
-                model_config = checkpoint_config
-            elif isinstance(checkpoint_config, dict):
-                model_config = GPTConfig(**checkpoint_config)
-            else:
-                model_config = GPTConfig(**vars(checkpoint_config))
+        if config is None and stored is None:
+            raise ValueError("Model config missing from checkpoint, arguments and config.json")
+        model_config = parse_config(config if config is not None else stored)
+        if model_cls is not GPTRForCausalLM:
+            if stored is None or parse_config(stored) != model_config:
+                raise ValueError("Diffusion checkpoint and requested configuration disagree")
 
         if isinstance(checkpoint, dict) and "model" in checkpoint:
             state_dict = checkpoint["model"]
@@ -265,9 +256,6 @@ class AutoConfigModel:
                     clean_key = clean_key[len(prefix):]
             cleaned_state_dict[clean_key] = value
 
-        architecture = checkpoint.get("architecture") if isinstance(checkpoint, dict) else None
-
-        model_cls = AutoConfigModel._resolve_model_class(architecture)
         model = model_cls(config=model_config)
         model.load_state_dict(cleaned_state_dict, strict=strict)
         model.eval()
