@@ -258,10 +258,10 @@ class Trainer:
 					input_ids, labels, attention_mask, dataset_token_count = self._next_batch()
 
 					with torch.autocast(device_type=self.device_type, dtype=torch.bfloat16, enabled=self.device_type == "cuda"):
-						raw_loss = self.model(input_ids, labels, attention_mask=attention_mask).loss
+						raw_loss = self.model(input_ids=input_ids, attention_mask=attention_mask, labels=labels).loss
 
 					raw = float(raw_loss.detach().cpu().item())
-					valid_tokens = int((labels != -100).sum().item())
+					valid_tokens = int((labels[:, 1:] != -100).sum().item())
 
 					total_loss_sum += raw * valid_tokens
 					total_loss_tokens += valid_tokens

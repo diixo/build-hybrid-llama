@@ -10,6 +10,7 @@ import torch
 from hellaswag import render_example, iterate_examples, get_most_likely_row
 from auto_config import AutoConfigModel
 from dataloader import DataLoaderLite
+from causal_training import stream_loss
 from utils import generate_text
 from transformers import GPT2TokenizerFast
 
@@ -109,8 +110,7 @@ if __name__ == "__main__":
                     x, y = val_loader.next_batch()
                     x, y = x.to(device), y.to(device)
                     with torch.autocast(device_type=device_type, dtype=torch.bfloat16):
-                        output = model(x, y)
-                        logits, loss = output.logits, output.loss
+                        loss = stream_loss(model, x, y)
                     loss = loss / val_loss_steps
                     val_loss_accum += loss.detach()
 
@@ -171,8 +171,7 @@ if __name__ == "__main__":
             x, y = x.to(device), y.to(device)
 
             with torch.autocast(device_type=device_type, dtype=torch.bfloat16):
-                output = model(x, y)
-                logits, loss = output.logits, output.loss
+                loss = stream_loss(model, x, y)
             # we have to scale the loss to account for gradient accumulation,
             # because the gradients just add on each successive backward().
             # addition of gradients corresponds to a SUM in the objective, but
