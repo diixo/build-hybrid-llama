@@ -20,11 +20,30 @@ def targets(model, batch):
     raise ValueError("Only GPT-R and Uniform are supported for toy8")
 
 
-def backward_window(model, groups, allowed, generator, microbatch_size):
+def _pair_rows(model, groups, noise_pairs):
+    """Resolve stable example IDs before splitting a task window into microbatches."""
+    result = [[] for _ in groups]
+    if not noise_pairs:
+        return result
+    if not isinstance(model, UniformDiffusionTransformer):
+        raise ValueError("Shared noise requires Uniform")
+    positions = {key: (i, j) for i, group in enumerate(groups) for j, key in enumerate(group.ids)}
+    if len(positions) != sum(len(g.ids) for g in groups):
+        raise ValueError("Noise pairing needs unique example IDs")
+    for left, right in noise_pairs:
+        if left not in positions or right not in positions or positions[left][0] != positions[right][0]:
+            raise ValueError("Each pair must belong to the same task window")
+        group, row = positions[left]
+        result[group].append((row, positions[right][1]))
+    return result
+
+
+def backward_window(model, groups, allowed, generator, microbatch_size, *, noise_pairs=()):
     """Accumulate the mean over examples, including a smaller final microbatch."""
     total = sum(len(g.ids) for g in groups)
     loss_sum, changed = 0., 0
-    for ids, batch, width in groups:
+    by_group = _pair_rows(model, groups, noise_pairs)
+    for (ids, batch, width), pairs in zip(groups, by_group, strict=True):
         clean = batch.tokens[:, -width:]
         eligible = targets(model, batch)[:, -width:]
         if isinstance(model, GPTRForCausalLM):
@@ -32,7 +51,7 @@ def backward_window(model, groups, allowed, generator, microbatch_size):
             draw = None
         else:
             # Draw once before splitting so RNG consumption does not depend on the split.
-            draw = corrupt_uniform(*batch, allowed, generator=generator)
+            draw = corrupt_uniform(*batch, allowed, generator=generator, pairs=pairs)
             inputs, valid = draw.tokens, batch.valid
             changed += int((inputs != batch.tokens).sum())
         for start in range(0, len(ids), microbatch_size):
@@ -53,23 +72,29 @@ def backward_window(model, groups, allowed, generator, microbatch_size):
     return loss_sum, changed
 
 
-def _setup(model, groups, allowed, seed, microbatch_size):
+def _setup(model, groups, allowed, seed, microbatch_size, *, noise_pairs=()):
     # Bind the fixed data order, template, capacity and clean vocabulary to the checkpoint.
     data = [(g.ids, g.capacity, [x.tolist() for x in g.batch]) for g in groups]
     digest = sha256(json.dumps([data, allowed.tolist()]).encode()).hexdigest()
-    return {
+    setup = {
         "version": 1, "architecture": type(model).__name__, "config": model.config.to_dict(),
         "data": digest, "seed": seed, "microbatch_size": microbatch_size,
     }
+    # Keep independent-noise checkpoints compatible with the original setup.
+    if noise_pairs:
+        setup["noise_pairs"] = noise_pairs
+    return setup
 
 
-def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, resume=None):
+def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, resume=None,
+          noise_pairs=()):
     """Run to a total number of updates. Fixed LR, CPU FP32, no dropout or shuffling."""
     if not groups or not 1 <= steps <= 500 or not 1 <= microbatch_size <= 8:
         raise ValueError("Expected examples, 1–500 updates and a microbatch size of 1–8")
     if save is not None and Path(save).exists():
         raise FileExistsError(save)
-    setup = _setup(model, groups, allowed, seed, microbatch_size)
+    noise_pairs = tuple(tuple(pair) for pair in noise_pairs)
+    setup = _setup(model, groups, allowed, seed, microbatch_size, noise_pairs=noise_pairs)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
     generator = torch.Generator().manual_seed(seed)
     start = changed = 0
@@ -88,7 +113,8 @@ def train(model, groups, allowed, *, steps, seed, microbatch_size, save=None, re
     model.train()
     for _ in range(start, steps):
         optimizer.zero_grad(set_to_none=True)
-        loss, replacements = backward_window(model, groups, allowed, generator, microbatch_size)
+        loss, replacements = backward_window(model, groups, allowed, generator, microbatch_size,
+                                             noise_pairs=noise_pairs)
         torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
         optimizer.step()
         changed += replacements

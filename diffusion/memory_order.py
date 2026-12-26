@@ -22,31 +22,35 @@ def _rows():
 
 
 @torch.no_grad()
+def reference_trial(model, tokenizer, groups, rows, *, decode_seed):
+    """Evaluate one checkpoint on the reference trajectory and return its initial noise."""
+    model.eval()
+    generator = torch.Generator().manual_seed(decode_seed)
+    first, sample, pairs, noise = [], [], {}, []
+    for group in groups:
+        observed, initial, answer, _, _ = _trace(model, group, REFERENCE_STEPS, generator)
+        noise.append(observed[:, -group.capacity:])
+        pairs.update(memory_probe(model, tokenizer, group, observed, rows))
+        first.append(initial)
+        sample.append(answer)
+    return {
+        "memory_probe": pairs,
+        "first": _measure(tokenizer, groups, rows, first),
+        "sample": _measure(tokenizer, groups, rows, sample),
+    }, noise
+
+
 def paired_trial(model, tokenizer, inputs, *, decode_seed):
     """Change only the prompt layout and reuse the eight-step sampler's random stream."""
     rows = _rows()
-    model.eval()
     result = {}
-    noise = []
+    noise = None
     for order in MEMORY_ORDERS:
-        generator = torch.Generator().manual_seed(decode_seed)
-        groups = inputs[order]
-        first, sample, pairs = [], [], {}
-        for i, group in enumerate(groups):
-            observed, initial, answer, _, _ = _trace(model, group, REFERENCE_STEPS, generator)
-            window = observed[:, -group.capacity:]
-            if order == MEMORY_ORDERS[0]:
-                noise.append(window)
-            elif not torch.equal(window, noise[i]):
-                raise RuntimeError("Initial noise differs across prompt layouts")
-            pairs.update(memory_probe(model, tokenizer, group, observed, rows))
-            first.append(initial)
-            sample.append(answer)
-        result[order] = {
-            "memory_probe": pairs,
-            "first": _measure(tokenizer, groups, rows, first),
-            "sample": _measure(tokenizer, groups, rows, sample),
-        }
+        result[order], windows = reference_trial(model, tokenizer, inputs[order], rows,
+                                                 decode_seed=decode_seed)
+        if noise is not None and any(not torch.equal(a, b) for a, b in zip(noise, windows, strict=True)):
+            raise RuntimeError("Initial noise differs across prompt layouts")
+        noise = windows
     for key, row in rows.items():
         if not row["memory"]:
             for mode in ("first", "sample"):
@@ -72,30 +76,45 @@ def summarize(trials):
     return summary
 
 
-def _load_or_train(path, model, groups, allowed, seed, steps, train_missing):
+def _load_or_train(path, model, groups, allowed, seed, steps, train_missing, *, noise_pairs=()):
     """Always evaluate the serialized checkpoint, including on the first run."""
     if train_missing and not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         train(model, groups, allowed, steps=steps, seed=seed,
-              microbatch_size=MICROBATCH_SIZE, save=path)
+              microbatch_size=MICROBATCH_SIZE, save=path, noise_pairs=noise_pairs)
     state = torch.load(path, map_location="cpu", weights_only=True)
-    if state["setup"] != _setup(model, groups, allowed, seed, MICROBATCH_SIZE):
+    setup = _setup(model, groups, allowed, seed, MICROBATCH_SIZE, noise_pairs=noise_pairs)
+    if state["setup"] != setup:
         raise ValueError(f"Training settings differ for {path.name}")
     if state["step"] != steps:
         raise ValueError(f"Expected {steps} steps, got {state['step']} in {path.name}")
     model.load_state_dict(state["model"])
     model.eval().requires_grad_(False)
-    return state["changed"]
+    return state["changed"], sha256(bytes(state["rng"].tolist())).hexdigest()
 
 
-def compare_orders(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
-                   decode_seeds=DECODE_SEEDS, train_missing=False):
-    """Cross the two training layouts with both prompt layouts on each frozen model."""
+def _validate_run(steps, seeds, decode_seeds):
     for values in (seeds, decode_seeds):
         if not values or len(set(values)) != len(values):
             raise ValueError("Provide distinct seeds in each nonempty list")
     if not 1 <= steps <= 500:
         raise ValueError("Expected 1–500 training steps")
+
+
+def _report(steps, summary, runs):
+    return {
+        "experiment": "E0", "dataset": "toy8", "model": "uniform_diffusion",
+        "tokenizer_sha256": sha256(TOKENIZER.read_bytes()).hexdigest(),
+        "data_sha256": sha256(TOY.read_bytes()).hexdigest(),
+        "steps": steps, "microbatch_size": MICROBATCH_SIZE, "decode_steps": REFERENCE_STEPS,
+        "summary": summary, "runs": runs,
+    }
+
+
+def compare_orders(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
+                   decode_seeds=DECODE_SEEDS, train_missing=False):
+    """Cross the two training layouts with both prompt layouts on each frozen model."""
+    _validate_run(steps, seeds, decode_seeds)
     tokenizer = noomo_tokenizer()
     allowed = support(tokenizer)
     inputs = {order: toy_groups(tokenizer, memory_order=order) for order in MEMORY_ORDERS}
@@ -107,9 +126,11 @@ def compare_orders(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
             model = _build("uniform_diffusion", tokenizer, allowed, seed)
             initial = weight_digest(model)
             path = Path(checkpoint_dir) / f"{order}-{seed}.pt"
-            changed = _load_or_train(path, model, inputs[order], allowed, seed, steps, train_missing)
-            if paired.setdefault(seed, (initial, changed)) != (initial, changed):
-                raise RuntimeError("Different initialization or replacement counts")
+            changed, rng = _load_or_train(path, model, inputs[order], allowed, seed, steps,
+                                          train_missing)
+            signature = initial, changed, rng
+            if paired.setdefault(seed, signature) != signature:
+                raise RuntimeError("Different initialization, replacement counts or random streams")
             frozen = weight_digest(model)
             trials = []
             for decode_seed in decode_seeds:
@@ -124,17 +145,11 @@ def compare_orders(checkpoint_dir=CHECKPOINTS, *, steps=500, seeds=SEEDS,
                          "changed_tokens": changed, "trials": trials})
         for layout, trials in totals.items():
             summary[f"{order}/{layout}"] = summarize(trials)
-    return {
-        "experiment": "E0", "dataset": "toy8", "model": "uniform_diffusion",
-        "tokenizer_sha256": sha256(TOKENIZER.read_bytes()).hexdigest(),
-        "data_sha256": sha256(TOY.read_bytes()).hexdigest(),
-        "steps": steps, "microbatch_size": MICROBATCH_SIZE, "decode_steps": REFERENCE_STEPS,
-        "summary": summary, "runs": runs,
-    }
+    return _report(steps, summary, runs)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def _cli(compare, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--checkpoint-dir", type=Path, default=CHECKPOINTS)
     parser.add_argument("--steps", type=int, default=500, help="Expected updates per checkpoint")
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
@@ -146,12 +161,16 @@ def main():
     if output and (output.exists() or not output.parent.is_dir()):
         parser.error("Use a new output filename inside an existing directory")
     torch.set_num_threads(1)
-    report = compare_orders(**args)
+    report = compare(**args)
     if output:
         with output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
             stream.write("\n")
     print(json.dumps(report["summary"], indent=2, allow_nan=False))
+
+
+def main():
+    _cli(compare_orders, __doc__)
 
 
 if __name__ == "__main__":

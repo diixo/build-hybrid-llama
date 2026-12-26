@@ -27,12 +27,26 @@ def _uniform_ids(shape, allowed, generator):
     return choices[index]
 
 
-def corrupt_uniform(tokens, valid, eligible, allowed, *, times=None, generator=None):
-    """Redraw from the entire clean support, including the original token."""
+def corrupt_uniform(tokens, valid, eligible, allowed, *, times=None, generator=None, pairs=()):
+    """Redraw from the entire clean support, including the original token.
+
+    Each (source, partner) shares the source's time, redraw decisions and random
+    IDs. Both examples retain their own clean tokens on every other position.
+    """
     validate_targets(tokens, eligible)
     if valid.shape != tokens.shape or valid.dtype != torch.bool or (eligible & ~valid).any():
         raise ValueError("Only valid targets can be noised")
     _check_ids(tokens[eligible], allowed)
+    if pairs:
+        sources = list(range(len(tokens)))
+        used = set()
+        for left, right in pairs:
+            if (left == right or left in used or right in used
+                    or not 0 <= left < len(tokens) or not 0 <= right < len(tokens)
+                    or not torch.equal(eligible[left], eligible[right])):
+                raise ValueError("Expected disjoint row pairs with aligned targets")
+            used.update((left, right))
+            sources[right] = left
     if times is None:
         # Linear noise schedule truncated to log-SNR in [-9, 9].
         low = 1 / (1 + exp(9))
@@ -44,6 +58,9 @@ def corrupt_uniform(tokens, valid, eligible, allowed, *, times=None, generator=N
         times = times.to(device=tokens.device, dtype=torch.float32)
     redraw = torch.rand(tokens.shape, device=tokens.device, generator=generator) < times
     candidates = _uniform_ids(tokens.shape, allowed, generator)
+    if pairs:
+        # Draw for all rows first so unrelated examples and future batches keep their RNG stream.
+        times, redraw, candidates = times[sources], redraw[sources], candidates[sources]
     return UniformDraw(torch.where(eligible & redraw, candidates, tokens), times)
 
 
