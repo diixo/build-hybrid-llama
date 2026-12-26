@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "baseline": "toy8-memory-loss-2026-12-26.json",
+  "training_data_sha256": "ca8cf62bed4d999b689cd2eeeccf3cfe3003ed30a68361a7fadc4a30967c98a0",
+  "seeds": [17, 23, 42],
+  "decode_seeds": [101, 102, 103, 104, 105],
+  "steps": 500,
+  "decode_steps": 8,
+  "cases": [
+    {"id": "original", "factor": "control"},
+    {"id": "values_89_cd", "factor": "values", "m1": ["8", "9"], "m2": ["C", "D"]},
+    {"id": "values_23_ef", "factor": "values", "m1": ["2", "3"], "m2": ["E", "F"]},
+    {
+      "id": "same_length",
+      "factor": "question",
+      "m1": "Какой у коробки код? Ответь одной цифрой.",
+      "m2": "Где находится ключ? Ответь буквой."
+    },
+    {
+      "id": "shorter",
+      "factor": "question",
+      "m1": "Назови код коробки. Ответь одной цифрой.",
+      "m2": "Назови букву ящика с ключом."
+    }
+  ]
+}
