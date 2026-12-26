@@ -12,6 +12,7 @@ from .tiny import TOY
 TOKENIZER = Path(__file__).resolve().parents[1] / "data/gpt-noomo-32k/tokenizer.json"
 EOS = "<|endoftext|>"
 PAD = "<|pad|>"
+MEMORY_ORDERS = ("memory_first", "user_first")
 # The requested task determines capacity before tokenizing the reference answer.
 WINDOWS = {"memory": 2, "qa": 2, "ner": 24, "srl": 24}
 
@@ -42,8 +43,10 @@ def support(tokenizer):
     return allowed
 
 
-def chat_batch(rows, tokenizer, *, capacity, block_size=128):
+def chat_batch(rows, tokenizer, *, capacity, block_size=128, memory_order="memory_first"):
     """Validate whole-string tokenization against the exact prefix/answer boundary."""
+    if memory_order not in MEMORY_ORDERS:
+        raise ValueError("Unknown memory order")
     allowed = support(tokenizer)
     prefixes, answers = [], []
 
@@ -62,7 +65,9 @@ def chat_batch(rows, tokenizer, *, capacity, block_size=128):
 
     for row in rows:
         memory = "<|memory|>" + field(row["memory"]) if row["memory"] else ""
-        prompt = EOS + memory + "<|user|>" + field(row["user"]) + "<|assistant|>"
+        user = "<|user|>" + field(row["user"])
+        fields = memory + user if memory_order == "memory_first" else user + memory
+        prompt = EOS + fields + "<|assistant|>"
         reply = field(row["answer"])
         prefix, answer = encode(prompt), encode(reply)
         if (encode(prompt + reply) != prefix + answer
@@ -75,13 +80,15 @@ def chat_batch(rows, tokenizer, *, capacity, block_size=128):
                         pad=tokenizer.token_to_id(PAD), eos=tokenizer.token_to_id(EOS))
 
 
-def toy_groups(tokenizer):
+def toy_groups(tokenizer, *, memory_order="memory_first"):
     buckets = {}
     for line in TOY.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         buckets.setdefault(WINDOWS[row["task"]], []).append(row)
-    groups = [Group(tuple(r["id"] for r in rows), chat_batch(rows, tokenizer, capacity=width), width)
-              for width, rows in buckets.items()]
+    groups = []
+    for width, rows in buckets.items():
+        batch = chat_batch(rows, tokenizer, capacity=width, memory_order=memory_order)
+        groups.append(Group(tuple(r["id"] for r in rows), batch, width))
     ids = [key for group in groups for key in group.ids]
     if len(ids) != 8 or len(set(ids)) != 8:
         raise ValueError("Expected eight unique toy examples")
