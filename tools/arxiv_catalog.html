@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Библиотека GPT-R</title>
+<style>
+:root{--ink:#112e30;--muted:#52676a;--line:#d8e1df;--green:#09665b;--pale:#e5f4ee}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f8f7;font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+main,header>div{max-width:1140px;margin:auto;padding:0 24px}
+header{background:#103835;color:white;padding:25px 0 32px}
+header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,nav{justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;letter-spacing:.09em;font-size:13px;font-weight:650;color:#b5ecda}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.18;margin:8px 0 0;letter-spacing:-.025em}
+small{font-size:13px}
+header small{color:#c6e0da}
+.filters,article{background:white;border:1px solid var(--line);border-radius:13px}
+.filters{margin-top:-14px;padding:16px;box-shadow:0 3px 10px #08212308}
+.search{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+input,select,button,.pdf{font:inherit;color:inherit;border-radius:7px;border:1px solid #bfceca;background:white;padding:8px 12px}
+input{flex:1;min-width:0;width:100%;font-size:16px;padding:11px 14px}
+select,button,.pdf{cursor:pointer;font-size:14px}
+select{max-width:100%}
+button:hover:not(:disabled),.pdf:hover{background:var(--pale);border-color:var(--green);color:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #edac44;outline-offset:2px}
+.filters .row{gap:8px}
+#reset{background:none;color:var(--green);border:0}
+label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+#counts{padding:17px 0 12px;justify-content:space-between;color:var(--muted)}
+#total{color:var(--ink);font-weight:650}
+article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;padding:19px 23px;margin-bottom:10px}
+h2{font-size:19px;line-height:1.34;font-weight:650;margin:7px 0;overflow-wrap:anywhere}
+a{color:var(--ink);text-decoration:none}
+h2 a:hover,a.source:hover{color:var(--green);text-decoration:underline}
+.meta,.details{color:var(--muted);gap:7px;font-size:13px;overflow-wrap:anywhere}
+.id{font:13px Consolas,monospace}
+.flag{color:var(--green);background:var(--pale);padding:2px 7px;border-radius:5px;font-weight:600}
+.alert{color:#8a490d;background:#fff1d9}
+p{margin:6px 0 9px;overflow-wrap:anywhere}
+.excerpt{color:#475b5f;max-width:96ch;font-size:14px}
+.source{margin-left:6px;color:var(--green);white-space:nowrap;font-size:13px}
+.pdf{color:var(--green);font-weight:600;white-space:nowrap;display:inline-block}
+aside{text-align:right}
+aside small{display:block;margin-top:4px;color:var(--muted)}
+details{margin-top:8px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--green)}
+nav{padding:12px 0 25px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding:16px 0 32px}
+@media(max-width:720px){main,header>div{padding:0 12px}article{display:block;padding:15px}
+aside{display:flex;align-items:center;gap:10px;margin-top:14px}label,select{flex-grow:1}#counts{gap:3px}h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div><div><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18M8 3v18M13 4l4-1 5 17-4 1z"/></svg>GPT-R / DIFFUSION</div>
+<h1>Библиотека статей</h1></div><small id="stats"></small></div></header>
+<main>
+<section class="filters" aria-label="Поиск и отбор">
+<div class="search"><input id="q" aria-label="Поиск" type="search" placeholder="Название, автор, фрагмент, ID или репозиторий" autocomplete="off">
+<button id="reset" type="button">Сбросить</button></div>
+<div class="row">
+<select id="scope" aria-label="Подборка"><option value="">Все статьи</option><option value="core">Основные</option><option value="projects">С проектом из каталога</option><option value="mentions">С упоминанием репозитория</option><option value="archived">Архивные замены</option></select>
+<select id="topic" aria-label="Тема"><option value="">Все темы</option></select>
+<select id="target" aria-label="Этап или раздел"><option value="">Все этапы и разделы</option></select>
+<select id="year" aria-label="Год"><option value="">Все годы</option></select>
+<select id="order" aria-label="Сортировка"><option value="">Сначала основные</option><option value="recent">Сначала новые</option><option value="title">По названию</option></select>
+</div></section>
+<div class="row" id="counts"><span id="total" aria-live="polite"></span><small>Поиск по карточкам · PDF откроется в новой вкладке</small></div>
+<section id="results" aria-label="Результаты"></section>
+<nav aria-label="Страницы"><button id="prev">← Назад</button><span id="page"></span><button id="next">Далее →</button></nav>
+<footer>Выдержки выбраны автоматически из первых двух страниц и приведены на языке оригинала. Математические обозначения сверяйте с PDF. Связь с проектом не гарантирует воспроизводимость. Названия репозиториев доступны для поиска без перехода на внешние сайты.</footer>
+</main>
+<script id="data" type="application/json">{{LIBRARY}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const papers = JSON.parse($("data").textContent);
+const topics = {language:"Языковые модели", discrete:"Дискретная диффузия", theory:"Теория",
+    inference:"Генерация и вывод", conversion:"Конверсия", dit:"DiT", multimodal:"Мультимодальность"};
+const size = 15;
+let list = [], offset = 0;
+const field = (tag, text, cls = "") => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    return el;
+};
+function link(item, text, cls, page = 0) {
+    const a = field("a", text, cls);
+    a.href = item.file + (page ? "#page=" + page : "");
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+}
+function article(item) {
+    const box = document.createElement("article");
+    const info = document.createElement("div");
+    const top = field("div", "", "row meta");
+    if (item.core) top.append(field("span", "Основная", "flag"));
+    if (item.archived) top.append(field("span", "Архивная версия · работа отозвана", "flag alert"));
+    top.append(field("span",item.version,"id"),field("span","· "+item.year+" · "+item.author));
+    for (const t of item.targets) top.append(field("span",t,"flag"));
+    const title = document.createElement("h2");
+    title.append(link(item,item.title,""));
+    info.append(top,title);
+    if (item.question) info.append(field("p",item.question));
+    if (item.excerpt) {
+        const text = field("p",item.excerpt,"excerpt");
+        text.append(link(item,"с. "+item.page+" ↗","source",item.page));
+        info.append(text);
+    }
+    const meta = field("div", item.tags.map(t => topics[t] || t).join(" · "),"details");
+    if (item.projects.length) meta.append(field("div","Проект из каталога · "+item.projects.join(", ")));
+    info.append(meta);
+    if (item.mentions.length) {
+        const more = document.createElement("details");
+        more.append(field("summary","Упоминания репозиториев ("+item.mentions.length+")"),
+                    field("div",item.mentions.join(" · ")),
+                    field("small","Связь с реализацией статьи требует проверки."));
+        info.append(more);
+    }
+    const side = document.createElement("aside");
+    side.append(link(item,"Открыть PDF ↗","pdf"),field("small",item.pages+" стр."));
+    box.append(info,side);
+    return box;
+}
+function draw() {
+    const end = Math.min(list.length,offset+size);
+    $("total").textContent = list.length ? (offset+1)+"–"+end+" из "+list.length : "Совпадений нет";
+    $("results").replaceChildren(...list.slice(offset,end).map(article));
+    if (!list.length) $("results").append(field("p","Попробуйте английский термин или уберите часть фильтров."));
+    $("prev").disabled = offset === 0;
+    $("next").disabled = end === list.length;
+    $("page").textContent = list.length ? (offset/size+1)+" / "+Math.ceil(list.length/size) : "";
+}
+const normalize = s => s.toLowerCase().replace(/[-‐‑–—]/g," ");
+const searchable = papers.map(x=>normalize([x.version,x.title,x.author,x.year,x.excerpt,x.question,
+    ...x.targets,...x.tags,...x.tags.map(t=>topics[t]),...x.projects,...x.mentions].join(" ")));
+function filter() {
+    const terms = normalize($("q").value).trim().split(/\s+/);
+    const scope = $("scope").value, topic = $("topic").value, target = $("target").value, year = $("year").value;
+    list = papers.filter((x,i) => (!scope || (Array.isArray(x[scope]) ? x[scope].length : x[scope]))
+        && (!topic || x.tags.includes(topic)) && (!target || x.targets.includes(target))
+        && (!year || x.year===year) && terms.every(t=>searchable[i].includes(t)));
+    if ($("order").value==="recent") list.sort((a,b)=>b.version.localeCompare(a.version));
+    if ($("order").value==="title") list.sort((a,b)=>a.title.localeCompare(b.title));
+    offset=0;
+    draw();
+}
+for (const [k,v] of Object.entries(topics)) $("topic").add(new Option(v,k));
+for (const t of [...new Set(papers.flatMap(p=>p.targets))].sort()) $("target").add(new Option(t,t));
+for (const y of [...new Set(papers.map(p=>p.year))].sort().reverse()) $("year").add(new Option(y,y));
+$("stats").textContent = papers.length.toLocaleString("ru-RU")+" локальных PDF  ·  "+papers.filter(p=>p.core).length+" основные работы";
+$("q").oninput = filter;
+const selectors = ["topic","target","scope","year","order"];
+for (const name of selectors) $(name).onchange=filter;
+$("reset").onclick=()=>{for (const name of [...selectors,"q"]) $(name).value=""; filter(); $("q").focus()};
+function turn(by) { offset+=by; draw(); $("counts").scrollIntoView() }
+$("prev").onclick=()=>turn(-size);
+$("next").onclick=()=>turn(size);
+filter();
+</script>
+</body>
+</html>

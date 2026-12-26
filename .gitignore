@@ -32,3 +32,7 @@ datasets/
 /results.xml
 /collection.log
 /test.log
+
+# Untracked local papers, full-text index and catalog
+/.arxiv/
+/toy8-local.pt
