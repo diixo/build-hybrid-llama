@@ -36,3 +36,7 @@ datasets/
 # Untracked local papers, full-text index and catalog
 /.arxiv/
 /toy8-local.pt
+
+# Private working manuscript
+/output/pdf/binding-diagnostics.pdf
+/docs/paper/binding-diagnostics.tex

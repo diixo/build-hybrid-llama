@@ -275,9 +275,61 @@ for each objective gave the same answer to both questions in every pair,
 so exactly 180 of 360 answers were correct.
 
 These counts include repeated prompts. Each key family always saw the same
-two possible values in training. The next test varies those pairs to see
-whether the model learns to use the question. See the [results by seed](docs/experiments/binding-2026-12-26/report.json)
+two possible values in training. The next experiment varies those pairs. See the [results by seed](docs/experiments/binding-2026-12-26/report.json)
 and [raw token IDs](docs/experiments/binding-2026-12-26/trials.jsonl).
+
+## Does varying the training pairs help?
+
+[ADR-0013](docs/adr/0013-binding-probabilities.md) defines the mathematical
+checks, the data intervention and the subsequent layer analysis.
+
+We replayed the six reference models on all 11,880 windows. On new combinations,
+CE assigned the correct letter a mean probability of 60.765% in isolation
+and 0.118% alongside a second fact. These are first-position predictions
+before sampling. The [probability audit](docs/experiments/binding-probabilities-v1.json)
+separates the cost of losing mass on both values from the cost of selecting
+between them.
+
+We then trained 12 new models for 498 updates each. In one arm the same
+two values always accompanied each key family. In the other, each family
+saw six different pairs. We held nine value pairs out of both schedules.
+
+| Objective and schedule | Exact two-fact answers | Both questions correct |
+|---|---:|---:|
+| CE, fixed | 543/3,240 | 0/1,620 |
+| CE, varied | 1,482/3,240 | 4/1,620 |
+| GIDD, fixed | 540/3,240 | 0/1,620 |
+| GIDD, varied | 542/3,240 | 0/1,620 |
+
+With varied pairs, CE returned one of the supplied values with EOS on
+2,967/3,240 questions. It still returned identical answers in 1,603/1,620
+pairs. The varied arm also saw more distinct prompts and all the individual
+facts. This comparison cannot isolate which change helped copying.
+The [layer check](docs/experiments/binding-schedule-v1/path.json) shows that
+the question affects the answer state in both blocks. That sensitivity alone
+does not establish correct selection.
+
+Run the first command with the six matched checkpoints from the previous
+section. It checks the original archive and stops on any difference. The
+remaining commands run the separate schedule comparison from scratch or
+reuse its matching checkpoints. All outputs stay local.
+
+```powershell
+python -m tools.audit_binding --output train_products/binding-check.json
+python -m diffusion.binding_schedule
+python -m diffusion.binding_schedule --fit-seed 17
+python -m diffusion.binding_schedule --fit-seed 23
+python -m diffusion.binding_schedule --fit-seed 42
+python -m diffusion.binding_schedule --output train_products/schedule-check
+python -m tools.audit_binding_path --output train_products/question-check.json
+```
+
+Use unused output paths. The last command checks the **committed**
+[schedule archive](docs/experiments/binding-schedule-v1/report.json)
+and [token IDs](docs/experiments/binding-schedule-v1/trials.jsonl) against
+the 12 local checkpoints. For a fresh checkout that only runs the schedule
+comparison, skip the first command. The [working plan](todo/SDLC_GPTR_DIFFUSION.md#условия-перехода-к-gpu)
+keeps diffusion experiments on CPU while the selection problem remains open.
 
 ## Original masked smoke test
 
@@ -313,8 +365,11 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Gourevitch, Janati, et al., *Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation* [2605.22765v1](docs/gptr-diffusion/RECHECK-2026-12-26.md#локальные-основания-и-границы-проверки) | Eq. 11 helped us [test whether the sampler counts the observed token twice](tools/audit_ce_bridge.py) on frozen CE models. | [samsongourevitch/rev_udm](https://github.com/samsongourevitch/rev_udm) |
 | Xu and Li, *A Shared Causal Interface for Variable Binding Across Language Model Architectures* [2612.32943v2](docs/adr/0011-memory-grid.md#основания-r03) | The authors’ grouping and vocabulary choices helped us [test new combinations separately from new values](diffusion/memory_grid.py). | [XrazyMee/shared-causal-binding-interface](https://github.com/XrazyMee/shared-causal-binding-interface) |
 | Ackermann et al., *HOLA: Hadamard Higher-Order Attention* [2602.12128v2](docs/adr/0012-binding.md#основания-r03) | The separate copy and retrieval tasks in Appendix B.2–B.4 (p. 16) inspired our [one-fact and two-fact controls](diffusion/binding.py). | No repository link found in the local PDF. |
+| Guo and Yuan, *Label Collapse in Diffusion Language Model In-Context Learning* [2610.16839v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 1 motivated our [paired log-odds diagnostic](tools/audit_binding.py) for models that repeat an answer. | No repository link found in the local PDF. |
+| Kumar, *Discrete Diffusion Language Models Are Training-Free Multi-Label Classifiers* [2608.14649v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 2 and Algorithm 1 informed the comparison of two label scores at the same position. | [misterpawan/multilabel-classification-dllm-paper](https://github.com/misterpawan/multilabel-classification-dllm-paper) |
+| Karanjai et al., *One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models* [2611.25895v1](docs/adr/0013-binding-probabilities.md#источники) | Appendix J informed the [matched-noise comparisons](diffusion/binding_experiment.py). | No repository link found in the local PDF. |
 
-Five papers link to code on page 1. The two function links use revisions
+Six papers link to code on page 1. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
 We implemented the methods locally and did not run the authors’ code.
 
