@@ -165,6 +165,35 @@ These are repeated evaluations on eight training examples. With CE, training see
 GIDD remains the default pending evaluation on new examples. See the
 [protocol](docs/adr/0009-uniform-ce.md) and [predictions by seed](docs/experiments/toy8-memory-loss-2026-12-26.json).
 
+## Does the model read new facts or recall familiar answers?
+
+Run the [frozen transfer checks](diffusion/memory_transfer.py) after creating the six
+checkpoints above. They read the exact weights recorded in the loss comparison.
+A missing checkpoint or a different reference prediction stops the comparison.
+No training runs during either command.
+
+```bash
+python -m diffusion.memory_transfer
+python -m diffusion.memory_transfer --known-digits
+```
+
+For each question the model receives two facts with the same initial noise.
+A pair counts only when both generated answers match their targets and end with EOS.
+
+| Memory condition | GIDD, correct pairs | CE, correct pairs |
+|---|---:|---:|
+| Original facts and questions | 0/60 | 44/60 |
+| New values, original questions, two sets combined | 0/120 | 0/120 |
+| Original values, reworded questions of equal length | 0/60 | 28/60 |
+| Original values, shorter reworded questions | 0/60 | 0/60 |
+
+The [additional control](docs/experiments/toy8-known-digits-2026-12-26.json) used
+5 and 6 as box codes. Both had appeared in arithmetic answers. Both models scored
+0/30 pairs in this new role. CE learned some associations on toy8, with limited
+transfer across wordings and no successful pairs for new values. These are repeated
+measurements on a few prompts. See the [protocol](docs/adr/0010-memory-transfer.md)
+and [per-seed results](docs/experiments/toy8-transfer-2026-12-26.json).
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
