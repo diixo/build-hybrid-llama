@@ -101,3 +101,52 @@ def plot_loss(losses: list, model_type: str):
     plt.show()
 
 
+def create_hf_llama(tokenizer):
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    config = LlamaConfig(
+        vocab_size=len(tokenizer),
+        hidden_size=768,
+        intermediate_size=3072,
+        num_hidden_layers=12,
+        num_attention_heads=12,
+        num_key_value_heads=12,
+        max_position_embeddings=1024,
+        rope_theta=10000.0,
+        attention_bias=True,
+        mlp_bias=False,
+        hidden_act="silu",
+        rms_norm_eps=1e-6,
+        attention_dropout=0.0,
+        tie_word_embeddings=True,
+        use_cache=False,
+        bos_token_id=tokenizer.bos_token_id,
+        eos_token_id=tokenizer.eos_token_id,
+        pad_token_id=tokenizer.pad_token_id,
+    )
+
+    model = LlamaForCausalLM(config)
+    params = sum(p.numel() for p in model.parameters())
+    print("hf_llama.params:", params)
+    return model
+
+
+def create_hf_gptr(tokenizer):
+    from modeling_gptr import GPTConfig, GPTRForCausalLM
+
+    config = GPTConfig(
+        model_type="gptr",
+        vocab_size=len(tokenizer),
+        n_embd=768,
+        n_layer=12,
+        n_head=12,
+        block_size=1024,
+        use_rope=True,
+        rope_base=10000.0,
+        attention_bias=True,
+        mlp_bias=False,
+        bos_token_id=tokenizer.bos_token_id,
+        eos_token_id=tokenizer.eos_token_id,
+        pad_token_id=tokenizer.pad_token_id,
+    )
+    return GPTRForCausalLM(config)
