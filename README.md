@@ -1,5 +1,7 @@
 # Diffusion Transformer
 
+[Working plan](todo/SDLC_GPTR_DIFFUSION.md) · [Experiment log](docs/gptr-diffusion/STATUS.md)
+
 Train three text denoisers and an autoregressive GPT-R control from scratch on the same prompts.
 The current focus is **Uniform Diffusion Transformer**. It learns to correct random token
 substitutions without adding a MASK token. Each run creates its own model and optimizer.
@@ -37,6 +39,38 @@ for the final generation batch. Training losses have different definitions.
 This E0 comparison checks memorization on training examples. Sampled outputs can change
 with the seed. Single timings include instrumentation and cannot establish a speed advantage.
 The [experiment protocol](docs/gptr-diffusion/EXPERIMENTS.md) covers larger evaluations.
+
+## Eight local examples with gpt-noomo-32k
+
+The [working plan](todo/SDLC_GPTR_DIFFUSION.md) and [development log](docs/gptr-diffusion/STATUS.md)
+live in this repository. The SDLC repository supplies the generic project template.
+The [offline research instructions](todo/SDLC_GPTR_DIFFUSION.md#поиск-из-проекта-модели)
+explain how to search a local PDF library and trace references to code.
+
+The `toy8` mode compares GPT-R and Uniform on all eight prompts with the
+[original vocabulary](data/gpt-noomo-32k/tokenizer.json). It loads local files only.
+Run from the repository root with the CPU dependencies below.
+
+```bash
+python compare_diffusion.py --dataset toy8 --steps 2
+python compare_diffusion.py --dataset toy8 --steps 500 --seeds 17 23 42 --microbatch-size 4 --decode-steps 8
+```
+
+Each update covers all eight examples. Memory and arithmetic get two positions,
+JSON gets 24. The output lists exact answers by ID, empty answers, missing EOS and
+network calls across both groups. Training counts include all updates. Content and
+EOS counts describe one update. GPT-R uses teacher forcing for content CE. Uniform
+starts from full noise for that measurement. Generation uses only the prompt.
+See the [recorded results](docs/experiments/toy8-2026-12-26.json) and
+[training protocol](docs/adr/0005-toy8.md). This is a memorization experiment.
+
+To resume a single run, use a new file in an existing directory. Keep the same model,
+seed and microbatch size. The step count includes previously completed updates.
+
+```bash
+python compare_diffusion.py --dataset toy8 --models uniform_diffusion --seed 17 --steps 10 --save toy8-local.pt
+python compare_diffusion.py --dataset toy8 --models uniform_diffusion --seed 17 --steps 20 --resume toy8-local.pt
+```
 
 ## Original masked smoke test
 

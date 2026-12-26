@@ -1,0 +1,420 @@
+{
+  "experiment": "E0",
+  "dataset": "toy8",
+  "vocab_size": 32266,
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "data_sha256": "ca8cf62bed4d999b689cd2eeeccf3cfe3003ed30a68361a7fadc4a30967c98a0",
+  "microbatch_size": 4,
+  "decode_steps": 8,
+  "decode_seed": 101,
+  "runs": [
+    {
+      "seed": 17,
+      "model": "gptr",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 228000,
+      "targets_seen": 24000,
+      "changed_tokens": 0,
+      "last_training_loss": 0.012196875177323818,
+      "content_tokens": 40,
+      "eos_targets": 8,
+      "initial_content_ce": 10.360107803344727,
+      "content_ce": 0.016312234848737717,
+      "exact": 8,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "A",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "6",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "{\"city\":\"Киев\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "{\"agent\":\"Ира\",\"object\":\"дверь\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 24
+    },
+    {
+      "seed": 17,
+      "model": "uniform_diffusion",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 232000,
+      "targets_seen": 30000,
+      "changed_tokens": 15217,
+      "last_training_loss": 0.08282454032450914,
+      "content_tokens": 40,
+      "eos_targets": 20,
+      "initial_content_ce": 10.404544734954834,
+      "content_ce": 0.9660348892211914,
+      "exact": 5,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "B",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "6",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "и{\"ра\":\"\":�\"вв\"}",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "е{\"\":\":\"\"ра�рь cornagent\"ед е\"\"}",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 16
+    },
+    {
+      "seed": 23,
+      "model": "gptr",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 228000,
+      "targets_seen": 24000,
+      "changed_tokens": 0,
+      "last_training_loss": 0.012626283336430788,
+      "content_tokens": 40,
+      "eos_targets": 8,
+      "initial_content_ce": 10.416465759277344,
+      "content_ce": 0.016843445040285586,
+      "exact": 8,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "A",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "6",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "{\"city\":\"Киев\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "{\"agent\":\"Ира\",\"object\":\"дверь\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 24
+    },
+    {
+      "seed": 23,
+      "model": "uniform_diffusion",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 232000,
+      "targets_seen": 30000,
+      "changed_tokens": 14968,
+      "last_training_loss": 0.11045672185719013,
+      "content_tokens": 40,
+      "eos_targets": 20,
+      "initial_content_ce": 10.406700992584229,
+      "content_ce": 1.167987769842148,
+      "exact": 5,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "B",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "6",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "{\"\":\":\"е�\" spacingв\"в",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "е{\"\": 6\"\" gaps�раobjectobjectagent\"е\"ь Bи�}",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 16
+    },
+    {
+      "seed": 42,
+      "model": "gptr",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 228000,
+      "targets_seen": 24000,
+      "changed_tokens": 0,
+      "last_training_loss": 0.012192114721983671,
+      "content_tokens": 40,
+      "eos_targets": 8,
+      "initial_content_ce": 10.39778118133545,
+      "content_ce": 0.017265306785702705,
+      "exact": 8,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "A",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "6",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "{\"city\":\"Киев\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "{\"agent\":\"Ира\",\"object\":\"дверь\"}",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 24
+    },
+    {
+      "seed": 42,
+      "model": "uniform_diffusion",
+      "updates": 500,
+      "examples_seen": 4000,
+      "input_tokens_seen": 232000,
+      "targets_seen": 30000,
+      "changed_tokens": 15208,
+      "last_training_loss": 0.05537497758632526,
+      "content_tokens": 40,
+      "eos_targets": 20,
+      "initial_content_ce": 10.354891204833985,
+      "content_ce": 0.7402968049049378,
+      "exact": 4,
+      "empty": 0,
+      "truncated": 0,
+      "answers": {
+        "t1": {
+          "text": "4",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t2": {
+          "text": "7",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t3": {
+          "text": "B",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t4": {
+          "text": "B",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t5": {
+          "text": "5",
+          "exact": true,
+          "empty": false,
+          "truncated": false
+        },
+        "t6": {
+          "text": "A",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t7": {
+          "text": "7 bund\"\":\":\" oval�иев\"в",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        },
+        "t8": {
+          "text": "е{\"\": Markov\" addра�\"� cornagent\":ра\"и B clarity\"}",
+          "exact": false,
+          "empty": false,
+          "truncated": false
+        }
+      },
+      "nfe": 16
+    }
+  ]
+}
