@@ -27,50 +27,76 @@ def add_mask_token(tokenizer):
 
 
 @dataclass
-class DiffusionConfig(GPTConfig):
-    model_type: str = "masked_diffusion"
+class _DenoiserConfig(GPTConfig):
     schema_version: int = 1
     attention_mode: str = "bidirectional"
     logit_shift: int = 0
-    mask_token_id: int | None = None
     vocab_sha256: str | None = None
     excluded_ids: tuple[int, ...] = ()
 
     def __post_init__(self):
-        if self.model_type != "masked_diffusion" or self.schema_version != 1:
+        if self.model_type != type(self).model_type or self.schema_version != 1:
             raise ValueError("Unsupported diffusion configuration")
         if self.attention_mode != "bidirectional" or self.logit_shift != 0:
-            raise ValueError("The denoiser predicts each masked position without shifting")
-        special = (self.mask_token_id, self.pad_token_id, self.eos_token_id)
+            raise ValueError("The denoiser predicts each target position without shifting")
+        special = (self.pad_token_id, self.eos_token_id)
         self.excluded_ids = tuple(self.excluded_ids)
         ids = special + self.excluded_ids
         if self.bos_token_id is not None:
             ids += (self.bos_token_id,)
         if any(type(i) is not int or not 0 <= i < self.vocab_size for i in ids):
             raise ValueError("Missing or out-of-range token ID")
-        if len(set(special)) != 3 or self.mask_token_id != self.vocab_size - 1:
-            raise ValueError("Use distinct MASK/PAD/EOS and append MASK last")
-        if self.bos_token_id in (self.mask_token_id, self.pad_token_id):
-            raise ValueError("BOS cannot also represent MASK or PAD")
+        if self.pad_token_id in (self.bos_token_id, self.eos_token_id):
+            raise ValueError("PAD must differ from BOS and EOS")
         if self.eos_token_id in self.excluded_ids:
             raise ValueError("EOS must be a valid output")
 
+    def forbidden_ids(self):
+        return (self.pad_token_id, *self.excluded_ids)
 
-class MaskedDiffusionTransformer(TransformerBase):
-    """Map a corrupted sequence to aligned logits. Use diffusion.objective for loss."""
 
-    config_class = DiffusionConfig
+@dataclass
+class UniformDiffusionConfig(_DenoiserConfig):
+    model_type: str = "uniform_diffusion"
 
-    def __init__(self, config: DiffusionConfig | dict | None = None, **kwargs):
+
+@dataclass
+class DiffusionConfig(_DenoiserConfig):
+    """Original masked configuration. Preserve the public name and serialized fields."""
+
+    model_type: str = "masked_diffusion"
+    mask_token_id: int | None = None
+
+    def __post_init__(self):
+        super().__post_init__()
+        if type(self.mask_token_id) is not int or self.mask_token_id != self.vocab_size - 1:
+            raise ValueError("Append MASK last")
+        if self.mask_token_id in (self.bos_token_id, self.pad_token_id, self.eos_token_id):
+            raise ValueError("MASK must differ from BOS, PAD and EOS")
+
+    def forbidden_ids(self):
+        return (*super().forbidden_ids(), self.mask_token_id)
+
+
+class DiffusionTransformer(TransformerBase):
+    """Shared bidirectional backbone and checkpoint format for independent denoisers."""
+
+    config_class = None
+
+    def __init__(self, config=None, **kwargs):
+        if self.config_class is None:
+            raise TypeError("Select a concrete diffusion model")
         if config is None:
-            config = DiffusionConfig(**kwargs)
+            config = self.config_class(**kwargs)
         elif isinstance(config, dict):
-            config = DiffusionConfig(**config)
-        if not isinstance(config, DiffusionConfig):
-            raise ValueError("Expected a DiffusionConfig")
+            config = self.config_class(**config)
+        if type(config) is not self.config_class:
+            raise ValueError(f"Expected a {self.config_class.__name__}")
         super().__init__(config)
         allowed = torch.ones(config.vocab_size, dtype=torch.bool)
-        allowed[[config.mask_token_id, config.pad_token_id, *config.excluded_ids]] = False
+        allowed[list(config.forbidden_ids())] = False
+        if allowed.sum() < 2:
+            raise ValueError("Expected at least two clean output classes")
         self.register_buffer("allowed_tokens", allowed, persistent=False)
 
     def forward(self, input_ids, attention_mask=None, *, segment_ids=None):
@@ -94,3 +120,15 @@ class MaskedDiffusionTransformer(TransformerBase):
             "config": self.config.to_dict(),
             "model": self.state_dict(),
         }, directory / "model.pt")
+
+
+class MaskedDiffusionTransformer(DiffusionTransformer):
+    """Denoise a sequence containing explicit MASK tokens."""
+
+    config_class = DiffusionConfig
+
+
+class UniformDiffusionTransformer(DiffusionTransformer):
+    """Predict clean tokens from uniform substitutions with the original vocabulary."""
+
+    config_class = UniformDiffusionConfig

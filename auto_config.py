@@ -33,9 +33,10 @@ class AutoConfigModel:
         if not architecture or architecture == GPTRForCausalLM.__name__:
             return GPTRForCausalLM
 
-        if architecture == "MaskedDiffusionTransformer":
-            from modeling_diffusion import MaskedDiffusionTransformer
-            return MaskedDiffusionTransformer
+        from modeling_diffusion import MaskedDiffusionTransformer, UniformDiffusionTransformer
+        for model_cls in (MaskedDiffusionTransformer, UniformDiffusionTransformer):
+            if architecture == model_cls.__name__:
+                return model_cls
 
         raise ValueError(f"Unsupported architecture: {architecture}")
 
@@ -104,7 +105,7 @@ class AutoConfigModel:
         config: GPTConfig | dict | None = None,
     ):
         """
-        Load a GPT-R or MaskedDiffusionTransformer checkpoint from a local path or a Hugging Face Hub repository.
+        Load a GPT-R or diffusion checkpoint from a local path or a Hugging Face Hub repository.
 
         Supported checkpoint formats:
         1) raw state_dict
@@ -224,8 +225,12 @@ class AutoConfigModel:
             if metadata is None:
                 continue
             values = metadata if isinstance(metadata, dict) else vars(metadata)
-            is_diffusion = values.get("model_type") == "masked_diffusion"
-            if is_diffusion != (model_cls is not GPTRForCausalLM):
+            kind = values.get("model_type")
+            if model_cls is GPTRForCausalLM:
+                mismatch = kind in ("masked_diffusion", "uniform_diffusion")
+            else:
+                mismatch = kind != model_cls.config_class.model_type
+            if mismatch:
                 raise ValueError("Checkpoint architecture and model_type disagree")
 
         def parse_config(value):

@@ -1,1 +1,1 @@
-"""Text diffusion with an absorbing MASK token."""
+"""Training and sampling for text diffusion models."""
