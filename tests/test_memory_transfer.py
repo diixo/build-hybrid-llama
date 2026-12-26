@@ -99,3 +99,38 @@ def test_original_answers_and_frozen_weights_are_required():
     trial["first"]["correct_ids"].remove("t5")
     with pytest.raises(ValueError, match="reference"):
         check_reference(run, run["weights_sha256"], prior, trial, trial["final_probe"])
+
+
+def test_known_digit_control_is_separate_and_changes_only_the_box_code():
+    from diffusion.memory_transfer import build_cases, protocol
+
+    tok = noomo_tokenizer()
+    spec, _ = protocol(known_digits=True)
+    inputs = build_cases(tok, spec)
+    assert list(inputs) == ["original", "known_digits"]
+    base, original = inputs["original"]
+    group, rows = inputs["known_digits"]
+    assert torch.equal(base.batch.tokens[2:], group.batch.tokens[2:])
+    for i, key in enumerate(("t1", "t2")):
+        assert rows[key]["answer"] == rows[("t5", "t6")[i]]["answer"]
+        assert rows[key]["answer"] in ("5", "6")
+        assert rows[key]["user"] == original[key]["user"]
+        assert int((base.batch.tokens[i] != group.batch.tokens[i]).sum()) == 2
+    spec["cases"][1]["m1"] = ["4", "7"]
+    with pytest.raises(ValueError, match="arithmetic"):
+        build_cases(tok, spec)
+
+
+def test_known_digit_summary_excludes_drawers_and_rejects_control_drift():
+    from copy import deepcopy
+    from diffusion.memory_transfer import check_drawers, protocol, summarize
+
+    _, baseline = protocol()
+    old = baseline["runs"][0]["trials"][0]
+    changed = deepcopy(old)
+    changed["final_probe"]["m2"]["switches"] += 1
+    with pytest.raises(ValueError, match="drawer"):
+        check_drawers(old, changed, changed["final_probe"])
+    single = {"first": ["t1"], "sample": [], "initial_pairs": {"m1": 1},
+              "final_pairs": {"m1": 0}}
+    assert summarize([single])["initial_pairs"] == {"m1": 1}
