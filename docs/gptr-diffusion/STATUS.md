@@ -655,6 +655,54 @@ python -m diffusion.grid_experiment --output train_products/grid-replay.json
   и математический оракул прошли отдельно. GPU, многопроцессный DDP, корпус
   и итоговая оценка E2 остаются за рамками E0.
 
+## S06 · контрольная точка 429ffec
+
+26 декабря 2026 года. До начала работы локальная ветка и GitHub совпадали на
+[429ffec](https://github.com/diixo/build-hybrid-llama/commit/429ffecac628d5d9cd137f95da6debeea1310f12).
+Проверка выполнена на Windows, CPU FP32, один поток на процесс, Python 3.10.8,
+PyTorch 2.8.0+cu126 и tokenizers 0.22.2. Код модели и эталонные JSON не менялись.
+
+- Повторили генерацию из сохранённых весов с исходными параметрами. После
+  сериализации и разбора JSON совпали все поля семи [отчётов](../experiments/)
+  от 26 декабря. Вызовы без обучения приведены в таблице. SHA-256 всех 18
+  локальных файлов весов до и после совпали.
+- Отдельно сверили поля обучения Uniform в `toy8` и `toy8-decoding`, хеши весов,
+  первые прогнозы и ответы за восемь шагов с `toy8-memory-loss`. Это сверка
+  записей. Предыдущее обучение GPT-R и Uniform с нуля описано в [первом аудите](RECHECK-2026-12-26.md).
+- `python -B -m diffusion.memory_grid` воспроизвёл манифест. С `--split` совпали
+  хеши JSONL всех четырёх разделов. Для CE подтверждены 176/180 пар на новых
+  сочетаниях и 157/180 при перестановке слов. На новых значениях обе цели дали
+  0/180. В первом прогнозе каждая из шести моделей выдала знакомое значение
+  и EOS во всех 60 попытках. Следующий вопрос остаётся прежним — как отделить
+  копирование значения от выбора факта по ключу.
+
+| Отчёт без суффикса даты | Вызов из корня проекта с `torch.set_num_threads(1)` |
+|---|---|
+| toy8-memory-order | `diffusion.memory_order.compare_orders()` |
+| toy8-memory-noise | `diffusion.memory_noise.compare_noise()` |
+| toy8-memory-loss | `diffusion.memory_loss.compare_losses()` |
+| toy8-transfer | `diffusion.memory_transfer.evaluate()` |
+| toy8-known-digits | `diffusion.memory_transfer.evaluate(known_digits=True)` |
+| toy8-ce-bridge | `tools.audit_ce_bridge.evaluate()` |
+| memory-grid | `diffusion.grid_experiment.compare_grid()` |
+
+Для [Acknowledgements](../../README.md#acknowledgements) сверили пять статей
+с локальными PDF и выполнили обратный поиск `python -B -m tools.arxiv_search --library C:/git/sdlc/.arxiv --repo`
+по каждому из пяти проектов. На с. 1 каждой работы совпали текст и адрес ссылки.
+Для MDLM и GIDD-EasyDeL в [реестре](research/pdf_code_refs.jsonl) есть функции
+на закреплённых коммитах. У остальных трёх проектов в реестре нет закреплённого SHA.
+Внешний код и лицензии заново не проверяли. При проверке ссылок в памяти
+обнаружены три контрольные подмены — версии PDF, адреса проекта и пути к ADR.
+По замечанию рецензента ссылку на 2512.10858v3 направили в [ADR-0004](../adr/0004-diffusion-variants.md#обоснование-и-источники).
+Там указаны и формула 5 на с. 4, и замена плотности в знаменателе на с. 7.
+
+`python -B docs/gptr-diffusion/tools/verify.py` проверил 34 файла комплекта,
+`python -B docs/gptr-diffusion/tools/math_oracle.py` дал 13/13.
+`python -B -m diffusion.tiny` и вариант с `--manual` дали по 4/4.
+`python -B -m pytest -p no:cacheprovider -q tests --require-core-tests` собрал
+176 тестов с `--collect-only`, с `--junitxml` прошли 176/176 без пропусков.
+Исключение обязательного теста разбиения остановило сборку с кодом 4.
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -689,7 +737,7 @@ python -m diffusion.grid_experiment --output train_products/grid-replay.json
 | S06 · associative, retrieval | [2609.34253v1](../../../sdlc/.arxiv/pdf/2609.34253v1.pdf#page=7), с. 7 | PDF с. 8 и обратный поиск по JIBSIL/dualgoose | Ограничение по знакомым символам | [Сопутствующий тест](https://github.com/JIBSIL/dualgoose), SHA не проверен | Исключение учебных ID из новых значений, test_transfer_refuses_modified_inputs_and_training_tokens |
 | S06 · anchor groups, disjoint | [2612.32943v2](../../../sdlc/.arxiv/pdf/2612.32943v2.pdf#page=5), с. 5 §3.2 и с. 21 A.2 | Ссылка на с. 1, обратный поиск по XrazyMee/shared-causal-binding-interface | Группы перестановок и отдельные значения | [Кандидат](https://github.com/XrazyMee/shared-causal-binding-interface), SHA не проверен | Разбиение до обучения, test_grid_reserves_groups_and_changes_one_factor |
 | S06 · associative recall, synthetic | [2602.12128v2](../../../sdlc/.arxiv/pdf/2602.12128v2.pdf#page=16), с. 16–17, B.2–B.4 | Связи с Git в локальном индексе нет | Отдельные проверки знакомых сочетаний и новых ID | Реализация не подтверждена | Наличие новых ID в чистом обучении запрещено, test_rejects_mismatched_fact_and_new_token_in_training_prompt |
-| S06 · CE, leave-one-out | [2605.22765v1](../../../sdlc/.arxiv/pdf/2605.22765v1.pdf#page=3), с. 3–5, предложение 1 и формулы 11, 13–14 | Ссылка на с. 1, обратный поиск по samsongourevitch/rev_udm | Удаление вклада наблюдаемого ID | [Кандидат](https://github.com/samsongourevitch/rev_udm), SHA не проверен | Отдельный расчёт на замороженных весах, test_adjusted_ce_bridge_matches_explicit_marginalization |
+| S06 · CE, leave-one-out | [2605.22765v1, с. 4](../../../sdlc/.arxiv/pdf/2605.22765v1.pdf#page=4), предложение 1, [с. 5](../../../sdlc/.arxiv/pdf/2605.22765v1.pdf#page=5), формулы 11, 13–14 | Ссылка на с. 1, обратный поиск по samsongourevitch/rev_udm | Удаление вклада наблюдаемого ID | [Кандидат](https://github.com/samsongourevitch/rev_udm), SHA не проверен | Отдельный расчёт на замороженных весах, test_adjusted_ce_bridge_matches_explicit_marginalization |
 
 Для [ADR-0011](../adr/0011-memory-grid.md) повторены поиск по проектам S06,
 поиск по локальной библиотеке и сопоставление с [реестром](research/github_candidates.jsonl).

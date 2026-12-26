@@ -253,6 +253,23 @@ Use `--save PATH` to write a new local training checkpoint and `--resume PATH --
 to continue to 150 total updates. Select the same attention backend both times.
 The demo refuses to overwrite checkpoints. Keep local artifacts under `train_products/`.
 
+## Acknowledgements
+
+We thank the authors whose work shaped these models and experiments. Each arXiv
+ID links to our notes and the relevant pages in the [local PDF library](todo/SDLC_GPTR_DIFFUSION.md#поиск-из-проекта-модели).
+
+| Paper and version | How it helped | Repository cited by the authors |
+|---|---|---|
+| von Rütte et al., *Generalized Interpolating Discrete Diffusion* [2503.04482v2](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We used the forward process and Eq. 12 to implement [uniform token replacement and the reverse transition](diffusion/uniform.py). | [dvruette/gidd](https://github.com/dvruette/gidd) |
+| von Rütte et al., *Scaling Behavior of Discrete Diffusion Language Models* [2512.10858v3](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We adapted Eq. 5 with `p(λ) = 1` for [GIDD training](diffusion/uniform.py) and [tested the weighting](tests/test_uniform.py) when a replacement matches the original token. | [gidd-easydel · `compute_loss`](https://github.com/dvruette/gidd-easydel/blob/6525e88f9be3b1af5bc1ead83cecfcf7d282de1e/gidd_easydel/diffusion_trainer/_fn.py#L52) |
+| Sahoo et al., *Simple and Effective Masked Diffusion Language Models* [2406.07524v2](docs/gptr-diffusion/MATH.md#m2-что-предсказывает-сеть) | Our Masked baseline keeps visible tokens fixed and uses [weighted cross-entropy on hidden positions](diffusion/objective.py). | [mdlm · `_loss`](https://github.com/kuleshov-group/mdlm/blob/22cd7e54c2f27c21971297ca6186c26896de8bb8/diffusion.py#L896) |
+| Gourevitch, Janati, et al., *Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation* [2605.22765v1](docs/gptr-diffusion/RECHECK-2026-12-26.md#локальные-основания-и-границы-проверки) | Eq. 11 helped us [test whether the sampler counts the observed token twice](tools/audit_ce_bridge.py) on frozen CE models. | [samsongourevitch/rev_udm](https://github.com/samsongourevitch/rev_udm) |
+| Xu and Li, *A Shared Causal Interface for Variable Binding Across Language Model Architectures* [2612.32943v2](docs/adr/0011-memory-grid.md#основания-r03) | The authors’ grouping and vocabulary choices helped us [test new combinations separately from new values](diffusion/memory_grid.py). | [XrazyMee/shared-causal-binding-interface](https://github.com/XrazyMee/shared-causal-binding-interface) |
+
+Each paper lists its repository on page 1. The two function links use revisions
+recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
+We implemented the methods locally and did not run the authors’ code.
+
 ## CPU checks
 
 In a dedicated Python 3.12 environment, use the CPU requirements. The training
