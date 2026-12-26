@@ -1,0 +1,5060 @@
+{
+  "experiment": "E0",
+  "dataset": "toy8",
+  "model": "uniform_diffusion",
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "data_sha256": "ca8cf62bed4d999b689cd2eeeccf3cfe3003ed30a68361a7fadc4a30967c98a0",
+  "steps": 500,
+  "microbatch_size": 4,
+  "decode_steps": 8,
+  "summary": {
+    "gidd": {
+      "trials": 15,
+      "switches": {
+        "m1": 0,
+        "m2": 0
+      },
+      "pair_trials": 60,
+      "first": {
+        "exact": 60,
+        "memory": 30,
+        "json_valid": 10,
+        "json_match": 0,
+        "empty": 0,
+        "truncated": 0,
+        "qa": 30
+      },
+      "sample": {
+        "exact": 54,
+        "memory": 27,
+        "json_valid": 0,
+        "json_match": 0,
+        "empty": 0,
+        "truncated": 4,
+        "qa": 27
+      },
+      "final_switches": {
+        "m1": 0,
+        "m2": 0
+      }
+    },
+    "ce": {
+      "trials": 15,
+      "switches": {
+        "m1": 20,
+        "m2": 30
+      },
+      "pair_trials": 60,
+      "first": {
+        "exact": 115,
+        "memory": 55,
+        "json_valid": 30,
+        "json_match": 30,
+        "empty": 0,
+        "truncated": 0,
+        "qa": 30
+      },
+      "sample": {
+        "exact": 99,
+        "memory": 50,
+        "json_valid": 25,
+        "json_match": 19,
+        "empty": 0,
+        "truncated": 3,
+        "qa": 30
+      },
+      "final_switches": {
+        "m1": 18,
+        "m2": 26
+      }
+    }
+  },
+  "runs": [
+    {
+      "uniform_loss": "gidd",
+      "seed": 17,
+      "checkpoint": "memory_first-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "d5dc872c88b86fd11ec9e909fa425e13c7c71e1902a4cee9622aa9cd22a4976f",
+      "rng_sha256": "227cb649ca4ae9c3f628a3b737c9959e6ffd58b48ea59ffb5652f05e848f92c1",
+      "changed_tokens": 15217,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 0,
+          "m2": 0
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 20,
+          "memory": 10,
+          "json_valid": 5,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 20,
+          "memory": 10,
+          "json_valid": 0,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 1,
+          "qa": 10
+        },
+        "final_switches": {
+          "m1": 0,
+          "m2": 0
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.3980579376220703,
+                  -0.39803504943847656
+                ],
+                [
+                  -0.38915538787841797,
+                  -0.38913726806640625
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.5531597137451172,
+                  0.5528373718261719
+                ],
+                [
+                  0.5517306327819824,
+                  0.5514097213745117
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К ее\"}",
+              "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"
+            }
+          },
+          "sample": {
+            "exact": 5,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 3,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "и{\"ра\":\"\":�\"вв\"}",
+              "t8": "е{\"\":\":\"\"ра�рь cornagent\"ед е\"\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.3954343795776367,
+                  -0.3954143524169922
+                ],
+                [
+                  -0.39115333557128906,
+                  -0.39113521575927734
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.5620465278625488,
+                  0.5617156028747559
+                ],
+                [
+                  0.5597124099731445,
+                  0.5593767166137695
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К ее\"}",
+              "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"
+            }
+          },
+          "sample": {
+            "exact": 3,
+            "correct_ids": [
+              "t1",
+              "t5",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "7 B",
+              "t3": "B",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "в 4\"\"\":\"��иве\"\":",
+              "t8": "{{\":�\"И\""
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.38906383514404297,
+                  -0.38904380798339844
+                ],
+                [
+                  -0.3893318176269531,
+                  -0.3893117904663086
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.545628547668457,
+                  0.5453166961669922
+                ],
+                [
+                  0.5540237426757812,
+                  0.5537014007568359
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К ее\"}",
+              "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"
+            }
+          },
+          "sample": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "ject",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\": cubic{ев\"agent",
+              "t8": "�{\"agent\":\"�} preservation\"agent,\"\":\"ев�ь,\"\"\":"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "ject",
+                  "ject"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.3866262435913086,
+                  -0.3866090774536133
+                ],
+                [
+                  -0.3926267623901367,
+                  -0.3926076889038086
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.5549821853637695,
+                  0.5546531677246094
+                ],
+                [
+                  0.5519685745239258,
+                  0.5516462326049805
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К ее\"}",
+              "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"
+            }
+          },
+          "sample": {
+            "exact": 5,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 3,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "д{\"�\":\"�� B�в\"}",
+              "t8": "{\"\"agentagent\"Russianра�\"рagent\":\"д 4еobject}\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.39064693450927734,
+                  -0.39063072204589844
+                ],
+                [
+                  -0.3863105773925781,
+                  -0.3862886428833008
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.5522117614746094,
+                  0.5518903732299805
+                ],
+                [
+                  0.5500478744506836,
+                  0.5497293472290039
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К ее\"}",
+              "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"
+            }
+          },
+          "sample": {
+            "exact": 3,
+            "correct_ids": [
+              "t1",
+              "t5",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "в{\"\"\":\" Bhar�в  A\"}",
+              "t8": "{\"\":agent\"�}ра\"д,\"\":\"д др\"\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uniform_loss": "ce",
+      "seed": 17,
+      "checkpoint": "denoise_ce-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "c5490b17c462aafba539ffe3dd34796de52ed6790de323845dbab2684ae522fe",
+      "rng_sha256": "227cb649ca4ae9c3f628a3b737c9959e6ffd58b48ea59ffb5652f05e848f92c1",
+      "changed_tokens": 15217,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 0,
+          "m2": 10
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 35,
+          "memory": 15,
+          "json_valid": 10,
+          "json_match": 10,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 31,
+          "memory": 14,
+          "json_valid": 9,
+          "json_match": 7,
+          "empty": 0,
+          "truncated": 1,
+          "qa": 10
+        },
+        "final_switches": {
+          "m1": 0,
+          "m2": 8
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.629063606262207,
+                  -0.6449975967407227
+                ],
+                [
+                  -0.558985710144043,
+                  -0.5732345581054688
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.134814262390137,
+                  -4.842661380767822
+                ],
+                [
+                  4.917553901672363,
+                  -4.780538082122803
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "agent",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"ompверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "agent",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 1
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.6192131042480469,
+                  -0.6342582702636719
+                ],
+                [
+                  -0.625457763671875,
+                  -0.6411466598510742
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  4.976181507110596,
+                  -4.825586795806885
+                ],
+                [
+                  4.9942755699157715,
+                  -4.8195061683654785
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 5,
+            "correct_ids": [
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t8"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "7",
+              "t2": "7 B",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": " 4\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.5675945281982422,
+                  -0.5828723907470703
+                ],
+                [
+                  -0.6385993957519531,
+                  -0.6537866592407227
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  4.714722156524658,
+                  -4.719008445739746
+                ],
+                [
+                  4.949782371520996,
+                  -4.800876140594482
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"И preservation\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.5841426849365234,
+                  -0.5995903015136719
+                ],
+                [
+                  -0.5801019668579102,
+                  -0.5960330963134766
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.08881139755249,
+                  -4.824435234069824
+                ],
+                [
+                  5.018396377563477,
+                  -4.8273115158081055
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.6223316192626953,
+                  -0.6376676559448242
+                ],
+                [
+                  -0.5937709808349609,
+                  -0.6084518432617188
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  4.982413291931152,
+                  -4.740706920623779
+                ],
+                [
+                  5.041849613189697,
+                  -4.783963203430176
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 7,
+            "correct_ids": [
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 2,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "Bever",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "Bever",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uniform_loss": "gidd",
+      "seed": 23,
+      "checkpoint": "memory_first-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "394390d529d91a722926eb01f6eaf02d6e3563a342373d9897db7663db9c39b4",
+      "rng_sha256": "10514fc18a9bf86377e4a545088354bfa4f930248c7278b32c411dfd57a9b930",
+      "changed_tokens": 14968,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 0,
+          "m2": 0
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 20,
+          "memory": 10,
+          "json_valid": 0,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 17,
+          "memory": 8,
+          "json_valid": 0,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 2,
+          "qa": 9
+        },
+        "final_switches": {
+          "m1": 0,
+          "m2": 0
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.28925514221191406,
+                  0.28922271728515625
+                ],
+                [
+                  0.28668880462646484,
+                  0.28666019439697266
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.20339488983154297,
+                  -0.2035379409790039
+                ],
+                [
+                  -0.20282936096191406,
+                  -0.20297622680664062
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\"��е\"\"}",
+              "t8": "{\"\":\":\"\"ее\",\"object\":\"евеее\"}"
+            }
+          },
+          "sample": {
+            "exact": 5,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 3,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"е�\" spacingв\"в",
+              "t8": "е{\"\": 6\"\" gaps�раobjectobjectagent\"е\"ь Bи�}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.2891397476196289,
+                  0.2891082763671875
+                ],
+                [
+                  0.28952789306640625,
+                  0.2894868850708008
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.20274829864501953,
+                  -0.2028942108154297
+                ],
+                [
+                  -0.19666385650634766,
+                  -0.19681358337402344
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\"�ее\"\"}",
+              "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"
+            }
+          },
+          "sample": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "7 B",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "\" 4\"\"\":\"\"�идв\" distinctions",
+              "t8": "{}\":\":\"\"�ра\",\"{\":еиеиед "
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.29328346252441406,
+                  0.29325008392333984
+                ],
+                [
+                  0.2917795181274414,
+                  0.2917509078979492
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.2090158462524414,
+                  -0.20916271209716797
+                ],
+                [
+                  -0.20220661163330078,
+                  -0.20235347747802734
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\"��е\"\"}",
+              "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"
+            }
+          },
+          "sample": {
+            "exact": 3,
+            "correct_ids": [
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "6",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{{вcity\":\"\"е�е\"\"}",
+              "t8": "{{\"\" 6в�е preservation\",\" B\":\"ь}е Aр\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "6",
+                  "6"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.2888832092285156,
+                  0.2888507843017578
+                ],
+                [
+                  0.2886323928833008,
+                  0.28859806060791016
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.19834136962890625,
+                  -0.19849109649658203
+                ],
+                [
+                  -0.20305156707763672,
+                  -0.20319557189941406
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\"е�е\"\"}",
+              "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"
+            }
+          },
+          "sample": {
+            "exact": 3,
+            "correct_ids": [
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": " \"city B\"�е B�}\"}",
+              "t8": "{ \"agent\":\"вер�cean\":\":�д organizingееь\""
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.2904396057128906,
+                  0.2904071807861328
+                ],
+                [
+                  0.29105567932128906,
+                  0.29102516174316406
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  -0.21369361877441406,
+                  -0.21383380889892578
+                ],
+                [
+                  -0.2021932601928711,
+                  -0.20233726501464844
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"\"��е\"\"}",
+              "t8": "{\"\":\":\"\"�е\",\"object\":\"е\"еее\"}"
+            }
+          },
+          "sample": {
+            "exact": 2,
+            "correct_ids": [
+              "t1",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "A",
+              "t5": "5 6",
+              "t6": "6",
+              "t7": "{{\" 4\":в\"�ри\"\"}}",
+              "t8": "{в\"\":\"\"ье\"д fighting\":в Baptistраерд\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uniform_loss": "ce",
+      "seed": 23,
+      "checkpoint": "denoise_ce-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "69190adfd3c6640e5819ded9a8b63525b642bd5dff8d666e7d1192ddeb614c0e",
+      "rng_sha256": "10514fc18a9bf86377e4a545088354bfa4f930248c7278b32c411dfd57a9b930",
+      "changed_tokens": 14968,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 10,
+          "m2": 10
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 40,
+          "memory": 20,
+          "json_valid": 10,
+          "json_match": 10,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 33,
+          "memory": 18,
+          "json_valid": 7,
+          "json_match": 5,
+          "empty": 0,
+          "truncated": 1,
+          "qa": 10
+        },
+        "final_switches": {
+          "m1": 9,
+          "m2": 9
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  4.742711067199707,
+                  -5.076148986816406
+                ],
+                [
+                  4.849196434020996,
+                  -5.0183892250061035
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.142308235168457,
+                  -5.453990459442139
+                ],
+                [
+                  5.0448198318481445,
+                  -5.5127692222595215
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            "memory": 3,
+            "json_valid": 1,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "agent",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "е{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "agent",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 1
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  4.645461082458496,
+                  -5.074907302856445
+                ],
+                [
+                  4.653741836547852,
+                  -5.167176246643066
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.118058204650879,
+                  -5.451017379760742
+                ],
+                [
+                  5.159220218658447,
+                  -5.496889114379883
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 1,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "7 B",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": " 4\"city\":\"Киев\" distinctions",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 1
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  4.711609363555908,
+                  -4.992123126983643
+                ],
+                [
+                  4.750523090362549,
+                  -5.027444362640381
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.130459785461426,
+                  -5.443211078643799
+                ],
+                [
+                  5.117641925811768,
+                  -5.400057792663574
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            "memory": 4,
+            "json_valid": 1,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"\"\":\"И preservation\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  4.638160228729248,
+                  -5.0054168701171875
+                ],
+                [
+                  4.712209701538086,
+                  -5.031620979309082
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.077876091003418,
+                  -5.491509437561035
+                ],
+                [
+                  5.164526462554932,
+                  -5.4010162353515625
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  4.7567458152771,
+                  -5.043942928314209
+                ],
+                [
+                  4.625301837921143,
+                  -4.9504923820495605
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  4.91557502746582,
+                  -5.395025730133057
+                ],
+                [
+                  5.127417087554932,
+                  -5.486456871032715
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\" Bhar�иев\"}",
+              "t8": "{\"liam\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uniform_loss": "gidd",
+      "seed": 42,
+      "checkpoint": "memory_first-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "4ae3d20d8831f5a20e7d9b3e38c2d6dd9670aad7c9521e8e89893c943f33d9df",
+      "rng_sha256": "aded69fc64410d4d93b6c508581e7ce786be1f3361805c26e101b5be7c6f9899",
+      "changed_tokens": 15208,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 0,
+          "m2": 0
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 20,
+          "memory": 10,
+          "json_valid": 5,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 17,
+          "memory": 9,
+          "json_valid": 0,
+          "json_match": 0,
+          "empty": 0,
+          "truncated": 1,
+          "qa": 8
+        },
+        "final_switches": {
+          "m1": 0,
+          "m2": 0
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.20859718322753906,
+                  0.20859146118164062
+                ],
+                [
+                  0.20990276336669922,
+                  0.20990562438964844
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.37767601013183594,
+                  0.37767982482910156
+                ],
+                [
+                  0.38172340393066406,
+                  0.3817272186279297
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"
+            }
+          },
+          "sample": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5"
+            ],
+            "memory": 3,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "B",
+              "t4": "B",
+              "t5": "5",
+              "t6": "A",
+              "t7": "7 bund\"\":\":\" oval�иев\"в",
+              "t8": "е{\"\": Markov\" addра�\"� cornagent\":ра\"и B clarity\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.2119140625,
+                  0.21191978454589844
+                ],
+                [
+                  0.21547985076904297,
+                  0.21547698974609375
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.3796873092651367,
+                  0.37969493865966797
+                ],
+                [
+                  0.38600921630859375,
+                  0.38601207733154297
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"
+            }
+          },
+          "sample": {
+            "exact": 2,
+            "correct_ids": [
+              "t1",
+              "t5"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "7 B",
+              "t3": "B",
+              "t4": "A",
+              "t5": "5",
+              "t6": "р",
+              "t7": "\" 4\"\"\":\"ра�ивв\" 7",
+              "t8": "{\"\":agent\"\u001a�ра\",\"{\":\":agentеерь }"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "7 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.21269512176513672,
+                  0.2126941680908203
+                ],
+                [
+                  0.20660114288330078,
+                  0.20659828186035156
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.37263011932373047,
+                  0.3726377487182617
+                ],
+                [
+                  0.3788604736328125,
+                  0.3788633346557617
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"
+            }
+          },
+          "sample": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "ject",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "}{\"\":agent\"�___traditional\"Bayи\":\":�веьр\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "ject",
+                  "ject"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.21200180053710938,
+                  0.2120037078857422
+                ],
+                [
+                  0.21133708953857422,
+                  0.21133899688720703
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.3870811462402344,
+                  0.3870868682861328
+                ],
+                [
+                  0.3772878646850586,
+                  0.3772926330566406
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"
+            }
+          },
+          "sample": {
+            "exact": 4,
+            "correct_ids": [
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "7",
+              "t2": "4",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{ �\":\"�,\" abnormев\"}",
+              "t8": "{ogn\"agentagent\"Russianра�\"ceanigraphy\":agentдвеьр\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "7",
+                  "7"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "B",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "margins": [
+                [
+                  0.20732784271240234,
+                  0.20732975006103516
+                ],
+                [
+                  0.2028961181640625,
+                  0.2028961181640625
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "A"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "margins": [
+                [
+                  0.3794898986816406,
+                  0.37949275970458984
+                ],
+                [
+                  0.38440895080566406,
+                  0.3844127655029297
+                ]
+              ],
+              "switches": 0
+            }
+          },
+          "first": {
+            "exact": 4,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t5",
+              "t6"
+            ],
+            "memory": 2,
+            "json_valid": 1,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "A",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"\":\":\"Киев\"}",
+              "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"
+            }
+          },
+          "sample": {
+            "exact": 3,
+            "correct_ids": [
+              "t1",
+              "t5",
+              "t6"
+            ],
+            "memory": 1,
+            "json_valid": 0,
+            "json_match": 0,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "4",
+              "t3": "B",
+              "t4": "A",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{{\"\"Per\"object� Viennaвв\"}",
+              "t8": "{ Keep\"agent\"И 6\"�,\"\":\"дверр\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "A"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ]
+              ],
+              "switches": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uniform_loss": "ce",
+      "seed": 42,
+      "checkpoint": "denoise_ce-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "0a3fed18101981c854bb3289498404a9216b23b76f66ea5d41c8f5024742d9fb",
+      "rng_sha256": "aded69fc64410d4d93b6c508581e7ce786be1f3361805c26e101b5be7c6f9899",
+      "changed_tokens": 15208,
+      "summary": {
+        "trials": 5,
+        "switches": {
+          "m1": 10,
+          "m2": 10
+        },
+        "pair_trials": 20,
+        "first": {
+          "exact": 40,
+          "memory": 20,
+          "json_valid": 10,
+          "json_match": 10,
+          "empty": 0,
+          "truncated": 0,
+          "qa": 10
+        },
+        "sample": {
+          "exact": 35,
+          "memory": 18,
+          "json_valid": 9,
+          "json_match": 7,
+          "empty": 0,
+          "truncated": 1,
+          "qa": 10
+        },
+        "final_switches": {
+          "m1": 9,
+          "m2": 9
+        }
+      },
+      "trials": [
+        {
+          "decode_seed": 101,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  5.544557571411133,
+                  -6.121028900146484
+                ],
+                [
+                  5.560356140136719,
+                  -6.080129146575928
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.737621784210205,
+                  -6.03607702255249
+                ],
+                [
+                  5.611268997192383,
+                  -5.868688583374023
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            "memory": 4,
+            "json_valid": 1,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "е{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 102,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  5.543830871582031,
+                  -6.208466053009033
+                ],
+                [
+                  5.600772380828857,
+                  -6.039304256439209
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.733645915985107,
+                  -5.976058483123779
+                ],
+                [
+                  5.469046115875244,
+                  -5.785313129425049
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t1",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 1,
+            "text": {
+              "t1": "4",
+              "t2": "7 B",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4 B",
+                  "7 B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "switches": 1
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 103,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  5.623014450073242,
+                  -6.2733941078186035
+                ],
+                [
+                  5.551033020019531,
+                  -6.210881233215332
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.760724067687988,
+                  -6.223144054412842
+                ],
+                [
+                  5.44279670715332,
+                  -5.891323566436768
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 104,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  5.541408538818359,
+                  -6.108646392822266
+                ],
+                [
+                  5.592466831207275,
+                  -6.105960845947266
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.738891124725342,
+                  -5.962207794189453
+                ],
+                [
+                  5.628258228302002,
+                  -5.906685829162598
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 7,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"К Bев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            }
+          }
+        },
+        {
+          "decode_seed": 105,
+          "memory_probe": {
+            "m1": {
+              "ids": [
+                "t1",
+                "t2"
+              ],
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "margins": [
+                [
+                  5.626598834991455,
+                  -6.248449325561523
+                ],
+                [
+                  5.601217269897461,
+                  -6.28768253326416
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "ids": [
+                "t3",
+                "t4"
+              ],
+              "predictions": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "margins": [
+                [
+                  5.500977039337158,
+                  -5.81043815612793
+                ],
+                [
+                  5.63413143157959,
+                  -5.990930557250977
+                ]
+              ],
+              "switches": 2
+            }
+          },
+          "first": {
+            "exact": 8,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            "memory": 4,
+            "json_valid": 2,
+            "json_match": 2,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "A",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\"Киев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "sample": {
+            "exact": 6,
+            "correct_ids": [
+              "t1",
+              "t2",
+              "t4",
+              "t5",
+              "t6",
+              "t8"
+            ],
+            "memory": 3,
+            "json_valid": 2,
+            "json_match": 1,
+            "empty": 0,
+            "truncated": 0,
+            "text": {
+              "t1": "4",
+              "t2": "7",
+              "t3": "Bever",
+              "t4": "B",
+              "t5": "5",
+              "t6": "6",
+              "t7": "{\"city\":\" Bhar�иев\"}",
+              "t8": "{\"agent\":\"Ира\",\"object\":\"дверь\"}"
+            }
+          },
+          "final_probe": {
+            "m1": {
+              "predictions": [
+                [
+                  "4",
+                  "7"
+                ],
+                [
+                  "4",
+                  "7"
+                ]
+              ],
+              "exact": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 2
+            },
+            "m2": {
+              "predictions": [
+                [
+                  "Bever",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "exact": [
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ]
+              ],
+              "switches": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "memory_order": "memory_first",
+  "noise": "independent"
+}

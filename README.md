@@ -138,6 +138,33 @@ scored 0/60 across the two memory pairs at the first prediction and after eight 
 Independent noise remains the default. See the [protocol](docs/adr/0008-paired-noise.md)
 and [per-seed results](docs/experiments/toy8-memory-noise-2026-12-26.json).
 
+## What changes when Uniform uses cross-entropy?
+
+The [loss comparison](diffusion/memory_loss.py) changes the objective while keeping
+the same inputs, noise draws, initialization and eight-step sampler. The CE variant
+predicts the clean token at each position of the noisy answer, including EOS. There
+is no next-token shift. Each example has equal weight.
+
+```bash
+python -m diffusion.memory_loss --train-missing
+python -m diffusion.memory_loss
+```
+
+The first command trains any missing checkpoints. It reuses `memory_first-*.pt` for
+GIDD and stores three `denoise_ce-*.pt` files (about 99 MiB) for CE in
+`train_products/toy8-layout/`. The second command evaluates saved weights only.
+Use `--output train_products/loss.json` with a new filename for a full report.
+
+| Objective | Exact answers after eight steps | Both facts correct at the same noise | Matching JSON fields |
+|---|---:|---:|---:|
+| GIDD | 54/120 | 0/60 | 0/30 |
+| Cross-entropy | 99/120 | 44/60 | 19/30 |
+
+These are repeated evaluations on eight training examples. With CE, training seed
+17 still failed all ten paired box-code checks. Seeds 23 and 42 each passed nine.
+GIDD remains the default pending evaluation on new examples. See the
+[protocol](docs/adr/0009-uniform-ce.md) and [predictions by seed](docs/experiments/toy8-memory-loss-2026-12-26.json).
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
