@@ -1,0 +1,244 @@
+{
+  "dataset": "memory-grid-v1",
+  "capacity": 2,
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "toy8_sha256": "ca8cf62bed4d999b689cd2eeeccf3cfe3003ed30a68361a7fadc4a30967c98a0",
+  "splits": {
+    "train": {
+      "rows": 24,
+      "groups": 12,
+      "rows_sha256": "f85475df50d7f82a80e7e58983dd6ad942a2f4e071685176d8ea4f3aad29a2a3",
+      "prefix_tokens": 1440,
+      "eos_targets": 24,
+      "values": {
+        "C": {
+          "token": 336,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "H": {
+          "token": 397,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "D": {
+          "token": 411,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "E": {
+          "token": 414,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "F": {
+          "token": 425,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "2": {
+          "token": 428,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "G": {
+          "token": 436,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "3": {
+          "token": 676,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "5": {
+          "token": 868,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "6": {
+          "token": 1041,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "8": {
+          "token": 1239,
+          "in_prefix": 2,
+          "as_answer": 2
+        },
+        "9": {
+          "token": 1287,
+          "in_prefix": 2,
+          "as_answer": 2
+        }
+      }
+    },
+    "combinations": {
+      "rows": 12,
+      "groups": 6,
+      "rows_sha256": "c441f6e9261ab99fe3839e133ef641bab5bf71446e3b8d7627382e8d178d2821",
+      "prefix_tokens": 720,
+      "eos_targets": 12,
+      "values": {
+        "C": {
+          "token": 336,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "H": {
+          "token": 397,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "D": {
+          "token": 411,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "E": {
+          "token": 414,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "F": {
+          "token": 425,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "2": {
+          "token": 428,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "G": {
+          "token": 436,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "3": {
+          "token": 676,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "5": {
+          "token": 868,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "6": {
+          "token": 1041,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "8": {
+          "token": 1239,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "9": {
+          "token": 1287,
+          "in_prefix": 1,
+          "as_answer": 1
+        }
+      }
+    },
+    "values": {
+      "rows": 12,
+      "groups": 6,
+      "rows_sha256": "05c2fb7224acd159646e6dbf7fd7b9c2f76291728312ca93245fc22496d66b4f",
+      "prefix_tokens": 720,
+      "eos_targets": 12,
+      "values": {
+        "I": {
+          "token": 335,
+          "in_prefix": 3,
+          "as_answer": 3
+        },
+        "1": {
+          "token": 368,
+          "in_prefix": 3,
+          "as_answer": 3
+        },
+        "J": {
+          "token": 497,
+          "in_prefix": 3,
+          "as_answer": 3
+        },
+        "0": {
+          "token": 1739,
+          "in_prefix": 3,
+          "as_answer": 3
+        }
+      }
+    },
+    "questions": {
+      "rows": 12,
+      "groups": 6,
+      "rows_sha256": "c4bfe497bc845637156f19e6554c69606da43bf11b95c3b3b92ed583edcf3b55",
+      "prefix_tokens": 720,
+      "eos_targets": 12,
+      "values": {
+        "C": {
+          "token": 336,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "H": {
+          "token": 397,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "D": {
+          "token": 411,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "E": {
+          "token": 414,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "F": {
+          "token": 425,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "2": {
+          "token": 428,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "G": {
+          "token": 436,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "3": {
+          "token": 676,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "5": {
+          "token": 868,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "6": {
+          "token": 1041,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "8": {
+          "token": 1239,
+          "in_prefix": 1,
+          "as_answer": 1
+        },
+        "9": {
+          "token": 1287,
+          "in_prefix": 1,
+          "as_answer": 1
+        }
+      }
+    }
+  }
+}
