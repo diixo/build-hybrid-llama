@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_schedule.py::test_cycle_and_common_holdout_are_balanced",
     "tests/test_binding.py::test_binding_splits_isolate_roles_and_balance_keys",
     "tests/test_memory_grid.py::test_grid_reserves_groups_and_changes_one_factor",
     "tests/test_memory_transfer.py::test_transfer_conditions_change_one_factor_and_preserve_batch_slots",
