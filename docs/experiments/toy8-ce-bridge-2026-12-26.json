@@ -1,0 +1,230 @@
+[
+  {
+    "seed": 17,
+    "conversion": false,
+    "scores": {
+      "original": {
+        "toy8": 31,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 14,
+        "pairs": 8
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 8,
+        "pairs": 2
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "conversion": true,
+    "scores": {
+      "original": {
+        "toy8": 32,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 15,
+        "pairs": 9
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 8,
+        "pairs": 2
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  },
+  {
+    "seed": 23,
+    "conversion": false,
+    "scores": {
+      "original": {
+        "toy8": 33,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 18,
+        "pairs": 18
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 17,
+        "pairs": 17
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 1,
+        "pairs": 0
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  },
+  {
+    "seed": 23,
+    "conversion": true,
+    "scores": {
+      "original": {
+        "toy8": 32,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 17,
+        "pairs": 17
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 16,
+        "pairs": 16
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 1,
+        "pairs": 1
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "conversion": false,
+    "scores": {
+      "original": {
+        "toy8": 35,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 18,
+        "pairs": 18
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 9,
+        "pairs": 9
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "conversion": true,
+    "scores": {
+      "original": {
+        "toy8": 36,
+        "toy8_denominator": 40,
+        "denominator": 20,
+        "exact": 19,
+        "pairs": 19
+      },
+      "values_89_cd": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "values_23_ef": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "same_length": {
+        "denominator": 20,
+        "exact": 10,
+        "pairs": 10
+      },
+      "shorter": {
+        "denominator": 20,
+        "exact": 0,
+        "pairs": 0
+      },
+      "known_digits": {
+        "denominator": 10,
+        "exact": 0,
+        "pairs": 0
+      }
+    }
+  }
+]
