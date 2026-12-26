@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding.py::test_binding_splits_isolate_roles_and_balance_keys",
     "tests/test_memory_grid.py::test_grid_reserves_groups_and_changes_one_factor",
     "tests/test_memory_transfer.py::test_transfer_conditions_change_one_factor_and_preserve_batch_slots",
     "tests/test_memory_loss.py::test_ce_matches_clean_tokens_and_gradients_at_every_answer_position",

@@ -1,0 +1,396 @@
+{"answer":"G","block":0,"family":"AB","memory":"A = G.","order":"A","query":"A","split":"train","user":"Код A?","values":"G"}
+{"answer":"I","block":0,"family":"CD","memory":"C = I.","order":"C","query":"C","split":"train","user":"Код C?","values":"I"}
+{"answer":"K","block":0,"family":"EF","memory":"E = K.","order":"E","query":"E","split":"train","user":"Код E?","values":"K"}
+{"answer":"H","block":0,"family":"AB","memory":"A = H.","order":"A","query":"A","split":"train","user":"Код A?","values":"H"}
+{"answer":"J","block":0,"family":"CD","memory":"C = J.","order":"C","query":"C","split":"train","user":"Код C?","values":"J"}
+{"answer":"L","block":0,"family":"EF","memory":"E = L.","order":"E","query":"E","split":"train","user":"Код E?","values":"L"}
+{"answer":"G","block":0,"family":"AB","memory":"B = G.","order":"B","query":"B","split":"train","user":"Код B?","values":"G"}
+{"answer":"I","block":0,"family":"CD","memory":"D = I.","order":"D","query":"D","split":"train","user":"Код D?","values":"I"}
+{"answer":"K","block":0,"family":"EF","memory":"F = K.","order":"F","query":"F","split":"train","user":"Код F?","values":"K"}
+{"answer":"H","block":0,"family":"AB","memory":"B = H.","order":"B","query":"B","split":"train","user":"Код B?","values":"H"}
+{"answer":"J","block":0,"family":"CD","memory":"D = J.","order":"D","query":"D","split":"train","user":"Код D?","values":"J"}
+{"answer":"L","block":0,"family":"EF","memory":"F = L.","order":"F","query":"F","split":"train","user":"Код F?","values":"L"}
+{"answer":"G","block":0,"family":"AB","memory":"A = G. B = H.","order":"AB","query":"A","split":"train","user":"Код A?","values":"GH"}
+{"answer":"I","block":0,"family":"CD","memory":"C = I. D = J.","order":"CD","query":"C","split":"train","user":"Код C?","values":"IJ"}
+{"answer":"K","block":0,"family":"EF","memory":"E = K. F = L.","order":"EF","query":"E","split":"train","user":"Код E?","values":"KL"}
+{"answer":"H","block":0,"family":"AB","memory":"A = G. B = H.","order":"AB","query":"B","split":"train","user":"Код B?","values":"GH"}
+{"answer":"J","block":0,"family":"CD","memory":"C = I. D = J.","order":"CD","query":"D","split":"train","user":"Код D?","values":"IJ"}
+{"answer":"L","block":0,"family":"EF","memory":"E = K. F = L.","order":"EF","query":"F","split":"train","user":"Код F?","values":"KL"}
+{"answer":"G","block":0,"family":"AB","memory":"B = H. A = G.","order":"BA","query":"A","split":"train","user":"Код A?","values":"HG"}
+{"answer":"I","block":0,"family":"CD","memory":"D = J. C = I.","order":"DC","query":"C","split":"train","user":"Код C?","values":"JI"}
+{"answer":"K","block":0,"family":"EF","memory":"F = L. E = K.","order":"FE","query":"E","split":"train","user":"Код E?","values":"LK"}
+{"answer":"H","block":0,"family":"AB","memory":"B = H. A = G.","order":"BA","query":"B","split":"train","user":"Код B?","values":"HG"}
+{"answer":"J","block":0,"family":"CD","memory":"D = J. C = I.","order":"DC","query":"D","split":"train","user":"Код D?","values":"JI"}
+{"answer":"L","block":0,"family":"EF","memory":"F = L. E = K.","order":"FE","query":"F","split":"train","user":"Код F?","values":"LK"}
+{"answer":"H","block":0,"family":"AB","memory":"A = H. B = G.","order":"AB","query":"A","split":"train","user":"Код A?","values":"HG"}
+{"answer":"J","block":0,"family":"CD","memory":"C = J. D = I.","order":"CD","query":"C","split":"train","user":"Код C?","values":"JI"}
+{"answer":"L","block":0,"family":"EF","memory":"E = L. F = K.","order":"EF","query":"E","split":"train","user":"Код E?","values":"LK"}
+{"answer":"G","block":0,"family":"AB","memory":"A = H. B = G.","order":"AB","query":"B","split":"train","user":"Код B?","values":"HG"}
+{"answer":"I","block":0,"family":"CD","memory":"C = J. D = I.","order":"CD","query":"D","split":"train","user":"Код D?","values":"JI"}
+{"answer":"K","block":0,"family":"EF","memory":"E = L. F = K.","order":"EF","query":"F","split":"train","user":"Код F?","values":"LK"}
+{"answer":"H","block":0,"family":"AB","memory":"B = G. A = H.","order":"BA","query":"A","split":"train","user":"Код A?","values":"GH"}
+{"answer":"J","block":0,"family":"CD","memory":"D = I. C = J.","order":"DC","query":"C","split":"train","user":"Код C?","values":"IJ"}
+{"answer":"L","block":0,"family":"EF","memory":"F = K. E = L.","order":"FE","query":"E","split":"train","user":"Код E?","values":"KL"}
+{"answer":"G","block":0,"family":"AB","memory":"B = G. A = H.","order":"BA","query":"B","split":"train","user":"Код B?","values":"GH"}
+{"answer":"I","block":0,"family":"CD","memory":"D = I. C = J.","order":"DC","query":"D","split":"train","user":"Код D?","values":"IJ"}
+{"answer":"K","block":0,"family":"EF","memory":"F = K. E = L.","order":"FE","query":"F","split":"train","user":"Код F?","values":"KL"}
+{"answer":"I","block":0,"family":"AB","memory":"A = I.","order":"A","query":"A","split":"combinations","user":"Код A?","values":"I"}
+{"answer":"G","block":0,"family":"CD","memory":"C = G.","order":"C","query":"C","split":"combinations","user":"Код C?","values":"G"}
+{"answer":"G","block":0,"family":"EF","memory":"E = G.","order":"E","query":"E","split":"combinations","user":"Код E?","values":"G"}
+{"answer":"J","block":0,"family":"AB","memory":"A = J.","order":"A","query":"A","split":"combinations","user":"Код A?","values":"J"}
+{"answer":"H","block":0,"family":"CD","memory":"C = H.","order":"C","query":"C","split":"combinations","user":"Код C?","values":"H"}
+{"answer":"H","block":0,"family":"EF","memory":"E = H.","order":"E","query":"E","split":"combinations","user":"Код E?","values":"H"}
+{"answer":"K","block":0,"family":"AB","memory":"B = K.","order":"B","query":"B","split":"combinations","user":"Код B?","values":"K"}
+{"answer":"K","block":0,"family":"CD","memory":"D = K.","order":"D","query":"D","split":"combinations","user":"Код D?","values":"K"}
+{"answer":"I","block":0,"family":"EF","memory":"F = I.","order":"F","query":"F","split":"combinations","user":"Код F?","values":"I"}
+{"answer":"L","block":0,"family":"AB","memory":"B = L.","order":"B","query":"B","split":"combinations","user":"Код B?","values":"L"}
+{"answer":"L","block":0,"family":"CD","memory":"D = L.","order":"D","query":"D","split":"combinations","user":"Код D?","values":"L"}
+{"answer":"J","block":0,"family":"EF","memory":"F = J.","order":"F","query":"F","split":"combinations","user":"Код F?","values":"J"}
+{"answer":"I","block":0,"family":"AB","memory":"A = I. B = K.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"IK"}
+{"answer":"G","block":0,"family":"CD","memory":"C = G. D = K.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"GK"}
+{"answer":"G","block":0,"family":"EF","memory":"E = G. F = I.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"GI"}
+{"answer":"K","block":0,"family":"AB","memory":"A = I. B = K.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"IK"}
+{"answer":"K","block":0,"family":"CD","memory":"C = G. D = K.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"GK"}
+{"answer":"I","block":0,"family":"EF","memory":"E = G. F = I.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"GI"}
+{"answer":"I","block":0,"family":"AB","memory":"B = K. A = I.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"KI"}
+{"answer":"G","block":0,"family":"CD","memory":"D = K. C = G.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"KG"}
+{"answer":"G","block":0,"family":"EF","memory":"F = I. E = G.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"IG"}
+{"answer":"K","block":0,"family":"AB","memory":"B = K. A = I.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"KI"}
+{"answer":"K","block":0,"family":"CD","memory":"D = K. C = G.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"KG"}
+{"answer":"I","block":0,"family":"EF","memory":"F = I. E = G.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"IG"}
+{"answer":"I","block":0,"family":"AB","memory":"A = I. B = L.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"IL"}
+{"answer":"G","block":0,"family":"CD","memory":"C = G. D = L.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"GL"}
+{"answer":"G","block":0,"family":"EF","memory":"E = G. F = J.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"GJ"}
+{"answer":"L","block":0,"family":"AB","memory":"A = I. B = L.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"IL"}
+{"answer":"L","block":0,"family":"CD","memory":"C = G. D = L.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"GL"}
+{"answer":"J","block":0,"family":"EF","memory":"E = G. F = J.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"GJ"}
+{"answer":"I","block":0,"family":"AB","memory":"B = L. A = I.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"LI"}
+{"answer":"G","block":0,"family":"CD","memory":"D = L. C = G.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"LG"}
+{"answer":"G","block":0,"family":"EF","memory":"F = J. E = G.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"JG"}
+{"answer":"L","block":0,"family":"AB","memory":"B = L. A = I.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"LI"}
+{"answer":"L","block":0,"family":"CD","memory":"D = L. C = G.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"LG"}
+{"answer":"J","block":0,"family":"EF","memory":"F = J. E = G.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"JG"}
+{"answer":"J","block":0,"family":"AB","memory":"A = J. B = K.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"JK"}
+{"answer":"H","block":0,"family":"CD","memory":"C = H. D = K.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"HK"}
+{"answer":"H","block":0,"family":"EF","memory":"E = H. F = I.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"HI"}
+{"answer":"K","block":0,"family":"AB","memory":"A = J. B = K.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"JK"}
+{"answer":"K","block":0,"family":"CD","memory":"C = H. D = K.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"HK"}
+{"answer":"I","block":0,"family":"EF","memory":"E = H. F = I.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"HI"}
+{"answer":"J","block":0,"family":"AB","memory":"B = K. A = J.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"KJ"}
+{"answer":"H","block":0,"family":"CD","memory":"D = K. C = H.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"KH"}
+{"answer":"H","block":0,"family":"EF","memory":"F = I. E = H.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"IH"}
+{"answer":"K","block":0,"family":"AB","memory":"B = K. A = J.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"KJ"}
+{"answer":"K","block":0,"family":"CD","memory":"D = K. C = H.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"KH"}
+{"answer":"I","block":0,"family":"EF","memory":"F = I. E = H.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"IH"}
+{"answer":"J","block":0,"family":"AB","memory":"A = J. B = L.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"JL"}
+{"answer":"H","block":0,"family":"CD","memory":"C = H. D = L.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"HL"}
+{"answer":"H","block":0,"family":"EF","memory":"E = H. F = J.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"HJ"}
+{"answer":"L","block":0,"family":"AB","memory":"A = J. B = L.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"JL"}
+{"answer":"L","block":0,"family":"CD","memory":"C = H. D = L.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"HL"}
+{"answer":"J","block":0,"family":"EF","memory":"E = H. F = J.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"HJ"}
+{"answer":"J","block":0,"family":"AB","memory":"B = L. A = J.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"LJ"}
+{"answer":"H","block":0,"family":"CD","memory":"D = L. C = H.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"LH"}
+{"answer":"H","block":0,"family":"EF","memory":"F = J. E = H.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"JH"}
+{"answer":"L","block":0,"family":"AB","memory":"B = L. A = J.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"LJ"}
+{"answer":"L","block":0,"family":"CD","memory":"D = L. C = H.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"LH"}
+{"answer":"J","block":0,"family":"EF","memory":"F = J. E = H.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"JH"}
+{"answer":"K","block":1,"family":"AB","memory":"A = K.","order":"A","query":"A","split":"combinations","user":"Код A?","values":"K"}
+{"answer":"K","block":1,"family":"CD","memory":"C = K.","order":"C","query":"C","split":"combinations","user":"Код C?","values":"K"}
+{"answer":"I","block":1,"family":"EF","memory":"E = I.","order":"E","query":"E","split":"combinations","user":"Код E?","values":"I"}
+{"answer":"L","block":1,"family":"AB","memory":"A = L.","order":"A","query":"A","split":"combinations","user":"Код A?","values":"L"}
+{"answer":"L","block":1,"family":"CD","memory":"C = L.","order":"C","query":"C","split":"combinations","user":"Код C?","values":"L"}
+{"answer":"J","block":1,"family":"EF","memory":"E = J.","order":"E","query":"E","split":"combinations","user":"Код E?","values":"J"}
+{"answer":"I","block":1,"family":"AB","memory":"B = I.","order":"B","query":"B","split":"combinations","user":"Код B?","values":"I"}
+{"answer":"G","block":1,"family":"CD","memory":"D = G.","order":"D","query":"D","split":"combinations","user":"Код D?","values":"G"}
+{"answer":"G","block":1,"family":"EF","memory":"F = G.","order":"F","query":"F","split":"combinations","user":"Код F?","values":"G"}
+{"answer":"J","block":1,"family":"AB","memory":"B = J.","order":"B","query":"B","split":"combinations","user":"Код B?","values":"J"}
+{"answer":"H","block":1,"family":"CD","memory":"D = H.","order":"D","query":"D","split":"combinations","user":"Код D?","values":"H"}
+{"answer":"H","block":1,"family":"EF","memory":"F = H.","order":"F","query":"F","split":"combinations","user":"Код F?","values":"H"}
+{"answer":"K","block":1,"family":"AB","memory":"A = K. B = I.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"KI"}
+{"answer":"K","block":1,"family":"CD","memory":"C = K. D = G.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"KG"}
+{"answer":"I","block":1,"family":"EF","memory":"E = I. F = G.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"IG"}
+{"answer":"I","block":1,"family":"AB","memory":"A = K. B = I.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"KI"}
+{"answer":"G","block":1,"family":"CD","memory":"C = K. D = G.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"KG"}
+{"answer":"G","block":1,"family":"EF","memory":"E = I. F = G.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"IG"}
+{"answer":"K","block":1,"family":"AB","memory":"B = I. A = K.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"IK"}
+{"answer":"K","block":1,"family":"CD","memory":"D = G. C = K.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"GK"}
+{"answer":"I","block":1,"family":"EF","memory":"F = G. E = I.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"GI"}
+{"answer":"I","block":1,"family":"AB","memory":"B = I. A = K.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"IK"}
+{"answer":"G","block":1,"family":"CD","memory":"D = G. C = K.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"GK"}
+{"answer":"G","block":1,"family":"EF","memory":"F = G. E = I.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"GI"}
+{"answer":"K","block":1,"family":"AB","memory":"A = K. B = J.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"KJ"}
+{"answer":"K","block":1,"family":"CD","memory":"C = K. D = H.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"KH"}
+{"answer":"I","block":1,"family":"EF","memory":"E = I. F = H.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"IH"}
+{"answer":"J","block":1,"family":"AB","memory":"A = K. B = J.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"KJ"}
+{"answer":"H","block":1,"family":"CD","memory":"C = K. D = H.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"KH"}
+{"answer":"H","block":1,"family":"EF","memory":"E = I. F = H.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"IH"}
+{"answer":"K","block":1,"family":"AB","memory":"B = J. A = K.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"JK"}
+{"answer":"K","block":1,"family":"CD","memory":"D = H. C = K.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"HK"}
+{"answer":"I","block":1,"family":"EF","memory":"F = H. E = I.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"HI"}
+{"answer":"J","block":1,"family":"AB","memory":"B = J. A = K.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"JK"}
+{"answer":"H","block":1,"family":"CD","memory":"D = H. C = K.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"HK"}
+{"answer":"H","block":1,"family":"EF","memory":"F = H. E = I.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"HI"}
+{"answer":"L","block":1,"family":"AB","memory":"A = L. B = I.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"LI"}
+{"answer":"L","block":1,"family":"CD","memory":"C = L. D = G.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"LG"}
+{"answer":"J","block":1,"family":"EF","memory":"E = J. F = G.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"JG"}
+{"answer":"I","block":1,"family":"AB","memory":"A = L. B = I.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"LI"}
+{"answer":"G","block":1,"family":"CD","memory":"C = L. D = G.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"LG"}
+{"answer":"G","block":1,"family":"EF","memory":"E = J. F = G.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"JG"}
+{"answer":"L","block":1,"family":"AB","memory":"B = I. A = L.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"IL"}
+{"answer":"L","block":1,"family":"CD","memory":"D = G. C = L.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"GL"}
+{"answer":"J","block":1,"family":"EF","memory":"F = G. E = J.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"GJ"}
+{"answer":"I","block":1,"family":"AB","memory":"B = I. A = L.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"IL"}
+{"answer":"G","block":1,"family":"CD","memory":"D = G. C = L.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"GL"}
+{"answer":"G","block":1,"family":"EF","memory":"F = G. E = J.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"GJ"}
+{"answer":"L","block":1,"family":"AB","memory":"A = L. B = J.","order":"AB","query":"A","split":"combinations","user":"Код A?","values":"LJ"}
+{"answer":"L","block":1,"family":"CD","memory":"C = L. D = H.","order":"CD","query":"C","split":"combinations","user":"Код C?","values":"LH"}
+{"answer":"J","block":1,"family":"EF","memory":"E = J. F = H.","order":"EF","query":"E","split":"combinations","user":"Код E?","values":"JH"}
+{"answer":"J","block":1,"family":"AB","memory":"A = L. B = J.","order":"AB","query":"B","split":"combinations","user":"Код B?","values":"LJ"}
+{"answer":"H","block":1,"family":"CD","memory":"C = L. D = H.","order":"CD","query":"D","split":"combinations","user":"Код D?","values":"LH"}
+{"answer":"H","block":1,"family":"EF","memory":"E = J. F = H.","order":"EF","query":"F","split":"combinations","user":"Код F?","values":"JH"}
+{"answer":"L","block":1,"family":"AB","memory":"B = J. A = L.","order":"BA","query":"A","split":"combinations","user":"Код A?","values":"JL"}
+{"answer":"L","block":1,"family":"CD","memory":"D = H. C = L.","order":"DC","query":"C","split":"combinations","user":"Код C?","values":"HL"}
+{"answer":"J","block":1,"family":"EF","memory":"F = H. E = J.","order":"FE","query":"E","split":"combinations","user":"Код E?","values":"HJ"}
+{"answer":"J","block":1,"family":"AB","memory":"B = J. A = L.","order":"BA","query":"B","split":"combinations","user":"Код B?","values":"JL"}
+{"answer":"H","block":1,"family":"CD","memory":"D = H. C = L.","order":"DC","query":"D","split":"combinations","user":"Код D?","values":"HL"}
+{"answer":"H","block":1,"family":"EF","memory":"F = H. E = J.","order":"FE","query":"F","split":"combinations","user":"Код F?","values":"HJ"}
+{"answer":"C","block":0,"family":"AB","memory":"A = C.","order":"A","query":"A","split":"roles","user":"Код A?","values":"C"}
+{"answer":"A","block":0,"family":"CD","memory":"C = A.","order":"C","query":"C","split":"roles","user":"Код C?","values":"A"}
+{"answer":"A","block":0,"family":"EF","memory":"E = A.","order":"E","query":"E","split":"roles","user":"Код E?","values":"A"}
+{"answer":"D","block":0,"family":"AB","memory":"A = D.","order":"A","query":"A","split":"roles","user":"Код A?","values":"D"}
+{"answer":"B","block":0,"family":"CD","memory":"C = B.","order":"C","query":"C","split":"roles","user":"Код C?","values":"B"}
+{"answer":"B","block":0,"family":"EF","memory":"E = B.","order":"E","query":"E","split":"roles","user":"Код E?","values":"B"}
+{"answer":"E","block":0,"family":"AB","memory":"B = E.","order":"B","query":"B","split":"roles","user":"Код B?","values":"E"}
+{"answer":"E","block":0,"family":"CD","memory":"D = E.","order":"D","query":"D","split":"roles","user":"Код D?","values":"E"}
+{"answer":"C","block":0,"family":"EF","memory":"F = C.","order":"F","query":"F","split":"roles","user":"Код F?","values":"C"}
+{"answer":"F","block":0,"family":"AB","memory":"B = F.","order":"B","query":"B","split":"roles","user":"Код B?","values":"F"}
+{"answer":"F","block":0,"family":"CD","memory":"D = F.","order":"D","query":"D","split":"roles","user":"Код D?","values":"F"}
+{"answer":"D","block":0,"family":"EF","memory":"F = D.","order":"F","query":"F","split":"roles","user":"Код F?","values":"D"}
+{"answer":"C","block":0,"family":"AB","memory":"A = C. B = E.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"CE"}
+{"answer":"A","block":0,"family":"CD","memory":"C = A. D = E.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"AE"}
+{"answer":"A","block":0,"family":"EF","memory":"E = A. F = C.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"AC"}
+{"answer":"E","block":0,"family":"AB","memory":"A = C. B = E.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"CE"}
+{"answer":"E","block":0,"family":"CD","memory":"C = A. D = E.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"AE"}
+{"answer":"C","block":0,"family":"EF","memory":"E = A. F = C.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"AC"}
+{"answer":"C","block":0,"family":"AB","memory":"B = E. A = C.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"EC"}
+{"answer":"A","block":0,"family":"CD","memory":"D = E. C = A.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"EA"}
+{"answer":"A","block":0,"family":"EF","memory":"F = C. E = A.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"CA"}
+{"answer":"E","block":0,"family":"AB","memory":"B = E. A = C.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"EC"}
+{"answer":"E","block":0,"family":"CD","memory":"D = E. C = A.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"EA"}
+{"answer":"C","block":0,"family":"EF","memory":"F = C. E = A.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"CA"}
+{"answer":"C","block":0,"family":"AB","memory":"A = C. B = F.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"CF"}
+{"answer":"A","block":0,"family":"CD","memory":"C = A. D = F.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"AF"}
+{"answer":"A","block":0,"family":"EF","memory":"E = A. F = D.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"AD"}
+{"answer":"F","block":0,"family":"AB","memory":"A = C. B = F.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"CF"}
+{"answer":"F","block":0,"family":"CD","memory":"C = A. D = F.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"AF"}
+{"answer":"D","block":0,"family":"EF","memory":"E = A. F = D.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"AD"}
+{"answer":"C","block":0,"family":"AB","memory":"B = F. A = C.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"FC"}
+{"answer":"A","block":0,"family":"CD","memory":"D = F. C = A.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"FA"}
+{"answer":"A","block":0,"family":"EF","memory":"F = D. E = A.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"DA"}
+{"answer":"F","block":0,"family":"AB","memory":"B = F. A = C.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"FC"}
+{"answer":"F","block":0,"family":"CD","memory":"D = F. C = A.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"FA"}
+{"answer":"D","block":0,"family":"EF","memory":"F = D. E = A.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"DA"}
+{"answer":"D","block":0,"family":"AB","memory":"A = D. B = E.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"DE"}
+{"answer":"B","block":0,"family":"CD","memory":"C = B. D = E.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"BE"}
+{"answer":"B","block":0,"family":"EF","memory":"E = B. F = C.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"BC"}
+{"answer":"E","block":0,"family":"AB","memory":"A = D. B = E.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"DE"}
+{"answer":"E","block":0,"family":"CD","memory":"C = B. D = E.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"BE"}
+{"answer":"C","block":0,"family":"EF","memory":"E = B. F = C.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"BC"}
+{"answer":"D","block":0,"family":"AB","memory":"B = E. A = D.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"ED"}
+{"answer":"B","block":0,"family":"CD","memory":"D = E. C = B.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"EB"}
+{"answer":"B","block":0,"family":"EF","memory":"F = C. E = B.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"CB"}
+{"answer":"E","block":0,"family":"AB","memory":"B = E. A = D.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"ED"}
+{"answer":"E","block":0,"family":"CD","memory":"D = E. C = B.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"EB"}
+{"answer":"C","block":0,"family":"EF","memory":"F = C. E = B.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"CB"}
+{"answer":"D","block":0,"family":"AB","memory":"A = D. B = F.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"DF"}
+{"answer":"B","block":0,"family":"CD","memory":"C = B. D = F.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"BF"}
+{"answer":"B","block":0,"family":"EF","memory":"E = B. F = D.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"BD"}
+{"answer":"F","block":0,"family":"AB","memory":"A = D. B = F.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"DF"}
+{"answer":"F","block":0,"family":"CD","memory":"C = B. D = F.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"BF"}
+{"answer":"D","block":0,"family":"EF","memory":"E = B. F = D.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"BD"}
+{"answer":"D","block":0,"family":"AB","memory":"B = F. A = D.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"FD"}
+{"answer":"B","block":0,"family":"CD","memory":"D = F. C = B.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"FB"}
+{"answer":"B","block":0,"family":"EF","memory":"F = D. E = B.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"DB"}
+{"answer":"F","block":0,"family":"AB","memory":"B = F. A = D.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"FD"}
+{"answer":"F","block":0,"family":"CD","memory":"D = F. C = B.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"FB"}
+{"answer":"D","block":0,"family":"EF","memory":"F = D. E = B.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"DB"}
+{"answer":"E","block":1,"family":"AB","memory":"A = E.","order":"A","query":"A","split":"roles","user":"Код A?","values":"E"}
+{"answer":"E","block":1,"family":"CD","memory":"C = E.","order":"C","query":"C","split":"roles","user":"Код C?","values":"E"}
+{"answer":"C","block":1,"family":"EF","memory":"E = C.","order":"E","query":"E","split":"roles","user":"Код E?","values":"C"}
+{"answer":"F","block":1,"family":"AB","memory":"A = F.","order":"A","query":"A","split":"roles","user":"Код A?","values":"F"}
+{"answer":"F","block":1,"family":"CD","memory":"C = F.","order":"C","query":"C","split":"roles","user":"Код C?","values":"F"}
+{"answer":"D","block":1,"family":"EF","memory":"E = D.","order":"E","query":"E","split":"roles","user":"Код E?","values":"D"}
+{"answer":"C","block":1,"family":"AB","memory":"B = C.","order":"B","query":"B","split":"roles","user":"Код B?","values":"C"}
+{"answer":"A","block":1,"family":"CD","memory":"D = A.","order":"D","query":"D","split":"roles","user":"Код D?","values":"A"}
+{"answer":"A","block":1,"family":"EF","memory":"F = A.","order":"F","query":"F","split":"roles","user":"Код F?","values":"A"}
+{"answer":"D","block":1,"family":"AB","memory":"B = D.","order":"B","query":"B","split":"roles","user":"Код B?","values":"D"}
+{"answer":"B","block":1,"family":"CD","memory":"D = B.","order":"D","query":"D","split":"roles","user":"Код D?","values":"B"}
+{"answer":"B","block":1,"family":"EF","memory":"F = B.","order":"F","query":"F","split":"roles","user":"Код F?","values":"B"}
+{"answer":"E","block":1,"family":"AB","memory":"A = E. B = C.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"EC"}
+{"answer":"E","block":1,"family":"CD","memory":"C = E. D = A.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"EA"}
+{"answer":"C","block":1,"family":"EF","memory":"E = C. F = A.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"CA"}
+{"answer":"C","block":1,"family":"AB","memory":"A = E. B = C.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"EC"}
+{"answer":"A","block":1,"family":"CD","memory":"C = E. D = A.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"EA"}
+{"answer":"A","block":1,"family":"EF","memory":"E = C. F = A.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"CA"}
+{"answer":"E","block":1,"family":"AB","memory":"B = C. A = E.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"CE"}
+{"answer":"E","block":1,"family":"CD","memory":"D = A. C = E.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"AE"}
+{"answer":"C","block":1,"family":"EF","memory":"F = A. E = C.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"AC"}
+{"answer":"C","block":1,"family":"AB","memory":"B = C. A = E.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"CE"}
+{"answer":"A","block":1,"family":"CD","memory":"D = A. C = E.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"AE"}
+{"answer":"A","block":1,"family":"EF","memory":"F = A. E = C.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"AC"}
+{"answer":"E","block":1,"family":"AB","memory":"A = E. B = D.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"ED"}
+{"answer":"E","block":1,"family":"CD","memory":"C = E. D = B.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"EB"}
+{"answer":"C","block":1,"family":"EF","memory":"E = C. F = B.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"CB"}
+{"answer":"D","block":1,"family":"AB","memory":"A = E. B = D.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"ED"}
+{"answer":"B","block":1,"family":"CD","memory":"C = E. D = B.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"EB"}
+{"answer":"B","block":1,"family":"EF","memory":"E = C. F = B.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"CB"}
+{"answer":"E","block":1,"family":"AB","memory":"B = D. A = E.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"DE"}
+{"answer":"E","block":1,"family":"CD","memory":"D = B. C = E.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"BE"}
+{"answer":"C","block":1,"family":"EF","memory":"F = B. E = C.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"BC"}
+{"answer":"D","block":1,"family":"AB","memory":"B = D. A = E.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"DE"}
+{"answer":"B","block":1,"family":"CD","memory":"D = B. C = E.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"BE"}
+{"answer":"B","block":1,"family":"EF","memory":"F = B. E = C.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"BC"}
+{"answer":"F","block":1,"family":"AB","memory":"A = F. B = C.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"FC"}
+{"answer":"F","block":1,"family":"CD","memory":"C = F. D = A.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"FA"}
+{"answer":"D","block":1,"family":"EF","memory":"E = D. F = A.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"DA"}
+{"answer":"C","block":1,"family":"AB","memory":"A = F. B = C.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"FC"}
+{"answer":"A","block":1,"family":"CD","memory":"C = F. D = A.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"FA"}
+{"answer":"A","block":1,"family":"EF","memory":"E = D. F = A.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"DA"}
+{"answer":"F","block":1,"family":"AB","memory":"B = C. A = F.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"CF"}
+{"answer":"F","block":1,"family":"CD","memory":"D = A. C = F.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"AF"}
+{"answer":"D","block":1,"family":"EF","memory":"F = A. E = D.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"AD"}
+{"answer":"C","block":1,"family":"AB","memory":"B = C. A = F.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"CF"}
+{"answer":"A","block":1,"family":"CD","memory":"D = A. C = F.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"AF"}
+{"answer":"A","block":1,"family":"EF","memory":"F = A. E = D.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"AD"}
+{"answer":"F","block":1,"family":"AB","memory":"A = F. B = D.","order":"AB","query":"A","split":"roles","user":"Код A?","values":"FD"}
+{"answer":"F","block":1,"family":"CD","memory":"C = F. D = B.","order":"CD","query":"C","split":"roles","user":"Код C?","values":"FB"}
+{"answer":"D","block":1,"family":"EF","memory":"E = D. F = B.","order":"EF","query":"E","split":"roles","user":"Код E?","values":"DB"}
+{"answer":"D","block":1,"family":"AB","memory":"A = F. B = D.","order":"AB","query":"B","split":"roles","user":"Код B?","values":"FD"}
+{"answer":"B","block":1,"family":"CD","memory":"C = F. D = B.","order":"CD","query":"D","split":"roles","user":"Код D?","values":"FB"}
+{"answer":"B","block":1,"family":"EF","memory":"E = D. F = B.","order":"EF","query":"F","split":"roles","user":"Код F?","values":"DB"}
+{"answer":"F","block":1,"family":"AB","memory":"B = D. A = F.","order":"BA","query":"A","split":"roles","user":"Код A?","values":"DF"}
+{"answer":"F","block":1,"family":"CD","memory":"D = B. C = F.","order":"DC","query":"C","split":"roles","user":"Код C?","values":"BF"}
+{"answer":"D","block":1,"family":"EF","memory":"F = B. E = D.","order":"FE","query":"E","split":"roles","user":"Код E?","values":"BD"}
+{"answer":"D","block":1,"family":"AB","memory":"B = D. A = F.","order":"BA","query":"B","split":"roles","user":"Код B?","values":"DF"}
+{"answer":"B","block":1,"family":"CD","memory":"D = B. C = F.","order":"DC","query":"D","split":"roles","user":"Код D?","values":"BF"}
+{"answer":"B","block":1,"family":"EF","memory":"F = B. E = D.","order":"FE","query":"F","split":"roles","user":"Код F?","values":"BD"}
+{"answer":"M","block":0,"family":"AB","memory":"A = M.","order":"A","query":"A","split":"novel","user":"Код A?","values":"M"}
+{"answer":"M","block":0,"family":"CD","memory":"C = M.","order":"C","query":"C","split":"novel","user":"Код C?","values":"M"}
+{"answer":"M","block":0,"family":"EF","memory":"E = M.","order":"E","query":"E","split":"novel","user":"Код E?","values":"M"}
+{"answer":"N","block":0,"family":"AB","memory":"A = N.","order":"A","query":"A","split":"novel","user":"Код A?","values":"N"}
+{"answer":"N","block":0,"family":"CD","memory":"C = N.","order":"C","query":"C","split":"novel","user":"Код C?","values":"N"}
+{"answer":"N","block":0,"family":"EF","memory":"E = N.","order":"E","query":"E","split":"novel","user":"Код E?","values":"N"}
+{"answer":"O","block":0,"family":"AB","memory":"B = O.","order":"B","query":"B","split":"novel","user":"Код B?","values":"O"}
+{"answer":"O","block":0,"family":"CD","memory":"D = O.","order":"D","query":"D","split":"novel","user":"Код D?","values":"O"}
+{"answer":"O","block":0,"family":"EF","memory":"F = O.","order":"F","query":"F","split":"novel","user":"Код F?","values":"O"}
+{"answer":"P","block":0,"family":"AB","memory":"B = P.","order":"B","query":"B","split":"novel","user":"Код B?","values":"P"}
+{"answer":"P","block":0,"family":"CD","memory":"D = P.","order":"D","query":"D","split":"novel","user":"Код D?","values":"P"}
+{"answer":"P","block":0,"family":"EF","memory":"F = P.","order":"F","query":"F","split":"novel","user":"Код F?","values":"P"}
+{"answer":"M","block":0,"family":"AB","memory":"A = M. B = O.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"MO"}
+{"answer":"M","block":0,"family":"CD","memory":"C = M. D = O.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"MO"}
+{"answer":"M","block":0,"family":"EF","memory":"E = M. F = O.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"MO"}
+{"answer":"O","block":0,"family":"AB","memory":"A = M. B = O.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"MO"}
+{"answer":"O","block":0,"family":"CD","memory":"C = M. D = O.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"MO"}
+{"answer":"O","block":0,"family":"EF","memory":"E = M. F = O.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"MO"}
+{"answer":"M","block":0,"family":"AB","memory":"B = O. A = M.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"OM"}
+{"answer":"M","block":0,"family":"CD","memory":"D = O. C = M.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"OM"}
+{"answer":"M","block":0,"family":"EF","memory":"F = O. E = M.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"OM"}
+{"answer":"O","block":0,"family":"AB","memory":"B = O. A = M.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"OM"}
+{"answer":"O","block":0,"family":"CD","memory":"D = O. C = M.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"OM"}
+{"answer":"O","block":0,"family":"EF","memory":"F = O. E = M.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"OM"}
+{"answer":"M","block":0,"family":"AB","memory":"A = M. B = P.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"MP"}
+{"answer":"M","block":0,"family":"CD","memory":"C = M. D = P.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"MP"}
+{"answer":"M","block":0,"family":"EF","memory":"E = M. F = P.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"MP"}
+{"answer":"P","block":0,"family":"AB","memory":"A = M. B = P.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"MP"}
+{"answer":"P","block":0,"family":"CD","memory":"C = M. D = P.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"MP"}
+{"answer":"P","block":0,"family":"EF","memory":"E = M. F = P.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"MP"}
+{"answer":"M","block":0,"family":"AB","memory":"B = P. A = M.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"PM"}
+{"answer":"M","block":0,"family":"CD","memory":"D = P. C = M.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"PM"}
+{"answer":"M","block":0,"family":"EF","memory":"F = P. E = M.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"PM"}
+{"answer":"P","block":0,"family":"AB","memory":"B = P. A = M.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"PM"}
+{"answer":"P","block":0,"family":"CD","memory":"D = P. C = M.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"PM"}
+{"answer":"P","block":0,"family":"EF","memory":"F = P. E = M.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"PM"}
+{"answer":"N","block":0,"family":"AB","memory":"A = N. B = O.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"NO"}
+{"answer":"N","block":0,"family":"CD","memory":"C = N. D = O.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"NO"}
+{"answer":"N","block":0,"family":"EF","memory":"E = N. F = O.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"NO"}
+{"answer":"O","block":0,"family":"AB","memory":"A = N. B = O.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"NO"}
+{"answer":"O","block":0,"family":"CD","memory":"C = N. D = O.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"NO"}
+{"answer":"O","block":0,"family":"EF","memory":"E = N. F = O.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"NO"}
+{"answer":"N","block":0,"family":"AB","memory":"B = O. A = N.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"ON"}
+{"answer":"N","block":0,"family":"CD","memory":"D = O. C = N.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"ON"}
+{"answer":"N","block":0,"family":"EF","memory":"F = O. E = N.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"ON"}
+{"answer":"O","block":0,"family":"AB","memory":"B = O. A = N.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"ON"}
+{"answer":"O","block":0,"family":"CD","memory":"D = O. C = N.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"ON"}
+{"answer":"O","block":0,"family":"EF","memory":"F = O. E = N.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"ON"}
+{"answer":"N","block":0,"family":"AB","memory":"A = N. B = P.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"NP"}
+{"answer":"N","block":0,"family":"CD","memory":"C = N. D = P.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"NP"}
+{"answer":"N","block":0,"family":"EF","memory":"E = N. F = P.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"NP"}
+{"answer":"P","block":0,"family":"AB","memory":"A = N. B = P.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"NP"}
+{"answer":"P","block":0,"family":"CD","memory":"C = N. D = P.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"NP"}
+{"answer":"P","block":0,"family":"EF","memory":"E = N. F = P.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"NP"}
+{"answer":"N","block":0,"family":"AB","memory":"B = P. A = N.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"PN"}
+{"answer":"N","block":0,"family":"CD","memory":"D = P. C = N.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"PN"}
+{"answer":"N","block":0,"family":"EF","memory":"F = P. E = N.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"PN"}
+{"answer":"P","block":0,"family":"AB","memory":"B = P. A = N.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"PN"}
+{"answer":"P","block":0,"family":"CD","memory":"D = P. C = N.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"PN"}
+{"answer":"P","block":0,"family":"EF","memory":"F = P. E = N.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"PN"}
+{"answer":"O","block":1,"family":"AB","memory":"A = O.","order":"A","query":"A","split":"novel","user":"Код A?","values":"O"}
+{"answer":"O","block":1,"family":"CD","memory":"C = O.","order":"C","query":"C","split":"novel","user":"Код C?","values":"O"}
+{"answer":"O","block":1,"family":"EF","memory":"E = O.","order":"E","query":"E","split":"novel","user":"Код E?","values":"O"}
+{"answer":"P","block":1,"family":"AB","memory":"A = P.","order":"A","query":"A","split":"novel","user":"Код A?","values":"P"}
+{"answer":"P","block":1,"family":"CD","memory":"C = P.","order":"C","query":"C","split":"novel","user":"Код C?","values":"P"}
+{"answer":"P","block":1,"family":"EF","memory":"E = P.","order":"E","query":"E","split":"novel","user":"Код E?","values":"P"}
+{"answer":"M","block":1,"family":"AB","memory":"B = M.","order":"B","query":"B","split":"novel","user":"Код B?","values":"M"}
+{"answer":"M","block":1,"family":"CD","memory":"D = M.","order":"D","query":"D","split":"novel","user":"Код D?","values":"M"}
+{"answer":"M","block":1,"family":"EF","memory":"F = M.","order":"F","query":"F","split":"novel","user":"Код F?","values":"M"}
+{"answer":"N","block":1,"family":"AB","memory":"B = N.","order":"B","query":"B","split":"novel","user":"Код B?","values":"N"}
+{"answer":"N","block":1,"family":"CD","memory":"D = N.","order":"D","query":"D","split":"novel","user":"Код D?","values":"N"}
+{"answer":"N","block":1,"family":"EF","memory":"F = N.","order":"F","query":"F","split":"novel","user":"Код F?","values":"N"}
+{"answer":"O","block":1,"family":"AB","memory":"A = O. B = M.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"OM"}
+{"answer":"O","block":1,"family":"CD","memory":"C = O. D = M.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"OM"}
+{"answer":"O","block":1,"family":"EF","memory":"E = O. F = M.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"OM"}
+{"answer":"M","block":1,"family":"AB","memory":"A = O. B = M.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"OM"}
+{"answer":"M","block":1,"family":"CD","memory":"C = O. D = M.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"OM"}
+{"answer":"M","block":1,"family":"EF","memory":"E = O. F = M.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"OM"}
+{"answer":"O","block":1,"family":"AB","memory":"B = M. A = O.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"MO"}
+{"answer":"O","block":1,"family":"CD","memory":"D = M. C = O.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"MO"}
+{"answer":"O","block":1,"family":"EF","memory":"F = M. E = O.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"MO"}
+{"answer":"M","block":1,"family":"AB","memory":"B = M. A = O.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"MO"}
+{"answer":"M","block":1,"family":"CD","memory":"D = M. C = O.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"MO"}
+{"answer":"M","block":1,"family":"EF","memory":"F = M. E = O.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"MO"}
+{"answer":"O","block":1,"family":"AB","memory":"A = O. B = N.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"ON"}
+{"answer":"O","block":1,"family":"CD","memory":"C = O. D = N.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"ON"}
+{"answer":"O","block":1,"family":"EF","memory":"E = O. F = N.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"ON"}
+{"answer":"N","block":1,"family":"AB","memory":"A = O. B = N.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"ON"}
+{"answer":"N","block":1,"family":"CD","memory":"C = O. D = N.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"ON"}
+{"answer":"N","block":1,"family":"EF","memory":"E = O. F = N.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"ON"}
+{"answer":"O","block":1,"family":"AB","memory":"B = N. A = O.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"NO"}
+{"answer":"O","block":1,"family":"CD","memory":"D = N. C = O.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"NO"}
+{"answer":"O","block":1,"family":"EF","memory":"F = N. E = O.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"NO"}
+{"answer":"N","block":1,"family":"AB","memory":"B = N. A = O.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"NO"}
+{"answer":"N","block":1,"family":"CD","memory":"D = N. C = O.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"NO"}
+{"answer":"N","block":1,"family":"EF","memory":"F = N. E = O.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"NO"}
+{"answer":"P","block":1,"family":"AB","memory":"A = P. B = M.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"PM"}
+{"answer":"P","block":1,"family":"CD","memory":"C = P. D = M.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"PM"}
+{"answer":"P","block":1,"family":"EF","memory":"E = P. F = M.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"PM"}
+{"answer":"M","block":1,"family":"AB","memory":"A = P. B = M.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"PM"}
+{"answer":"M","block":1,"family":"CD","memory":"C = P. D = M.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"PM"}
+{"answer":"M","block":1,"family":"EF","memory":"E = P. F = M.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"PM"}
+{"answer":"P","block":1,"family":"AB","memory":"B = M. A = P.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"MP"}
+{"answer":"P","block":1,"family":"CD","memory":"D = M. C = P.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"MP"}
+{"answer":"P","block":1,"family":"EF","memory":"F = M. E = P.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"MP"}
+{"answer":"M","block":1,"family":"AB","memory":"B = M. A = P.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"MP"}
+{"answer":"M","block":1,"family":"CD","memory":"D = M. C = P.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"MP"}
+{"answer":"M","block":1,"family":"EF","memory":"F = M. E = P.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"MP"}
+{"answer":"P","block":1,"family":"AB","memory":"A = P. B = N.","order":"AB","query":"A","split":"novel","user":"Код A?","values":"PN"}
+{"answer":"P","block":1,"family":"CD","memory":"C = P. D = N.","order":"CD","query":"C","split":"novel","user":"Код C?","values":"PN"}
+{"answer":"P","block":1,"family":"EF","memory":"E = P. F = N.","order":"EF","query":"E","split":"novel","user":"Код E?","values":"PN"}
+{"answer":"N","block":1,"family":"AB","memory":"A = P. B = N.","order":"AB","query":"B","split":"novel","user":"Код B?","values":"PN"}
+{"answer":"N","block":1,"family":"CD","memory":"C = P. D = N.","order":"CD","query":"D","split":"novel","user":"Код D?","values":"PN"}
+{"answer":"N","block":1,"family":"EF","memory":"E = P. F = N.","order":"EF","query":"F","split":"novel","user":"Код F?","values":"PN"}
+{"answer":"P","block":1,"family":"AB","memory":"B = N. A = P.","order":"BA","query":"A","split":"novel","user":"Код A?","values":"NP"}
+{"answer":"P","block":1,"family":"CD","memory":"D = N. C = P.","order":"DC","query":"C","split":"novel","user":"Код C?","values":"NP"}
+{"answer":"P","block":1,"family":"EF","memory":"F = N. E = P.","order":"FE","query":"E","split":"novel","user":"Код E?","values":"NP"}
+{"answer":"N","block":1,"family":"AB","memory":"B = N. A = P.","order":"BA","query":"B","split":"novel","user":"Код B?","values":"NP"}
+{"answer":"N","block":1,"family":"CD","memory":"D = N. C = P.","order":"DC","query":"D","split":"novel","user":"Код D?","values":"NP"}
+{"answer":"N","block":1,"family":"EF","memory":"F = N. E = P.","order":"FE","query":"F","split":"novel","user":"Код F?","values":"NP"}
