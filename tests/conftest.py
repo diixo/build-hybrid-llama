@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_readout.py::test_readout_reconstructs_the_change_of_rms_scale",
     "tests/test_binding_control.py::test_binding_control_matches_singles_and_target_frequencies",
     "tests/test_binding_path.py::test_question_path_is_checked_at_the_answer_slot",
     "tests/test_audit_binding.py::test_pair_decomposition_and_strict_query_switch",
