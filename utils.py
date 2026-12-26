@@ -86,18 +86,27 @@ def generate_text(prompt: str, model, tokenizer: PreTrainedTokenizerBase, device
         print(f"rank {ddp_rank} sample {i}: {decoded}")
 
 
-def plot_loss(losses: list, model_type: str):
+def plot_loss(losses: dict[str, list] | list, x_label: str = "Steps", *, model_type: str | None = None):
+    """Plot one loss curve per model, indexed from 1."""
     import matplotlib.pyplot as plt
 
-    plt.plot(range(1, len(losses) + 1), losses, marker='o', label="Training Loss")
-    plt.xlabel("Steps")
+    if not isinstance(losses, dict):
+        # The original plot_loss(values, model_type) used the second argument as the model name.
+        if model_type is None and x_label != "Steps":
+            model_type, x_label = x_label, "Steps"
+        losses = {"Training Loss": losses}
+
+    plt.figure()
+    for label, values in losses.items():
+        marker = "o" if len(losses) == 1 or len(values) == 1 else None
+        plt.plot(range(1, len(values) + 1), values, label=label, marker=marker)
+
+    plt.xlabel(x_label)
     plt.ylabel("Loss")
-    plt.title(f"Trained on: {model_type}")
+    plt.title(f"Trained on: {model_type}" if model_type else "Training")
     plt.legend()
-
-    plt.grid(True, which="both", linestyle="--", alpha=0.5)  # <- грид
+    plt.grid(True, which="both", linestyle="--", alpha=0.5)
     plt.tight_layout()
-
     plt.show()
 
 

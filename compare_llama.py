@@ -1,28 +1,15 @@
-import json
+import math
 
-import torch, math, numpy as np
-from dataclasses import dataclass
-from modeling_gptr import GPTRForCausalLM
-from torch.utils.data import Dataset, DataLoader
-from tqdm import tqdm
+import torch
+from torch.utils.data import Dataset
+from transformers import DataCollatorWithPadding, GPT2TokenizerFast, TrainerCallback, set_seed
+from transformers import TrainingArguments, Trainer
+from transformers.loss.loss_utils import ForCausalLMLoss
 
-from transformers import GPT2TokenizerFast
-
-from utils import create_hf_llama, create_hf_gptr
-
-import matplotlib.pyplot as plt
+from utils import create_hf_llama, create_hf_gptr, plot_loss
 
 
 MAX_LEN = 1024
-
-
-@dataclass
-class TrainerConfig:
-    epochs: int = 1
-    batch_size: int = 4
-    learning_rate: float = 1e-4
-    device: str = "cuda" if torch.cuda.is_available() else "cpu"
-    grad_accum_steps: int = 1
 
 
 class AutoGPTModel:
@@ -32,394 +19,124 @@ class AutoGPTModel:
         "llama": create_hf_llama,
     }
 
-
     @staticmethod
     def from_config(model_type: str, tokenizer_type: str = "gpt-noomo-32k"):
-
-        tokenizer = GPT2TokenizerFast.from_pretrained(f"data/{tokenizer_type}", local_files_only=True)
-
-        # Extract sizes
-        vocab_sz = len(tokenizer.get_vocab())   # size include special tokens
-        print("Vocab size: tokenizer =", vocab_sz)
-
-
-        # Check alls special tokens
-        print(f"Special tokens =", tokenizer.special_tokens_map)
-
-        # Check eos_token_id and the token itself
-        if tokenizer.pad_token is None:
-            tokenizer.pad_token = tokenizer.eos_token
-        print("EOS token string:", repr(tokenizer.convert_ids_to_tokens(tokenizer.eos_token_id)))
-
-
         if model_type not in AutoGPTModel.MODEL_FACTORY_MAP:
             raise ValueError(f"Unknown model_type: {model_type}")
 
-        model = AutoGPTModel.MODEL_FACTORY_MAP[model_type](tokenizer)
+        tokenizer = GPT2TokenizerFast.from_pretrained(f"data/{tokenizer_type}", local_files_only=True)
+        if tokenizer.pad_token is None:
+            tokenizer.pad_token = tokenizer.eos_token
 
+        model = AutoGPTModel.MODEL_FACTORY_MAP[model_type](tokenizer)
         return model, tokenizer
 
 
-def custom_collate_fn(batch, max_seq_length, pad_token_id, eos_token_id, device, ignore_index=-100):
-    """
-    Custom collate function for variable-length text samples.
-
-    Args:
-        batch: list of tuples (input_ids, target_ids)
-        eos_token_id: int, used for padding
-        device: torch.device
-        allow_max_length: optional int, if set — limit max length of batch sequences
-
-    Returns:
-        inputs_tensor: [batch_size, seq_len]
-        targets_tensor: [batch_size, seq_len]
-    """
-
-    # Find the longest sequence in the batch
-    batch_max_length = max(len(item)+1 for item in batch)
-
-    # Pad and prepare inputs and targets
-    inputs_lst, targets_lst = [], []
-    attn_lst = []
-
-    for item in batch:
-
-        new_item = item.tolist() + [eos_token_id]
-        real_len = len(new_item)
-
-        # Pad sequences to max_length
-        padded = new_item + [pad_token_id] * (batch_max_length - real_len)
-
-        # build attention mask from real_len (NOT from token values)
-        attn = [1] * real_len + [0] * (batch_max_length - real_len)
-
-        inputs = torch.tensor(padded[:-1])  # Truncate the last token for inputs
-        targets = torch.tensor(padded[1:])  # Shift +1 to the right for targets
-        am  = torch.tensor(attn[:-1], dtype=torch.long)
-
-        # New: Replace all but the first padding tokens in targets by ignore_index
-        mask = targets == pad_token_id
-        # removes dimensions of size 1.
-        indices = torch.nonzero(mask).squeeze()
-        if indices.numel() > 1:
-            targets[indices[1:]] = ignore_index
-
-        # New: Optionally truncate to maximum sequence length
-        if max_seq_length is not None:
-            inputs = inputs[:max_seq_length]
-            targets = targets[:max_seq_length]
-            am  = am[:max_seq_length]
-
-        inputs_lst.append(inputs)
-        targets_lst.append(targets)
-        attn_lst.append(am)
-
-
-    # Convert list of inputs and targets to tensors and transfer to target device
-    inputs_tensor = torch.stack(inputs_lst).to(device)
-    targets_tensor = torch.stack(targets_lst).to(device)
-    attention_mask = torch.stack(attn_lst).to(device)
-    return inputs_tensor, targets_tensor, attention_mask
-
-
 class TextDataset(Dataset):
+    def __init__(self, file_path, tokenizer, max_seq_length=MAX_LEN):
+        with open(file_path, "r", encoding="utf-8") as file:
+            texts = [line.strip() for line in file if line.strip()]
 
-    def __init__(self, file_path, tokenizer, max_seq_length=MAX_LEN-1):
-
-        texts = []
-        with open(file_path, "r", encoding="utf-8") as f:
-            texts = [line.strip() for line in f if line.strip()]
-
-        print(f"TextDataset::loaded items.sz={len(texts)}")
-
-        # tokenize each line separately and store the input_ids, with only truncation, without padding
-        self.data_idx = [
-            tokenizer(t, truncation=True, add_special_tokens=False, max_length=max_seq_length, padding=False, return_tensors="pt"
-            )["input_ids"].squeeze(0)   # sizes: [seq_len <= max_seq_length]
-            for t in texts
-        ]
-        self.max_seq_length = max_seq_length
-
+        self.data_idx = tokenizer(
+            texts,
+            truncation=True,
+            add_special_tokens=False,
+            max_length=max_seq_length - 1,
+        )["input_ids"]
+        self.eos_token_id = tokenizer.eos_token_id
+        self.pad = DataCollatorWithPadding(tokenizer)
 
     def __len__(self):
         return len(self.data_idx)
 
     def __getitem__(self, idx):
-        return self.data_idx[idx]
+        return {"input_ids": self.data_idx[idx] + [self.eos_token_id]}
+
+    def collate(self, features):
+        batch = self.pad(features)
+        labels = batch["input_ids"].masked_fill(batch["attention_mask"] == 0, -100)
+        # Trainer counts every non-ignored label. The first token has no preceding prediction.
+        labels[:, 0] = -100
+        batch["labels"] = labels
+        return batch
 
 
+class EpochMetrics(TrainerCallback):
+    """Track token-weighted training loss for variable-length batches."""
 
-class Trainer:
-
-    def __init__(self, model, dataset, config):
+    def __init__(self):
         self.losses = []
+        self.total_loss = 0.0
+        self.total_tokens = 0
 
-        self.model = model.to(config.device).float()
-        self.config = config
-        self.optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
-        self.loader = DataLoader(
-            dataset,
-            batch_size = config.batch_size,
-            shuffle=False,
-            collate_fn=lambda batch: custom_collate_fn(
-                batch,
-                #max_seq_length = model.config.block_size,
-                max_seq_length = MAX_LEN,
-                pad_token_id = tokenizer.eos_token_id,
-                eos_token_id = tokenizer.eos_token_id,
-                device = config.device,
-                ),
-            )
-
-
-    # train model with hf-interface
-    def train_hf(self):
-
-        torch.set_float32_matmul_precision("high")
-
-        grad_accum_steps = int(getattr(self.config, "grad_accum_steps", 1))
-        grad_accum_steps = max(1, grad_accum_steps)
-        grad_accum_steps = min(grad_accum_steps, max(1, len(self.loader)))
-
-        self.losses = []       # token-weighted epoch losses (good for PPL)
-        self.step_losses = []  # avg per-window accumulation raw loss (for plotting)
-
-        self.model.train()
-
-        for epoch in range(self.config.epochs):
-            pbar = tqdm(self.loader, desc=f"Epoch {epoch + 1}/{self.config.epochs}")
-
-            total_loss_sum = 0.0  # sum of (mean_loss * num_valid_tokens)
-            total_tokens = 0      # number of non-ignored tokens
-            first_loss = None
-
-            self.optimizer.zero_grad(set_to_none=True)
-
-            accum_raw_sum = 0.0
-
-            for step, batch in enumerate(pbar):
-
-                # ---- unpack batch ----
-                # supports:
-                # 1) (input_ids, labels)
-                # 2) (input_ids, labels, attention_mask)
-                # 3) dict: {"input_ids":..., "labels":..., "attention_mask":...}
-                if isinstance(batch, dict):
-                    input_ids = batch["input_ids"]
-                    labels = batch["labels"]
-                    attention_mask = batch.get("attention_mask", None)
-                else:
-                    if len(batch) == 2:
-                        input_ids, labels = batch
-                        attention_mask = None
-                    else:
-                        input_ids, labels, attention_mask = batch
-
-                # Forward pass (HF LLaMA / AutoModelForCausalLM)
-                out = self.model(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
-                    labels=labels,
-                )
-                raw_loss = out.loss
-
-                # ---- logging helpers ----
-                raw = float(raw_loss.detach().cpu().item())
-                accum_raw_sum += raw
-
-                # token-weighted stats for correct epoch avg loss / PPL
-                with torch.no_grad():
-                    ntok = int((labels != -100).sum().item())
-                total_loss_sum += raw * ntok
-                total_tokens += ntok
-
-                # ---- backward (accumulation) ----
-                loss = raw_loss / grad_accum_steps
-                loss.backward()
-
-                if first_loss is None:
-                    first_loss = raw
-                    pbar.set_postfix(loss=f"{first_loss:.4f}", accum_steps=str(grad_accum_steps))
-
-                # Optimizer step
-                if ((step + 1) % grad_accum_steps == 0) or ((step + 1) == len(self.loader)):
-                    if getattr(self.config, "max_grad_norm", None) is not None:
-                        torch.nn.utils.clip_grad_norm_(self.model.parameters(), float(self.config.max_grad_norm))
-
-                    self.optimizer.step()
-                    self.optimizer.zero_grad(set_to_none=True)
-
-                    step_avg_loss = accum_raw_sum / grad_accum_steps
-                    accum_raw_sum = 0.0
-                    self.step_losses.append(step_avg_loss)
-
-                    pbar.set_postfix(loss=f"{step_avg_loss:.4f}", accum_steps=str(grad_accum_steps))
-
-            # ---- epoch metrics (token-weighted) ----
-            if total_tokens == 0:
-                epoch_avg_loss = float("nan")
-                ppl = float("nan")
-            else:
-                epoch_avg_loss = total_loss_sum / total_tokens
-                ppl = math.exp(epoch_avg_loss) if epoch_avg_loss < 50 else float("inf")
-
-            self.losses.append(epoch_avg_loss)
-            print(f"Epoch {epoch+1}: epoch_avg_loss={epoch_avg_loss:.4f}, PPL={ppl:.4f}")
-
-        print(
-            "✅ Training completed,",
-            f"steps: {len(self.step_losses)}, final_avg_loss: {self.losses[-1]:.4f}"
+    def compute_loss(self, outputs, labels, num_items_in_batch):
+        # Use the same causal shift and accumulation-window denominator for both models.
+        loss = ForCausalLMLoss(
+            logits=outputs.logits,
+            labels=labels,
+            vocab_size=outputs.logits.size(-1),
+            num_items_in_batch=num_items_in_batch,
         )
+        self.total_loss += loss.detach() * num_items_in_batch
+        self.total_tokens += labels.ne(-100).sum()
+        return loss
 
-        return self.losses, self.step_losses
-
-
-    def train(self):
-
-        torch.set_float32_matmul_precision("high")
-
-        # 1) Gradient accumulation should be an explicit hyperparameter
-        grad_accum_steps = int(getattr(self.config, "grad_accum_steps", 1))
-        grad_accum_steps = max(1, grad_accum_steps)
-        # if epoch has fewer batches than accum steps — clamp
-        grad_accum_steps = min(grad_accum_steps, max(1, len(self.loader)))
-
-        self.losses = []          # token-weighted epoch losses (good for PPL)
-        self.step_losses = []     # avg per-window accumulation raw loss (for plotting)
-
-        self.model.train()
-        for epoch in range(self.config.epochs):
-            pbar = tqdm(self.loader, desc=f"Epoch {epoch + 1}/{self.config.epochs}")
-
-            total_loss_sum = 0.0   # sum of (mean_loss * num_valid_tokens)
-            total_tokens = 0       # number of non-ignored tokens
-            first_loss = None
-
-            self.optimizer.zero_grad(set_to_none=True)
-
-            accum_raw_sum = 0.0
-
-            for step, batch in enumerate(pbar):
-                # NOTE: your collate already .to(device), so these .to() are redundant but harmless
-                #x = x.to(self.config.device, non_blocking=True)
-                #y = y.to(self.config.device, non_blocking=True)
-
-                if isinstance(batch, dict):
-                    input_ids = batch["input_ids"]
-                    labels = batch["labels"]
-                    attention_mask = batch.get("attention_mask", None)
-                else:
-                    if len(batch) == 2:
-                        input_ids, labels = batch
-                        attention_mask = None
-                    else:
-                        input_ids, labels, attention_mask = batch
+    def on_epoch_end(self, args, state, control, **kwargs):
+        epoch_loss = (self.total_loss / self.total_tokens).item()
+        self.losses.append(epoch_loss)
+        print(f"Epoch {state.epoch:.0f}: loss={epoch_loss:.4f}, PPL={math.exp(epoch_loss):.4f}")
+        self.total_loss = 0.0
+        self.total_tokens = 0
 
 
-                # Forward pass
-                raw_loss = self.model(input_ids, labels).loss
+def main():
+    torch.set_float32_matmul_precision("high")
+    dataset = None
+    epoch_losses = {}
+    step_losses = {}
 
-                # ---- logging helpers ----
-                raw = float(raw_loss.detach().cpu().item())
-                accum_raw_sum += raw
-
-                # token-weighted stats for correct epoch avg loss / PPL
-                with torch.no_grad():
-                    ntok = int((labels != -100).sum().item())
-                total_loss_sum += raw * ntok
-                total_tokens += ntok
-
-                # ---- backward (accumulation) ----
-                loss = raw_loss / grad_accum_steps
-                loss.backward()
-
-                # Progress bar smoothing
-                if first_loss is None:
-                    first_loss = raw
-                    pbar.set_postfix(loss=f"{first_loss:.4f}", accum_steps=str(grad_accum_steps))
-
-
-                # Optimizer step
-                if ((step + 1) % grad_accum_steps == 0) or ((step + 1) == len(self.loader)):
-                    if getattr(self.config, "max_grad_norm", None) is not None:
-                        torch.nn.utils.clip_grad_norm_(self.model.parameters(), float(self.config.max_grad_norm))
-                    self.optimizer.step()
-                    self.optimizer.zero_grad(set_to_none=True)
-
-                    # calculate the average raw loss for current accumulation window
-                    step_avg_loss = accum_raw_sum / grad_accum_steps
-                    accum_raw_sum = 0.0
-                    self.step_losses.append(step_avg_loss)
-
-                    pbar.set_postfix(loss=f"{step_avg_loss:.4f}", accum_steps=str(grad_accum_steps))
-
-
-            # ---- epoch metrics (token-weighted, correct for variable lengths) ----
-            if total_tokens == 0:
-                epoch_avg_loss = float("nan")
-                ppl = float("nan")
-            else:
-                epoch_avg_loss = total_loss_sum / total_tokens
-                # # Calculate Perplexity, avoid overflow for huge losses
-                ppl = math.exp(epoch_avg_loss) if epoch_avg_loss < 50 else float("inf")
-
-            self.losses.append(epoch_avg_loss)
-            print(f"Epoch {epoch+1}: epoch_avg_loss={epoch_avg_loss:.4f}, PPL={ppl:.4f}")
-
-        print(
-            "✅ Training completed,",
-            f"steps: {len(self.step_losses)}, final_avg_loss: {self.losses[-1]:.4f}"
+    for model_type in ("llama", "gptr"):
+        args = TrainingArguments(
+            output_dir=f"train_products/compare_llama/{model_type}",
+            num_train_epochs=25,
+            per_device_train_batch_size=16,
+            gradient_accumulation_steps=2,
+            learning_rate=1e-4,
+            lr_scheduler_type="constant",
+            optim="adamw_torch",
+            weight_decay=0.0,
+            max_grad_norm=0.0,
+            seed=42,
+            data_seed=42,
+            logging_steps=1,
+            save_strategy="no",
+            report_to="none",
         )
+        set_seed(args.seed)
+        model, tokenizer = AutoGPTModel.from_config(model_type)
+        if dataset is None:
+            dataset = TextDataset("data/dataset.txt", tokenizer)
 
-        return self.losses, self.step_losses
+        name = type(model).__name__
+        print(f"Training {name} on {len(dataset)} examples")
+        metrics = EpochMetrics()
+        trainer = Trainer(
+            model=model,
+            args=args,
+            train_dataset=dataset,
+            data_collator=dataset.collate,
+            processing_class=tokenizer,
+            compute_loss_func=metrics.compute_loss,
+            callbacks=[metrics],
+        )
+        trainer.train()
+        epoch_losses[name] = metrics.losses
+        step_losses[name] = [entry["loss"] for entry in trainer.state.log_history if "loss" in entry]
+        del trainer, model
 
-
-def plot_losses(losses1: list, label1: str, losses2: list, label2: str, x_label: str):
-
-    plt.plot(range(len(losses1)), losses1, label=label1, color="blue")
-    plt.plot(range(len(losses2)), losses2, label=label2, color="red")
-
-    plt.xlabel(x_label)
-    plt.ylabel("Loss")
-    plt.title(f"Training")
-    plt.legend()
-
-    plt.grid(True, which="both", linestyle="--", alpha=0.5)
-    plt.tight_layout()
-    plt.show()
+    plot_loss(epoch_losses, x_label="Epochs")
+    plot_loss(step_losses)
 
 
 if __name__ == "__main__":
-
-    tokenizer_type = "gpt-noomo-32k"
-
-
-    train_config = TrainerConfig(epochs=25, batch_size=32, grad_accum_steps=1)
-
-    ################################################################################################################
-    model_gptr, tokenizer = AutoGPTModel.from_config(model_type="gptr", tokenizer_type=tokenizer_type)
-
-    model_hf, tokenizer = AutoGPTModel.from_config(model_type="llama", tokenizer_type=tokenizer_type)
-    ################################################################################################################
-
-    dataset = TextDataset("data/dataset.txt", tokenizer, max_seq_length=MAX_LEN)
-
-    ################################################################################################################
-
-    train_config.learning_rate = 1e-4
-    trainer_hf = Trainer(model_hf, dataset, train_config)
-
-    train_config.learning_rate = 8e-5
-    trainer_gptr = Trainer(model_gptr, dataset, train_config)
-
-    ################################################################################################################
-
-    epoch_losses_hf, step_losses_hf = trainer_hf.train_hf()
-
-    epoch_losses, step_losses = trainer_gptr.train()
-
-    ################################################################################################################
-
-    plot_losses(epoch_losses_hf, type(model_hf).__name__, epoch_losses, type(model_gptr).__name__, "Epochs")
-
-    plot_losses(step_losses_hf, type(model_hf).__name__, step_losses, type(model_gptr).__name__, "Steps")
+    main()
