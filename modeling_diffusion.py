@@ -56,6 +56,11 @@ class _DenoiserConfig(GPTConfig):
 
 
 @dataclass
+class ContinuousDiffusionConfig(_DenoiserConfig):
+    model_type: str = "continuous_diffusion"
+
+
+@dataclass
 class UniformDiffusionConfig(_DenoiserConfig):
     model_type: str = "uniform_diffusion"
 
@@ -132,3 +137,18 @@ class UniformDiffusionTransformer(DiffusionTransformer):
     """Predict clean tokens from uniform substitutions with the original vocabulary."""
 
     config_class = UniformDiffusionConfig
+
+
+class ContinuousDiffusionTransformer(DiffusionTransformer):
+    """Experimental denoiser expecting noisy embeddings instead of token IDs."""
+
+    config_class = ContinuousDiffusionConfig
+
+    def forward(self, inputs_embeds, attention_mask=None, *, segment_ids=None):
+        if (inputs_embeds.ndim != 3 or not inputs_embeds.is_floating_point()
+                or inputs_embeds.size(-1) != self.config.n_embd):
+            raise ValueError("Expected floating point embeddings [batch, length, width]")
+        logits = self._embedding_logits(
+            inputs_embeds, attention_mask, causal=False, segment_ids=segment_ids,
+        )
+        return GPTOutput(logits=logits)

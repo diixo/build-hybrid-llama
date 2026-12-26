@@ -8,6 +8,13 @@ import torch
 from auto_config import AutoConfigModel
 
 
+@pytest.fixture(autouse=True)
+def fixed_cpu_seed():
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(17)
+        yield
+
+
 def test_registry_recognizes_uniform_without_changing_legacy_default():
     cls = AutoConfigModel._resolve_model_class("UniformDiffusionTransformer")
     assert cls.__name__ == "UniformDiffusionTransformer"

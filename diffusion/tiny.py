@@ -18,7 +18,7 @@ TOY = Path(__file__).resolve().parents[1] / "docs/gptr-diffusion/templates/toy.j
 PAD, EOS, MASK = 0, 1, 64
 
 
-def _examples():
+def toy_examples():
     rows = [json.loads(line) for line in TOY.read_text(encoding="utf-8").splitlines()[:4]]
     # Build the synthetic vocabulary from the prompts alone. The answers are
     # single words already present in memory, never inputs to the encoder.
@@ -45,7 +45,7 @@ def run_tiny(*, steps=100, manual=False, save=None, resume=None):
     """Train one fixed batch to a total step count, optionally resuming on CPU."""
     if not 0 <= steps <= 500:
         raise ValueError("E0 requires 0 to 500 steps")
-    batch, decode = _examples()
+    batch, decode = toy_examples()
     digest = sha256(TOY.read_bytes()).hexdigest()
     config = DiffusionConfig(
         n_layer=2, n_head=2, n_embd=64, block_size=128, vocab_size=MASK + 1,

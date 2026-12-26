@@ -4,6 +4,8 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_uniform.py::test_gidd_loss_matches_scalar_including_unchanged_tokens",
+    "tests/test_compare_diffusion.py::test_e0_comparison_cli_outputs_four_independent_runs",
     "tests/test_diffusion_batch.py::test_e0_memorizes_four_pairs_and_can_resume",
     "tests/test_save_model_config.py::"
     "test_save_model_config_writes_config_to_output_dir_and_checkpoint_dir",

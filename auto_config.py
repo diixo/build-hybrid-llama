@@ -33,8 +33,11 @@ class AutoConfigModel:
         if not architecture or architecture == GPTRForCausalLM.__name__:
             return GPTRForCausalLM
 
-        from modeling_diffusion import MaskedDiffusionTransformer, UniformDiffusionTransformer
-        for model_cls in (MaskedDiffusionTransformer, UniformDiffusionTransformer):
+        from modeling_diffusion import (
+            ContinuousDiffusionTransformer, MaskedDiffusionTransformer, UniformDiffusionTransformer,
+        )
+        for model_cls in (MaskedDiffusionTransformer, UniformDiffusionTransformer,
+                          ContinuousDiffusionTransformer):
             if architecture == model_cls.__name__:
                 return model_cls
 
@@ -227,7 +230,7 @@ class AutoConfigModel:
             values = metadata if isinstance(metadata, dict) else vars(metadata)
             kind = values.get("model_type")
             if model_cls is GPTRForCausalLM:
-                mismatch = kind in ("masked_diffusion", "uniform_diffusion")
+                mismatch = kind in ("masked_diffusion", "uniform_diffusion", "continuous_diffusion")
             else:
                 mismatch = kind != model_cls.config_class.model_type
             if mismatch:

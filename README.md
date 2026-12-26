@@ -1,13 +1,47 @@
-# Masked Diffusion Transformer
+# Diffusion Transformer
 
-This branch develops a text Transformer that learns to reconstruct masked tokens from scratch.
-The original autoregressive GPT-R is the control. See the [development log](docs/gptr-diffusion/STATUS.md)
-and [experiment protocol](docs/gptr-diffusion/EXPERIMENTS.md).
+Train three text denoisers and an autoregressive GPT-R control from scratch on the same prompts.
+The current focus is **Uniform Diffusion Transformer**. It learns to correct random token
+substitutions without adding a MASK token. Each run creates its own model and optimizer.
 
-## First local experiment
+| CLI name | Training target | Generation |
+|---|---|---|
+| `gptr` | Predict the next token from earlier tokens | Greedy, left to right |
+| `masked_diffusion` | Restore hidden tokens at random mask rates | Reveal masked slots in stages |
+| `uniform_diffusion` | Predict clean tokens from random replacements using GIDD | Start with random IDs and revise the whole answer |
+| `continuous_diffusion` | Predict clean tokens from noisy embeddings | Refine Gaussian noise in embedding space, then select tokens |
 
-After installing the CPU test environment below, run the four-example memorization check
-from the repository root. The demo uses a synthetic vocabulary, two Transformer layers,
+Only Masked adds a vocabulary entry. All three denoisers see the full prompt and the noisy
+answer. GPT-R uses causal attention and shifts its training targets once. See the
+[models](modeling_diffusion.py), [design and sources](docs/adr/0004-diffusion-variants.md)
+and [development log](docs/gptr-diffusion/STATUS.md).
+
+## Compare on CPU
+
+With the CPU environment below, run from the repository root. The commands use local files
+and a synthetic vocabulary. They do not download weights or write checkpoints.
+
+```bash
+python compare_diffusion.py --models gptr uniform_diffusion
+python compare_diffusion.py --steps 500 --replicas 8 --decode-steps 8
+```
+
+The first command compares the two models for 100 updates. The second trains all four.
+Each replica repeats the same four examples, drawing fresh noise for the denoisers.
+The JSON report counts an answer in `exact` only when both the word and EOS match.
+The `answers` field stops at the first EOS. Use `generated_ids` to inspect the full window. EOS has ID 1. For denoisers,
+`one_pass_exact` checks the greedy prediction before any refinement.
+`content_ce` measures the first word at that first call. `nfe` counts forward calls
+for the final generation batch. Training losses have different definitions.
+
+This E0 comparison checks memorization on training examples. Sampled outputs can change
+with the seed. Single timings include instrumentation and cannot establish a speed advantage.
+The [experiment protocol](docs/gptr-diffusion/EXPERIMENTS.md) covers larger evaluations.
+
+## Original masked smoke test
+
+Run the original fixed-mask check separately from the repository root.
+The demo uses a synthetic vocabulary, two Transformer layers,
 two attention heads and 136,064 parameters. It needs no network access, model weights
 or GPU.
 
@@ -19,8 +53,7 @@ python -m diffusion.tiny --manual
 Both commands train from scratch for 100 CPU updates. The [four memory prompts](docs/gptr-diffusion/templates/toy.jsonl)
 have a two-token window. The model sees two masks and predicts the answer and EOS in a
 single pass. The JSON report passes if all four pairs match and cross entropy on the
-answer tokens drops by at least 80%. This check measures memorization. Generalization,
-iterative sampling and comparisons with GPT-R require separate experiments.
+answer tokens drops by at least 80%. This check measures memorization. Use the comparison above for iterative generation and GPT-R.
 
 Use `--save PATH` to write a new local training checkpoint and `--resume PATH --steps 150`
 to continue to 150 total updates. Select the same attention backend both times.
@@ -38,7 +71,7 @@ python -m pytest -q tests --require-core-tests --junitxml=results.xml
 ```
 
 The suite uses synthetic inputs and local files. Collection checks for the original
-config test, the E0 experiment and guard tests even when other tests pass. For one file, run
+config test, both E0 experiments, the GIDD objective and guard tests even when other tests pass. For one file, run
 `python -m pytest -q tests/test_save_model_config.py`.
 
 ## Original GPT-R training

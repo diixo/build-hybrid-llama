@@ -407,12 +407,16 @@ class TransformerBase(nn.Module):
 
 
     def _logits(self, input_ids, attention_mask, *, causal, segment_ids=None):
-        length = input_ids.size(1)
+        return self._embedding_logits(
+            self.transformer.wte(input_ids), attention_mask, causal=causal, segment_ids=segment_ids,
+        )
+
+    def _embedding_logits(self, x, attention_mask, *, causal, segment_ids=None):
+        length = x.size(1)
         if not 0 < length <= self.config.block_size:
             raise ValueError(f"Invalid sequence length {length} for context {self.config.block_size}")
-        x = self.transformer.wte(input_ids)
         if not self.config.use_rope:
-            positions = torch.arange(length, device=input_ids.device)
+            positions = torch.arange(length, device=x.device)
             x = x + self.transformer.wpe(positions)
         for block in self.transformer.h:
             x = block(x, attention_mask=attention_mask, causal=causal, segment_ids=segment_ids)
