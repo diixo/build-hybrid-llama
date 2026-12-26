@@ -40,3 +40,5 @@ datasets/
 # Private working manuscript
 /output/pdf/binding-diagnostics.pdf
 /docs/paper/binding-diagnostics.tex
+/output/pdf/binding-control.pdf
+/docs/paper/binding-control.tex

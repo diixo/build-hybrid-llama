@@ -331,6 +331,46 @@ the 12 local checkpoints. For a fresh checkout that only runs the schedule
 comparison, skip the first command. The [working plan](todo/SDLC_GPTR_DIFFUSION.md#условия-перехода-к-gpu)
 keeps diffusion experiments on CPU while the selection problem remains open.
 
+## Does the question select the right fact?
+
+Give the model `A = G, B = I`. Ask for A, then B. Present the same
+facts in reverse order and repeat the questions. A pass requires
+`G, I, G, I`, each followed by EOS. Swapping the assignments gives
+a second group of four. This catches a model that always answers G for A.
+
+In the [matched CPU experiment](docs/adr/0014-gptr-binding.md), both schedules
+show all 36 single facts equally often. The matched schedule repeats 72
+two-fact prompts. The varied schedule visits 144 different prompts per cycle.
+GPT-R and the two Uniform objectives share the same examples within each
+schedule, initial weights per seed and 498 updates. GPT-R decodes greedily
+once. Uniform uses five noise streams with eight transitions each.
+
+None of the 18 models passed a group of four, even on the shared training
+prompts. In the varied condition GPT-R copied 108/108 single facts, then
+gave identical answers in 324/324 question pairs on unseen combinations.
+CE answered both questions correctly in 4/1,620 pairs and GIDD in 0/1,620.
+Across both schedules and splits, changing the question left the ranking of
+the two supplied letters unchanged in 9,476/9,504 question pairs at the first call. These counts
+include repeated measurements on the same weights. They describe this CPU pilot.
+
+Run from the repository root. Each fit command trains missing checkpoints
+and checks the others. The comparison verifies the overlapping predictions
+against the previous archive before writing to a new directory. Exact replay
+requires a matching tokenizer, training environment and checkpoint hashes.
+
+```powershell
+python -m diffusion.binding_control
+python -m diffusion.binding_control --fit-seed 17
+python -m diffusion.binding_control --fit-seed 23
+python -m diffusion.binding_control --fit-seed 42
+python -m tools.compare_binding --workers 3 --output train_products/gptr-check
+```
+
+To inspect the result without training, use the [per-seed report](docs/experiments/binding-gptr-v1/report.json)
+and [token IDs and margins](docs/experiments/binding-gptr-v1/trials.jsonl).
+The [short calculation](docs/adr/0014-gptr-binding.md#граница-для-усиления-ответа-на-вопрос)
+checks what removing the preference for one letter could achieve at the first call.
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -368,8 +408,10 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Guo and Yuan, *Label Collapse in Diffusion Language Model In-Context Learning* [2610.16839v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 1 motivated our [paired log-odds diagnostic](tools/audit_binding.py) for models that repeat an answer. | No repository link found in the local PDF. |
 | Kumar, *Discrete Diffusion Language Models Are Training-Free Multi-Label Classifiers* [2608.14649v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 2 and Algorithm 1 informed the comparison of two label scores at the same position. | [misterpawan/multilabel-classification-dllm-paper](https://github.com/misterpawan/multilabel-classification-dllm-paper) |
 | Karanjai et al., *One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models* [2611.25895v1](docs/adr/0013-binding-probabilities.md#источники) | Appendix J informed the [matched-noise comparisons](diffusion/binding_experiment.py). | No repository link found in the local PDF. |
+| Vicentino, *Autoregressive vs. Masked Diffusion Language Models: A Controlled Comparison* [2603.22075v1](docs/adr/0014-gptr-binding.md#источники) | Table 1 informed our [control for data exposure and updates](diffusion/binding_control.py) when comparing GPT-R and Uniform. | [caiovicentino/arche](https://github.com/caiovicentino/arche) |
+| Kong, Lee and Jo, *Mechanism Shift During Post-training from Autoregressive to Masked Diffusion Language Models* [2601.14758v5](docs/adr/0014-gptr-binding.md#источники) | The component projections and Appendix A.1 helped us [separate first predictions from generation](tools/compare_binding.py) and use each model's output weights. | No repository link found in the local PDF. |
 
-Six papers link to code on page 1. The two function links use revisions
+Seven papers link to code on page 1. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
 We implemented the methods locally and did not run the authors’ code.
 
