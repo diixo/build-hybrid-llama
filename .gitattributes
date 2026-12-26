@@ -3,5 +3,6 @@
 /data/gpt-noomo-32k/tokenizer.json text eol=lf
 /docs/experiments/memory-grid-v1.json text eol=lf
 /docs/experiments/binding-v1.jsonl text eol=lf
+/docs/experiments/binding-*/trials.jsonl text eol=lf
 /docs/gptr-diffusion/research/arxiv_index.csv -text whitespace=cr-at-eol
 /tools/*.sh text eol=lf
