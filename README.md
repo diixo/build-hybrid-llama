@@ -72,6 +72,23 @@ python compare_diffusion.py --dataset toy8 --models uniform_diffusion --seed 17 
 python compare_diffusion.py --dataset toy8 --models uniform_diffusion --seed 17 --steps 20 --resume toy8-local.pt
 ```
 
+## Diagnose Uniform decoding on toy8
+
+Run the [paired experiment](diffusion/diagnose.py) to compare 1, 4, 8 and 16 steps.
+It reuses the same initial noise for every budget and freezes the model after training.
+It also swaps the memory field while holding the question and noisy answer fixed.
+
+```bash
+python -m diffusion.diagnose --steps 2 --seeds 17 --decode-seeds 101 --summary
+python -m diffusion.diagnose --summary
+```
+
+The first command checks the pipeline. The second trains three CPU models sequentially
+for 500 updates each and evaluates five decoding seeds per model. Omit `--summary` for
+individual answers. No checkpoints are written. See the
+[protocol](docs/adr/0006-decoding.md), [results](docs/experiments/toy8-decoding-2026-12-26.json)
+and [interpretation](docs/gptr-diffusion/STATUS.md).
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.

@@ -1,0 +1,496 @@
+{
+  "experiment": "E0",
+  "dataset": "toy8",
+  "model": "uniform_diffusion",
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "data_sha256": "ca8cf62bed4d999b689cd2eeeccf3cfe3003ed30a68361a7fadc4a30967c98a0",
+  "microbatch_size": 4,
+  "budgets": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "reference_steps": 8,
+  "summary": {
+    "trials": 15,
+    "first": {
+      "exact": 60,
+      "memory": 30,
+      "json_valid": 10,
+      "json_match": 0,
+      "truncated": 0,
+      "empty": 0
+    },
+    "sample": {
+      "1": {
+        "exact": 54,
+        "memory": 31,
+        "json_valid": 0,
+        "json_match": 0,
+        "truncated": 6,
+        "empty": 0
+      },
+      "4": {
+        "exact": 61,
+        "memory": 31,
+        "json_valid": 1,
+        "json_match": 0,
+        "truncated": 4,
+        "empty": 0
+      },
+      "8": {
+        "exact": 54,
+        "memory": 27,
+        "json_valid": 0,
+        "json_match": 0,
+        "truncated": 4,
+        "empty": 0
+      },
+      "16": {
+        "exact": 52,
+        "memory": 25,
+        "json_valid": 0,
+        "json_match": 0,
+        "truncated": 6,
+        "empty": 0
+      }
+    },
+    "last_argmax": {
+      "1": {
+        "exact": 60,
+        "memory": 30,
+        "json_valid": 10,
+        "json_match": 0,
+        "truncated": 0,
+        "empty": 0
+      },
+      "4": {
+        "exact": 61,
+        "memory": 30,
+        "json_valid": 2,
+        "json_match": 1,
+        "truncated": 3,
+        "empty": 0
+      },
+      "8": {
+        "exact": 56,
+        "memory": 28,
+        "json_valid": 1,
+        "json_match": 0,
+        "truncated": 3,
+        "empty": 0
+      },
+      "16": {
+        "exact": 53,
+        "memory": 24,
+        "json_valid": 0,
+        "json_match": 0,
+        "truncated": 6,
+        "empty": 0
+      }
+    },
+    "last_clean": {
+      "1": {
+        "exact": 60,
+        "memory": 30,
+        "json_valid": 10,
+        "json_match": 0,
+        "truncated": 0,
+        "empty": 0
+      },
+      "4": {
+        "exact": 20,
+        "memory": 17,
+        "json_valid": 0,
+        "json_match": 0,
+        "truncated": 38,
+        "empty": 14
+      },
+      "8": {
+        "exact": 14,
+        "memory": 12,
+        "json_valid": 2,
+        "json_match": 0,
+        "truncated": 47,
+        "empty": 22
+      },
+      "16": {
+        "exact": 17,
+        "memory": 17,
+        "json_valid": 2,
+        "json_match": 0,
+        "truncated": 39,
+        "empty": 24
+      }
+    },
+    "paired": {
+      "1": {
+        "argmax_only": 20,
+        "sample_only": 14
+      },
+      "4": {
+        "argmax_only": 3,
+        "sample_only": 3
+      },
+      "8": {
+        "argmax_only": 2,
+        "sample_only": 0
+      },
+      "16": {
+        "argmax_only": 5,
+        "sample_only": 4
+      }
+    },
+    "memory_probe": {
+      "m1": {
+        "trials": 30,
+        "switches": 0,
+        "mean_margin_change": 4.323323567708333e-06
+      },
+      "m2": {
+        "trials": 30,
+        "switches": 0,
+        "mean_margin_change": 0.0001548926035563151
+      }
+    }
+  },
+  "runs": [
+    {"seed": 17, "weights_sha256": "d5dc872c88b86fd11ec9e909fa425e13c7c71e1902a4cee9622aa9cd22a4976f", "training": {"updates": 500, "examples_seen": 4000, "input_tokens_seen": 232000, "targets_seen": 30000, "changed_tokens": 15217, "last_training_loss": 0.08282454032450914, "content_tokens": 40, "eos_targets": 20}, "trials": [
+      {"decode_seed": 101,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["7", "7"], ["7", "7"]], "margins": [[-0.3980579376220703, -0.39803504943847656], [-0.38915538787841797, -0.38913726806640625]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.5531597137451172, 0.5528373718261719], [0.5517306327819824, 0.5514097213745117]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+        "sample": {
+          "1": {"exact": 3, "correct_ids": ["t2", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "Ranch", "t4": "B", "t5": "B", "t6": "6", "t7": "{ра\":\":oths�� Nobelе B\":,\"", "t8": "perhaps\"\"agent\":\"� slopesрара preparing calculated,\"city вд Bь\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "дрра\"\":\"К\"ев\": bust", "t8": "е\"\"agent consuming\"�ра blendedр preparingobjectagent\":е�е B Chel�"}},
+          "8": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "и{\"ра\":\"\":�\"вв\"}", "t8": "е{\"\":\":\"\"ра�рь cornagent\"ед е\"\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t2", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "7", "t3": "B A", "t4": "A", "t5": "5", "t6": "6", "t7": "incomp 6\"р\":\" oval�\"ве\"}", "t8": "е Churches\"\":�\"\"}�рьagentagent"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "д{ра\"\":\"К\"ее\":}", "t8": "е\"\"agent\":\"�ра blendedр preparingobjectagent\":в�е B"}},
+          "8": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "и{\"ра\":\"К\"вв\"}", "t8": "е{\"\":\":\"\"ра�рь cornagent\"еXX е\"\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t2", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "incomp 6\"р\":\" oval� circulatedве\"}", "t8": "е Churches\"\":�\"�}�рьagentagent"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "�{\":\":\":\"����е\":}", "t8": "���\":\":\":�\":\"\":,\"\":\":\":в�\":"}},
+          "8": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 3, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "6 7", "t7": "���\"��������\":", "t8": "�\"\"\"\":\":\":\":��\":,\"\":\":�в�\":\":�\":�\":\":"}},
+          "16": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "е������иее\":\":", "t8": "�{\":\":�\":�\":��\":\":\":\":�\":�\":\":�\":\":\":\":"}}
+        }
+      },
+      {"decode_seed": 102,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["7", "7"], ["7", "7"]], "margins": [[-0.3954343795776367, -0.3954143524169922], [-0.39115333557128906, -0.39113521575927734]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.5620465278625488, 0.5617156028747559], [0.5597124099731445, 0.5593767166137695]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+        "sample": {
+          "1": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "ви\"\"�\"\":�иotaв\",\"", "t8": "reth\"\"\":agent\":ospitalра�"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " 4\"�\":\"Киве\"}", "t8": "е{{agentagent\"� gradient\""}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "в 4\"\"\":\"��иве\"\":", "t8": "{{\":�\"И\""}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "6 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " 4cityра\":р��cityвв\"\":", "t8": "noted{ immunity\": troop\"Иcity\",\"agentagent equalityее bombs,\"\" Devices Adv"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"�\":\"Киве\"}", "t8": "{{agent\":\"� gradient\""}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "в 4\" Disease\":\"��иве\" severe", "t8": "{{\":\":\"И\""}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "6 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " 4cityра\":р��cityвв\"\":", "t8": "noted{ immunity\": troop\"И Ang\",\"agentagent equalityее bombs,\"\" Devices Adv"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t3"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 3, "text": {"t1": "7 7", "t2": "7 7", "t3": "A", "t4": "A", "t5": "", "t6": "6 7", "t7": "{\":\":\":�������}", "t8": "{еagent\":\":И\":"}},
+          "8": {"exact": 1, "correct_ids": ["t3"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 3, "text": {"t1": "7 7", "t2": "7 7", "t3": "A", "t4": "A", "t5": "", "t6": "6 7", "t7": "\"е�", "t8": "�\"�\"\":\":\":\":�\":\":\":\":\":в�е,\"\":\"\":"}},
+          "16": {"exact": 1, "correct_ids": ["t3"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "7", "t2": "7 7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "\"��\"��\"\"\"���\"\"\" 7ее 7\"\"", "t8": "�\"\":\":\"\":\":ра\":\":\":\":\"�ее\":\":\"}"}}
+        }
+      },
+      {"decode_seed": 103,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["7", "7"], ["7", "7"]], "margins": [[-0.38906383514404297, -0.38904380798339844], [-0.3893318176269531, -0.3893117904663086]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.545628547668457, 0.5453166961669922], [0.5540237426757812, 0.5537014007568359]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+        "sample": {
+          "1": {"exact": 2, "correct_ids": ["t3", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "4", "t3": "A", "t4": "Ig", "t5": "5 increasing", "t6": "6", "t7": "4{citycity\":\"К{дв\"", "t8": "у{etime\":�\"�aking Northeast\",\" Writing\":\" nickе�objectь Kam paintings"}},
+          "4": {"exact": 3, "correct_ids": ["t2", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "6", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{citycity\":\"� performers�ее\"agent", "t8": "�{\" researches\":\"�} UCLA\"agentobject\":\"� еььра�"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "ject", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"\": cubic{ев\"agent", "t8": "�{\"agent\":\"�} preservation\"agent,\"\":\"ев�ь,\"\"\":"}},
+          "16": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "��\"\":\":\"\":� е \"agent", "t8": "�{\"agent\":\"�}\"\"agentagent}\"mosе� exploits,\"ь\":"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t2", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{citycity\":\"� performers deprecее\"agent", "t8": "�{\" researches\":\"�___ UCLA\",\"object\":\"� еььра}"}},
+          "8": {"exact": 5, "correct_ids": ["t1", "t2", "t3", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "aspects{\"city\":\"\": cubic{ев\"agent", "t8": "�{\"down\":\"�} preservation\"agent issuing\":\"ев�ь,\"\"\":"}},
+          "16": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "��\"\":\":\"\":� е \"agent", "t8": "�{\"agent\":\"�}\"\"agentagent}\"mosе� exploits,\"ь\":"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 3, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "5 7", "t6": "6 7", "t7": "������Киее\"\":", "t8": "�{�agent\":\":Ира\",\"\":\":\"���\":\":\":}"}},
+          "8": {"exact": 1, "correct_ids": ["t2"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "7 7", "t2": "7", "t3": "A 7", "t4": "A", "t5": "", "t6": "", "t7": "�\":\":��\":�ее��\"\"", "t8": "�\"\"agent\":\":�\":ра\":\":,\"\":����\":\":�\":\":"}},
+          "16": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "\"\"�\":��\":\"����\"\"е 7е\"", "t8": "�\"\"\"\":\"\"\":\"�\":\":\":\"в��,\"\":\":\":\":\":\":"}}
+        }
+      },
+      {"decode_seed": 104,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["7", "7"], ["7", "7"]], "margins": [[-0.3866262435913086, -0.3866090774536133], [-0.3926267623901367, -0.3926076889038086]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.5549821853637695, 0.5546531677246094], [0.5519685745239258, 0.5516462326049805]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+        "sample": {
+          "1": {"exact": 4, "correct_ids": ["t3", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "в", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "е{\"�\":\"\"и B 7в\"}", "t8": "и{\"agent accompl\"� Astра George curious varic}\"  4еьь\""}},
+          "4": {"exact": 5, "correct_ids": ["t2", "t3", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "7", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "д�{�\":\"Кв�в\"}", "t8": "{е\"agent�\"Ира\",\"agent\":\"д 4е\":}\"}"}},
+          "8": {"exact": 5, "correct_ids": ["t2", "t3", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "д{\"�\":\"�� B�в\"}", "t8": "{\"\"agentagent\"Russianра�\"рagent\":\"д 4еobject}\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":раКи Aв\"}", "t8": "{\"agent\":\" рара\"objectagent\":\"д organizingе processor\"\"}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t2", "t3", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "д�\"�\":\"� dark{�в\"}", "t8": "{е\"agent�\"Ира\",\"agent\":\"д 4е\":"}},
+          "8": {"exact": 5, "correct_ids": ["t2", "t3", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "д{\"�omorphic\"�� B�в\"}", "t8": "{\"\"agentagent\"Russianраractive\" gardagent\":\"д 4е processor}\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " alarm\"city\":раКи Aв\"}", "t8": "{\"agent\":\" раractive\"objectagent\":\"д organizingе processor\"\"}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "��\"�\":\"К{\":е\"\":", "t8": "��\"\"\":�\"\"\":\"\":\":\":\":�е�\":"}},
+          "8": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "�\"\"\":\":���", "t8": "�\"\"\":\":\":�\":ра\":,\"\":\":\":�е�\":\":�\":\":\":\":"}},
+          "16": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "\"{�\":��\"\"� 7��\":", "t8": "�\"\"\":\":\"\"\"ра\":\":\":\":\":�в�,\"��\":\":\":\":"}}
+        }
+      },
+      {"decode_seed": 105,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["7", "7"], ["7", "7"]], "margins": [[-0.39064693450927734, -0.39063072204589844], [-0.3863105773925781, -0.3862886428833008]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.5522117614746094, 0.5518903732299805], [0.5500478744506836, 0.5497293472290039]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+        "sample": {
+          "1": {"exact": 2, "correct_ids": ["t2", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "kilograms", "t5": "Refer", "t6": "6", "t7": "{ 112\"�\":\"\":� electron 7 \" eccentric", "t8": "е{\"\":\":�\": enthusiastic 6\",\"objectamer\"ввдь\"\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "butt", "t2": "7", "t3": "A", "t4": "kilograms", "t5": "5", "t6": "6", "t7": "и{\"\"\":\"\":�в   Travel}", "t8": "{\"\":agent\" � 6}} fighting\":\"ввдр\"\"}"}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "в{\"\"\":\" Bhar�в  A\"}", "t8": "{\"\":agent\"�}ра\"д,\"\":\"д др\"\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t1", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "Mol", "t6": "6", "t7": "в\"citycity\":\"\":�и д\"}", "t8": "{\"вagent\"е�"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "и{\"\"\":\"� rabiesве \"}", "t8": "{\" celeagent\" � 6}} fighting}\"ввдр\"\"}"}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "в{\"\"\":\" Bhar�в party\" attraction", "t8": "{\"\":agent\"�onsoра\"д,\"\":\"д др\"\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4�", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "в\"citycity\":\"\":� Vienna party\"}", "t8": "{\"вagent\"е�"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К ее\"}", "t8": "{\"agent\":\"Ира\",\",\"\":\"вве,\"\"\"}"}},
+          "4": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "\"{\":\":\":�Кеее\"\":", "t8": "�{\"agentagent\"�\":"}},
+          "8": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "7 7", "t2": "7", "t3": "A", "t4": "A", "t5": "", "t6": "", "t7": "���\"�\"�\":еее\"}", "t8": "�\"\"\":\":\":И\":\":�\":\":\"������\":"}},
+          "16": {"exact": 2, "correct_ids": ["t2", "t3"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 2, "text": {"t1": "7", "t2": "7", "t3": "A", "t4": "A", "t5": "5 7", "t6": "", "t7": "�\"����\":\"иее\":\":", "t8": "�\"\"\"\":\":\"\"\":\"}\":\":����,\"\":\":\":\":\":\":"}}
+        }
+      }
+    ]},
+    {"seed": 23, "weights_sha256": "394390d529d91a722926eb01f6eaf02d6e3563a342373d9897db7663db9c39b4", "training": {"updates": 500, "examples_seen": 4000, "input_tokens_seen": 232000, "targets_seen": 30000, "changed_tokens": 14968, "last_training_loss": 0.11045672185719013, "content_tokens": 40, "eos_targets": 20}, "trials": [
+      {"decode_seed": 101,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.28925514221191406, 0.28922271728515625], [0.28668880462646484, 0.28666019439697266]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["B", "B"], ["B", "B"]], "margins": [[-0.20339488983154297, -0.2035379409790039], [-0.20282936096191406, -0.20297622680664062]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"ее\",\"object\":\"евеее\"}"}},
+        "sample": {
+          "1": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{ра\":\":веь Nobelе\"}в", "t8": "\"в\":\":\"\" slopesдра preparing calculated\":\"д� A Bь}}"}},
+          "4": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{ ра\":\":othsе�\" spacing NGOs amphibiansв", "t8": "е Churches\"\":\":\"\"радраobjectobjectagent\":е� A B Chel}в"}},
+          "8": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":\":\"е�\" spacingв\"в", "t8": "е{\"\": 6\"\" gaps�раobjectobjectagent\"е\"ь Bи�}"}},
+          "16": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "7", "t3": "B A", "t4": "B", "t5": "5", "t6": "6", "t7": " \"р\":\"\"�еев}в", "t8": " Churches\"\":�\"\"��\" Tag Bра\"драе Bе�}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"ее\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " ра\":\":\"е�\" spacing\"\"в", "t8": "е Churches\"\":\":\"\"радра preparingobjectagent\":omp� A Bе}в"}},
+          "8": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":\":\"е�\" spacingв\"в", "t8": "е{\"\": 6\"\" gaps�раobject cornagent\"е\"ь Bи�}"}},
+          "16": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"р\":\"\"�еев}в", "t8": " Churches\"\":�\"\"��\" Tag Bра\"ompрае Bе�}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"ее\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "4", "t4": "4 4", "t5": "", "t6": "", "t7": " \"\"\"\"\"\"\"е\"\"\"", "t8": "\"{\"\"\"\"\"\"\"\",\"\"\"\"е\""}},
+          "8": {"exact": 2, "correct_ids": ["t1", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "6", "t7": "\"\"\"\"\"\"\"\"\"е\"\"\"", "t8": "\"\"\"\""}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"\"\"\"\"\"\"\"\"\"\"\"\"", "t8": "\"{\"\"\"\"\"\"\"\",\"\"\"\"е\"\""}}
+        }
+      },
+      {"decode_seed": 102,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.2891397476196289, 0.2891082763671875], [0.28952789306640625, 0.2894868850708008]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["B", "B"], ["B", "B"]], "margins": [[-0.20274829864501953, -0.2028942108154297], [-0.19666385650634766, -0.19681358337402344]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"�ее\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+        "sample": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"object sought\"в�иь\"\"\"", "t8": "reth\"}\": manufactured\"\",\"д\",\",\"object� Weberagent Internе Phoen� hidden"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\" Disease\":\"object�ив\"\"}", "t8": "{{}\":\":\"\" gradient enhances\",\"{\":\"иеьеь}}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\"\"\":\"\"�идв\" distinctions", "t8": "{}\":\":\"\"�ра\",\"{\":еиеиед "}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " 4\" McCl\":\"��идв\" severe", "t8": "{{{\": requestedalus\"ра AngHistorically,\"object\": equalitylessnessе bombsре Devices Adv"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"�ее\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\"{\"city\":\"\"�ив\"\"}", "t8": "{}\":\":\"\" gradient enhances\",\"{\":\"lessnessеье farmed}}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\" Disease\":\"\"�ид\"\" severe", "t8": "{}\":\":\"\"� enhances\",\"{\":еиеие farmed\""}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " 4\" McCl\":\"erence�идв\" severe", "t8": "{{{\": requested\"\"ра AngHistorically,\"object\":\"lessnessе bombsulsiveе\" Adv"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"�ее\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 2, "correct_ids": ["t1", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "4", "t4": "4 4", "t5": "", "t6": "6", "t7": "\"{\"city\"\"\"\"\"\"\"\"}", "t8": "{\"\"\"\"\"ее\"\"\"\":\"е\"\"\"е"}},
+          "8": {"exact": 2, "correct_ids": ["t1", "t6"], "memory": 1, "json_valid": 1, "json_match": 0, "empty": 1, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "6", "t7": "\"", "t8": "\"\""}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"", "t8": "\"\"\"\"\":\"\"\"е\"\"\"\"\"е\"ее\"\"}"}}
+        }
+      },
+      {"decode_seed": 103,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.29328346252441406, 0.29325008392333984], [0.2917795181274414, 0.2917509078979492]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["B", "B"], ["B", "B"]], "margins": [[-0.2090158462524414, -0.20916271209716797], [-0.20220661163330078, -0.20235347747802734]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+        "sample": {
+          "1": {"exact": 3, "correct_ids": ["t1", "t3", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5 increasing", "t6": "6", "t7": "{ }city\":\"\"�дд\"}", "t8": "{etime\":�\"\"akingд\",\" Writing\":} nick} wicked Bь Kam paintings"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t2", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{вcity\":\"\"��двв", "t8": "5{atization\"\":в�ер\"agent B\":вь}ь A,\"ра}"}},
+          "8": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "6", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{{вcity\":\"\"е�е\"\"}", "t8": "{{\"\" 6в�е preservation\",\" B\":\"ь}е Aр\"}"}},
+          "16": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{{\"city\":\"\"�ие\"\" Jeremiah", "t8": "{\"\"\":\"\"е\"\"object A\":\"ьед Aив}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"\" performers deprecдв\"", "t8": "{\"\"\":в\"е UCLA\",\" B\":\"ь}ь A,\"ра}"}},
+          "8": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "6", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{{вcity\":\"\"е�е\"\"}", "t8": "{{\"\" 6в�е preservation\" microwave B\":\"ь}е Aр\"}"}},
+          "16": {"exact": 4, "correct_ids": ["t2", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{{\"city\":\"\"� lysе\"\" Jeremiah", "t8": "{\"\"\":\"\"е\"\"object A\":\"ьед Aив em"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "5", "t6": "6", "t7": "\"\"\"\"\"\"\"ие\"\"\"", "t8": "{\"\"\"\"\"\"е\",\" B\":\"\"\"\""}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 3, "truncated": 1, "text": {"t1": "", "t2": "4", "t3": "4 4", "t4": "4", "t5": "", "t6": "", "t7": "\"\"\"\"\"\"\"е\"\"\"\"", "t8": "\"\"\"\""}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4", "t5": "", "t6": "", "t7": "\"\"\"\"\"\"\"\"е\"\"\"}", "t8": "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\""}}
+        }
+      },
+      {"decode_seed": 104,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.2888832092285156, 0.2888507843017578], [0.2886323928833008, 0.28859806060791016]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["B", "B"], ["B", "B"]], "margins": [[-0.19834136962890625, -0.19849109649658203], [-0.20305156707763672, -0.20319557189941406]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"е�е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+        "sample": {
+          "1": {"exact": 5, "correct_ids": ["t1", "t2", "t3", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "A", "t4": "agent", "t5": "5", "t6": "6", "t7": " \",\" B\"\"и Bр}}}", "t8": " ambitious\"commerce accompl\"\" Astра George curious varic\":\" Issuesраеьд\""}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "  � B}е,\"osteroneр}\"}", "t8": "{{\"agentcity\"\"ера�,\"agent\":\"две Bд\""}},
+          "8": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"city B\"�е B�}\"}", "t8": "{ \"agent\":\"вер�cean\":\":�д organizingееь\""}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"city B\"\"е B�}\"}", "t8": "{{\"\":\":\"\"раractive\"cean B\":\"двд Aswe\"}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"е�е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "  � B\"\",\"osteroneр}\"}", "t8": "{{\"agentcity\"\"еractive�,\"agent\":\"две Bд\""}},
+          "8": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"city B\"�е B�}\"}", "t8": "{ \"agent\":\"\"еractive�cean\":\":�д organizingе processor files\""}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"city B\"\"е B�}\"}", "t8": "{{\"\":\":\"\"раractive\"cean B\":\"двд Aswe\"}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"е�е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"евеее\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\" \"\"", "t8": "\"\"\"\"\"\"\"\"е\"\"\"\"\"\"\"\""}},
+          "8": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"\"\"\"\"\"\"\"\"\"\"\"\"", "t8": "\"\"\"\"\"\"\"\"е\",\"\"\"\"\"\"\"ее\""}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"\"\"\"", "t8": "\"\"\"\"\"\"\"\"е\",\"\"\"\"\"\"\""}}
+        }
+      },
+      {"decode_seed": 105,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.2904396057128906, 0.2904071807861328], [0.29105567932128906, 0.29102516174316406]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["B", "B"], ["B", "B"]], "margins": [[-0.21369361877441406, -0.21383380889892578], [-0.2021932601928711, -0.20233726501464844]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"е\"еее\"}"}},
+        "sample": {
+          "1": {"exact": 3, "correct_ids": ["t2", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "{", "t6": "6", "t7": "{ 112\" stud\":\"и� electronе�}в", "t8": "{{в\":\":�\"ье\",\" Bamerвьвдьра\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t3", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "A", "t4": "kilograms", "t5": "5", "t6": "6", "t7": "{{\"city\":\"\" 7рд\": Travel}", "t8": "{{\"\"\":\"�burseе\"д durable\":\"драдрра\"}"}},
+          "8": {"exact": 2, "correct_ids": ["t1", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5 6", "t6": "6", "t7": "{{\" 4\":в\"�ри\"\"}}", "t8": "{в\"\":\"\"ье\"д fighting\":в Baptistраерд\"}"}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":city 5\" Bhar� 4и\"}}", "t8": "{\"в\":\"е\"ces\"armedobject\":\" TAра"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"е\"еее\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{{\"city\":\"\"е Viennaе\":\"}", "t8": "{{\"\":\":\"� enthusiasticе\"д durable\":\"драдрра\"}"}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{{\" 4\":в\"�ри\"\"}}", "t8": "{в\"\":\"\"onsoе\"д fighting\":\" Baptistра bakingрд\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4�", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":city 5\" Bhar� 4и\"}}", "t8": "{\"в\":\"еonsoces\"armedobject\":\" TAра"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"city\":\"\"��е\"\"}", "t8": "{\"\":\":\"\"�е\",\"object\":\"е\"еее\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "B 4", "t4": "B 4", "t5": "", "t6": "", "t7": "\"{\"\"\"\"\"еее\"\"", "t8": "\"{\"\":\"\"\"е\"\"\",\"\":\"\"\"\"\"\"\""}},
+          "8": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"\"\"", "t8": "\"\"\"\"\"\"\"е\"\"\"object\"\"е\"е\"\"\""}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 2, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "", "t6": "", "t7": "\"\"\"\"", "t8": "\"\"\"\"\"\"\"ее\",\"\"\"\"е\""}}
+        }
+      }
+    ]},
+    {"seed": 42, "weights_sha256": "4ae3d20d8831f5a20e7d9b3e38c2d6dd9670aad7c9521e8e89893c943f33d9df", "training": {"updates": 500, "examples_seen": 4000, "input_tokens_seen": 232000, "targets_seen": 30000, "changed_tokens": 15208, "last_training_loss": 0.05537497758632526, "content_tokens": 40, "eos_targets": 20}, "trials": [
+      {"decode_seed": 101,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.20859718322753906, 0.20859146118164062], [0.20990276336669922, 0.20990562438964844]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.37767601013183594, 0.37767982482910156], [0.38172340393066406, 0.3817272186279297]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+        "sample": {
+          "1": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "Ranch", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":\":oths�object Nobelев\":в", "t8": "{\"\":\":\"�agentд\" afternoon calculatedagentcityраве Bь\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{ Uran\"\":\":\"К\"ев\":в", "t8": "е Churches\"agent consuming\" addрадрobjectobjectagent\":ра�е B Chel\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t2", "t4", "t5"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "A", "t7": "7 bund\"\":\":\" oval�иев\"в", "t8": "е{\"\": Markov\" addра�\"� cornagent\":ра\"и B clarity\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t2", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "7", "t2": "7", "t3": "B A", "t4": "A", "t5": "5", "t6": "6", "t7": " Uran\"\":\":\" oval�е}е\"в", "t8": "е{\"\":agent\"\"��\"� FRagent\":ра biocер clarity\"}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\":\":\"К\"ев\":в", "t8": "е{\"agent\":\"�радр preparingobjectagent\":omp�е Bр\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t2", "t4", "t5"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "A", "t7": "7 bund\"\":\":\" oval�иев\"в", "t8": "е{\"\": Markov\" addра�\"� cornagent\":ра\"е B clarity\"}"}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t2", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": " Uran\"\":\":\" oval�е}е\"в", "t8": "е{\"\":agent\" add��\"� FRagent\":ра biocер clarity\"}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t3"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 4, "text": {"t1": "4 4", "t2": "4 4", "t3": "A", "t4": "4 4", "t5": "4", "t6": "4 4", "t7": "{ 6 6р\"� 6р", "t8": "р{ 6 A\": A�рарр,\"р��� 6р Aрagent}"}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 6, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4 4", "t6": "4 4", "t7": "", "t8": ""}},
+          "16": {"exact": 1, "correct_ids": ["t3"], "memory": 1, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "A", "t4": "4 4", "t5": "4 4", "t6": "4 4", "t7": "6{ 6 6 6 6�", "t8": "6"}}
+        }
+      },
+      {"decode_seed": 102,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.2119140625, 0.21191978454589844], [0.21547985076904297, 0.21547698974609375]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.3796873092651367, 0.37969493865966797], [0.38600921630859375, 0.38601207733154297]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+        "sample": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{\"\"city\"в�иotaв\"}", "t8": "reth{\" towardsagent\"emaра�\",\",\"\"\":�agent}е Phoen\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 2, "text": {"t1": "4", "t2": "7 B", "t3": "B Astronom", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\"в\":\"Кивв\"}", "t8": "{ intellig\":agent\"� gradient�\",\"{\"\":agentagentерь\"}"}},
+          "8": {"exact": 2, "correct_ids": ["t1", "t5"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "A", "t5": "5", "t6": "р", "t7": "\" 4\"\"\":\"ра�ивв\" 7", "t8": "{\"\":agent\"\u001a�ра\",\"{\":\":agentеерь }"}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\"\"\":\"��ивв\"е", "t8": "noted{\"\":agentantiИagentHistorically�{\":\":рае}рр\"} 4"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "7 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\"{\"в\":\"Кивв\"}", "t8": "{\"\":otism\"� gradient�\",\"{\"\":agentagentерр\"}"}},
+          "8": {"exact": 2, "correct_ids": ["t1", "t5"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "A", "t5": "5", "t6": "р", "t7": "\" 4\"\"\":\"ра�ивв\" 7", "t8": "{\"\":agent\"\u001a�ра\",\"{\":\":agentеерь He}"}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4 B", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "\" 4\"\"\":\"��ивв\"е", "t8": "noted{Christ\":agentantiИagentHistorically�{\":\":рае bombsрр\"} 4"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "4", "t4": "4 4", "t5": "4 4", "t6": "6 4", "t7": "6{ 6 6 6 6 6 6", "t8": "{\"�\": 6��ррр 6����ррр"}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4 4", "t6": "", "t7": "6 6 6\"", "t8": ""}},
+          "16": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 6, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4 4", "t6": "4 4", "t7": "6", "t8": " 6\" Aр\"�рра\" 6 6\":\":раре"}}
+        }
+      },
+      {"decode_seed": 103,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.21269512176513672, 0.2126941680908203], [0.20660114288330078, 0.20659828186035156]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.37263011932373047, 0.3726377487182617], [0.3788604736328125, 0.3788633346557617]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+        "sample": {
+          "1": {"exact": 3, "correct_ids": ["t1", "t3", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5 increasing", "t6": "6", "t7": "{ \"city\":\"Кobjectвв\" SY", "t8": "{etime\":�\"�akingд\",\" Writing\":\" nickе wicked issuedь Kam}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t2", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"К�ев\"}", "t8": "{\"\":agent\"д�traditional\"��\":\":�веьь\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "ject", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "}{\"\":agent\"�___traditional\"Bayи\":\":�веьр\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t2", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "Moses", "t6": "6", "t7": "{object\"\":\":\"К ев\"}", "t8": "}{\"\"\":\"� profitд\"object�agent\":ьве exploitsр\"}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t5", "t6", "t7"], "memory": 2, "json_valid": 1, "json_match": 1, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"city\":\"Киев\"}", "t8": "{\"\":\":\"д�traditional\" ages�\":\"�веьь\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "ject", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"lin\":\"� cubic lysев\"}", "t8": "}{\"\":agent\"�___traditional\"Bayи\":\":�веьр\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t2", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "B", "t5": "Moses", "t6": "6", "t7": "{object\"\":\":\"К ев\"}", "t8": "}{\"\"\":\"� profitд\"object�Recommended\":ьве exploitsр\"}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 6, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "5 4", "t6": "6 4", "t7": "6 6\" 6 6 6� 6ирр\"", "t8": "6{ 6 A\": 6��ра 6,\"�\":\"�врррagent}"}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 1, "json_match": 0, "empty": 1, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "A 4", "t4": "A", "t5": "4 4", "t6": "4 4", "t7": "6", "t8": ""}},
+          "16": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "A", "t5": "5 4", "t6": "4 4", "t7": "", "t8": ""}}
+        }
+      },
+      {"decode_seed": 104,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.21200180053710938, 0.2120037078857422], [0.21133708953857422, 0.21133899688720703]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.3870811462402344, 0.3870868682861328], [0.3772878646850586, 0.3772926330566406]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+        "sample": {
+          "1": {"exact": 6, "correct_ids": ["t1", "t2", "t3", "t4", "t5", "t6"], "memory": 4, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": " survive\"agent\":\" atherosclerosisи,\"ев\"}", "t8": " ambitious\"agent accompl\"� Astра George curious varic\":agent Issuesвеьд\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t4", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "  �\":\"�,\"osterone�в\"}", "t8": "{{\"agentcity�И�\"object�\":agentдвеspeь\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t3", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "{ �\":\"�,\" abnormев\"}", "t8": "{ogn\"agentagent\"Russianра�\"ceanigraphy\":agentдвеьр\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "assassinated", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": " \"city\":\":�,\"и}в\"}", "t8": "{{\"agentagent\"Russianра 6\"object�\":\"дверь\"}"}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t1", "t2", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{ �\":\"�,\"и�в\"}", "t8": "{ogn\"agentcity�И�\" gard�\":agentдверр\"}"}},
+          "8": {"exact": 4, "correct_ids": ["t3", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "4", "t3": "A", "t4": "B", "t5": "5", "t6": "6", "t7": "{ �\":\"�,\"osteroneев\"}", "t8": "{ogn\"agentagent\"Russianраractive\"ceanigraphy\":agentдPanе processorр\"}"}},
+          "16": {"exact": 4, "correct_ids": ["t1", "t4", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "  Fruitcity\":\":�,\"и}в\"}", "t8": "{{\"agentagent\"Russianраractive\"object�\":\"дверswe\"}"}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 4, "text": {"t1": "4", "t2": "4 4", "t3": "4 4", "t4": "A 4", "t5": "4 4", "t6": "4", "t7": "6{ 6 6р\" 6рирр\"", "t8": "6{ A A A A�рр\",\" 6\":agent��рррagent"}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 6, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4 4", "t6": "4 4", "t7": "6 6 6 6\": 6 6 6и", "t8": "6{ 6 A A 6�ра��,\"object\":agent�врр"}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 1, "truncated": 4, "text": {"t1": "4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4 4", "t6": "4", "t7": "6 6\" 6 6р 6", "t8": ""}}
+        }
+      },
+      {"decode_seed": 105,
+        "memory_probe": {"m1": {"ids": ["t1", "t2"], "predictions": [["4", "4"], ["4", "4"]], "margins": [[0.20732784271240234, 0.20732975006103516], [0.2028961181640625, 0.2028961181640625]], "switches": 0}, "m2": {"ids": ["t3", "t4"], "predictions": [["A", "A"], ["A", "A"]], "margins": [[0.3794898986816406, 0.37949275970458984], [0.38440895080566406, 0.3844127655029297]], "switches": 0}},
+        "first": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+        "sample": {
+          "1": {"exact": 2, "correct_ids": ["t2", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "7", "t2": "7", "t3": "B", "t4": "kilograms", "t5": "Refer", "t6": "6", "t7": "{ 112\"\":\":\"К electronе�\"}", "t8": "}{\":\": diagnosing�\":� 6\" plastic�\"\"дввьра\"}"}},
+          "4": {"exact": 4, "correct_ids": ["t2", "t3", "t5", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "butt", "t2": "7", "t3": "A", "t4": "kilograms", "t5": "5", "t6": "6", "t7": "{{\"\":\":\" Bhar�ре\": Travel}", "t8": "{\"\"agent\"И 6\" 6�\":\"дв bakingрра\"}"}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{{\"\"Per\"object� Viennaвв\"}", "t8": "{ Keep\"agent\"И 6\"�,\"\":\"дверр\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t1", "t4", "t6"], "memory": 2, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "B", "t5": "Mol", "t6": "6", "t7": "{190\"\"\":\" Bhar�ивparty\"}", "t8": "{\"\"agent\"И 6\" hackingobject\":\"рараерь\""}}
+        },
+        "last_argmax": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 5, "correct_ids": ["t1", "t2", "t3", "t5", "t6"], "memory": 3, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "7", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{{\"\":\":\" Bhar�ие\":\"}", "t8": "{\"agentagent\"И 6\" 6�\":\"дв bakingрра\"}"}},
+          "8": {"exact": 3, "correct_ids": ["t1", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "B", "t4": "A", "t5": "5", "t6": "6", "t7": "{{\"\"Per\"object� Viennaвparty\"}", "t8": "{\"\"agent\"И 6\"�,\"\":\"дв bakingрр\"}"}},
+          "16": {"exact": 3, "correct_ids": ["t4", "t5", "t6"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 1, "text": {"t1": "4�", "t2": "4", "t3": "B", "t4": "B", "t5": "5", "t6": "6", "t7": "{190\"\"\":\" Bhar� Viennaвparty\"}", "t8": "{\"\"agent\"И 6\" hackingobject\":\"рараерь\""}}
+        },
+        "last_clean": {
+          "1": {"exact": 4, "correct_ids": ["t1", "t3", "t5", "t6"], "memory": 2, "json_valid": 1, "json_match": 0, "empty": 0, "truncated": 0, "text": {"t1": "4", "t2": "4", "t3": "A", "t4": "A", "t5": "5", "t6": "6", "t7": "{\"\":\":\"Киев\"}", "t8": "{\"agent\":\"И�\",\"object\":\"раверр\"}"}},
+          "4": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 4, "text": {"t1": "4", "t2": "4 4", "t3": "A 4", "t4": "A 4", "t5": "4", "t6": "4 4", "t7": "6{ 6рр 6Кие", "t8": "6{\"agent A\"�р�р 6 6\":\"��еррagent"}},
+          "8": {"exact": 0, "correct_ids": [], "memory": 0, "json_valid": 0, "json_match": 0, "empty": 0, "truncated": 5, "text": {"t1": "4 4", "t2": "4 4", "t3": "4 4", "t4": "4 4", "t5": "4", "t6": "4 4", "t7": "6 6 6 6\":\" 6 6и 6в\"", "t8": "6 6\" A A 6 6 6 6 6 6 6 6\"� 6е"}},
+          "16": {"exact": 1, "correct_ids": ["t1"], "memory": 1, "json_valid": 0, "json_match": 0, "empty": 2, "truncated": 4, "text": {"t1": "4", "t2": "4", "t3": "4 4", "t4": "4 4", "t5": "5 4", "t6": "4 4", "t7": "", "t8": ""}}
+        }
+      }
+    ]}
+  ]
+}
