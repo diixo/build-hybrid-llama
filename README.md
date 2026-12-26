@@ -224,13 +224,60 @@ two sampling slots, three training seeds and five decoding seeds.
 
 CE combined familiar elements in this small experiment. On the unseen values,
 each of the six models predicted a familiar training value followed by EOS in
-all 60 initial attempts, for 180 attempts per objective. Each prompt contains
-a single fact. Selecting the right fact among several is still untested.
+all 60 initial attempts, for 180 attempts per objective. Each prompt in this grid
+contains a single fact. The next experiment adds a second fact.
 
 See the [per-seed results](docs/experiments/memory-grid-2026-12-26.json) and
 [review of earlier experiments](docs/gptr-diffusion/RECHECK-2026-12-26.md).
 After the toy8 loss comparison, `python -m tools.audit_ce_bridge` runs a separate
 [CE sampling check](docs/experiments/toy8-ce-bridge-2026-12-26.json) on frozen weights.
+
+## Can the model select a fact by key?
+
+With one fact, the model can copy the only value in the prompt. With two facts
+such as `A = I. B = K.`, it must answer `I` for `Код A?` and `K` for `Код B?`.
+The [protocol](docs/adr/0012-binding.md) fixes the [prompts and answers](docs/experiments/binding-v1.jsonl)
+before training. Each model saw 12 one-fact and 24 two-fact prompts. Each
+held-out set has 120 prompts. We trained three models per objective for 500
+updates each and used five decoding seeds on each model.
+
+```powershell
+python -m diffusion.binding
+python -m diffusion.binding_experiment --train-missing
+python -m diffusion.binding_experiment
+```
+
+The first command checks the dataset. The second trains missing models on CPU
+and evaluates all six. The checkpoints take about 215 MiB under
+`train_products/binding-v1/`. The third command repeats evaluation from those
+checkpoints. Append `--output train_products/binding-replay` to the third
+command to save a report and raw predictions in a new directory.
+
+Each score counts **pairs with both answers correct**, including EOS, after
+eight steps. For copying we change the only value. For selection we keep
+both facts fixed and change the key in the question.
+
+| Prompts | Copy · GIDD | Copy · CE | Select · GIDD | Select · CE |
+|---|---:|---:|---:|---:|
+| Training | 0/90 | 88/90 | 0/180 | 0/180 |
+| New combinations of familiar values | 0/180 | 92/180 | 0/720 | 0/720 |
+| Training keys used as values | 0/180 | 0/180 | 0/720 | 0/720 |
+| Values absent from clean training | 0/180 | 0/180 | 0/720 | 0/720 |
+
+On new combinations, CE got 217 of 360 individual one-fact answers right.
+In 322 of the 720 selection pairs, CE could copy both constituent facts
+separately with the same noise. When shown together, both questions received
+the same wrong answer in all 322 pairs. GIDD had no qualifying pairs.
+For each objective, none of the 1,440 two-fact answers on new combinations
+matched either value in the prompt. This leaves open whether the second
+fact disrupts copying, selection, or both. On training prompts, the models
+for each objective gave the same answer to both questions in every pair,
+so exactly 180 of 360 answers were correct.
+
+These counts include repeated prompts. Each key family always saw the same
+two possible values in training. The next test varies those pairs to see
+whether the model learns to use the question. See the [results by seed](docs/experiments/binding-2026-12-26/report.json)
+and [raw token IDs](docs/experiments/binding-2026-12-26/trials.jsonl).
 
 ## Original masked smoke test
 
@@ -265,8 +312,9 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Sahoo et al., *Simple and Effective Masked Diffusion Language Models* [2406.07524v2](docs/gptr-diffusion/MATH.md#m2-что-предсказывает-сеть) | Our Masked baseline keeps visible tokens fixed and uses [weighted cross-entropy on hidden positions](diffusion/objective.py). | [mdlm · `_loss`](https://github.com/kuleshov-group/mdlm/blob/22cd7e54c2f27c21971297ca6186c26896de8bb8/diffusion.py#L896) |
 | Gourevitch, Janati, et al., *Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation* [2605.22765v1](docs/gptr-diffusion/RECHECK-2026-12-26.md#локальные-основания-и-границы-проверки) | Eq. 11 helped us [test whether the sampler counts the observed token twice](tools/audit_ce_bridge.py) on frozen CE models. | [samsongourevitch/rev_udm](https://github.com/samsongourevitch/rev_udm) |
 | Xu and Li, *A Shared Causal Interface for Variable Binding Across Language Model Architectures* [2612.32943v2](docs/adr/0011-memory-grid.md#основания-r03) | The authors’ grouping and vocabulary choices helped us [test new combinations separately from new values](diffusion/memory_grid.py). | [XrazyMee/shared-causal-binding-interface](https://github.com/XrazyMee/shared-causal-binding-interface) |
+| Ackermann et al., *HOLA: Hadamard Higher-Order Attention* [2602.12128v2](docs/adr/0012-binding.md#основания-r03) | The separate copy and retrieval tasks in Appendix B.2–B.4 (p. 16) inspired our [one-fact and two-fact controls](diffusion/binding.py). | No repository link found in the local PDF. |
 
-Each paper lists its repository on page 1. The two function links use revisions
+Five papers link to code on page 1. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
 We implemented the methods locally and did not run the authors’ code.
 
