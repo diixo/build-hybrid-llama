@@ -1,0 +1,443 @@
+{
+  "experiment": "E0",
+  "model": "uniform_diffusion",
+  "dataset": "memory-grid-v1",
+  "manifest_sha256": "26f3f455fbd92699b52ba8ed14b11eeb6c1c56a652e846e98ee7a5347ac959a9",
+  "steps": 500,
+  "microbatch_size": 4,
+  "noise": "independent",
+  "decode_steps": 8,
+  "decode_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "summary": {
+    "gidd": {
+      "train": {
+        "denominator": 360,
+        "initial_pairs": 0,
+        "final_pairs": 0,
+        "first": 70,
+        "sample": 57,
+        "lost": 56,
+        "gained": 43,
+        "empty": 5,
+        "truncated": 6
+      },
+      "combinations": {
+        "denominator": 180,
+        "initial_pairs": 0,
+        "final_pairs": 0,
+        "first": 20,
+        "sample": 36,
+        "lost": 11,
+        "gained": 27,
+        "empty": 2,
+        "truncated": 3
+      },
+      "values": {
+        "denominator": 180,
+        "initial_pairs": 0,
+        "final_pairs": 0,
+        "first": 0,
+        "sample": 0,
+        "lost": 0,
+        "gained": 0,
+        "empty": 2,
+        "truncated": 3
+      },
+      "questions": {
+        "denominator": 180,
+        "initial_pairs": 0,
+        "final_pairs": 0,
+        "first": 26,
+        "sample": 28,
+        "lost": 20,
+        "gained": 22,
+        "empty": 12,
+        "truncated": 23
+      }
+    },
+    "ce": {
+      "train": {
+        "denominator": 360,
+        "initial_pairs": 360,
+        "final_pairs": 338,
+        "first": 360,
+        "sample": 342,
+        "lost": 18,
+        "gained": 0,
+        "empty": 0,
+        "truncated": 6
+      },
+      "combinations": {
+        "denominator": 180,
+        "initial_pairs": 180,
+        "final_pairs": 176,
+        "first": 180,
+        "sample": 177,
+        "lost": 3,
+        "gained": 0,
+        "empty": 0,
+        "truncated": 3
+      },
+      "values": {
+        "denominator": 180,
+        "initial_pairs": 0,
+        "final_pairs": 0,
+        "first": 0,
+        "sample": 0,
+        "lost": 0,
+        "gained": 0,
+        "empty": 12,
+        "truncated": 2
+      },
+      "questions": {
+        "denominator": 180,
+        "initial_pairs": 160,
+        "final_pairs": 157,
+        "first": 170,
+        "sample": 164,
+        "lost": 6,
+        "gained": 0,
+        "empty": 2,
+        "truncated": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 17,
+      "uniform_loss": "gidd",
+      "checkpoint": "gidd-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "changed_tokens": 11907,
+      "rng_sha256": "47636a025c3c3ed9e8afccbb4cb523c14b4d0c6d1fd7421a45676670d2f1734f",
+      "weights_sha256": "c1f900c0e24aa5209f1026c1dca92bc0db8ec0493d8d303b60459210b6564b76",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 25,
+          "sample": 19,
+          "lost": 21,
+          "gained": 15,
+          "empty": 1,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 5,
+          "sample": 11,
+          "lost": 2,
+          "gained": 8,
+          "empty": 0,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 10,
+          "sample": 6,
+          "lost": 9,
+          "gained": 5,
+          "empty": 0,
+          "truncated": 21
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "uniform_loss": "ce",
+      "checkpoint": "ce-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "changed_tokens": 11907,
+      "rng_sha256": "47636a025c3c3ed9e8afccbb4cb523c14b4d0c6d1fd7421a45676670d2f1734f",
+      "weights_sha256": "428047ca14696059217f23952d303aaba086cafe07b1bd0505f76d1423c084a7",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 120,
+          "final_pairs": 113,
+          "first": 120,
+          "sample": 114,
+          "lost": 6,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 60,
+          "final_pairs": 58,
+          "first": 60,
+          "sample": 59,
+          "lost": 1,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 7,
+          "truncated": 1
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 60,
+          "final_pairs": 58,
+          "first": 60,
+          "sample": 59,
+          "lost": 1,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "uniform_loss": "gidd",
+      "checkpoint": "gidd-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "changed_tokens": 11847,
+      "rng_sha256": "6cb1419e7c24656a1fc41f4224db2d09fe2c9b0c80806ce8b2a2e5534951b3ec",
+      "weights_sha256": "bc4bac685feca6c0a0535022c5c0d7553f75461faaeaabe7d067d2dc9cdbb03b",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 20,
+          "sample": 20,
+          "lost": 15,
+          "gained": 15,
+          "empty": 2,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 10,
+          "sample": 14,
+          "lost": 6,
+          "gained": 10,
+          "empty": 1,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 1,
+          "truncated": 1
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 8,
+          "sample": 10,
+          "lost": 6,
+          "gained": 8,
+          "empty": 10,
+          "truncated": 1
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "uniform_loss": "ce",
+      "checkpoint": "ce-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "changed_tokens": 11847,
+      "rng_sha256": "6cb1419e7c24656a1fc41f4224db2d09fe2c9b0c80806ce8b2a2e5534951b3ec",
+      "weights_sha256": "593ef7646fc07e5f610970c63d4d83b0614897477dc80f4d6db8ae5dfdcfc1e0",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 120,
+          "final_pairs": 113,
+          "first": 120,
+          "sample": 115,
+          "lost": 5,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 60,
+          "final_pairs": 59,
+          "first": 60,
+          "sample": 59,
+          "lost": 1,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 5,
+          "truncated": 1
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 40,
+          "final_pairs": 40,
+          "first": 50,
+          "sample": 46,
+          "lost": 4,
+          "gained": 0,
+          "empty": 2,
+          "truncated": 1
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "uniform_loss": "gidd",
+      "checkpoint": "gidd-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "changed_tokens": 12166,
+      "rng_sha256": "8aceb6d3e6a6dd3352134ec540c4c2ed961c1327f61bac028d14de21bc45617b",
+      "weights_sha256": "33ee778c36de524b96cf546cc444f612366583dfe04513b8a3fe474613e530ba",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 25,
+          "sample": 18,
+          "lost": 20,
+          "gained": 13,
+          "empty": 2,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 5,
+          "sample": 11,
+          "lost": 3,
+          "gained": 9,
+          "empty": 1,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 1,
+          "truncated": 1
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 8,
+          "sample": 12,
+          "lost": 5,
+          "gained": 9,
+          "empty": 2,
+          "truncated": 1
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "uniform_loss": "ce",
+      "checkpoint": "ce-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "changed_tokens": 12166,
+      "rng_sha256": "8aceb6d3e6a6dd3352134ec540c4c2ed961c1327f61bac028d14de21bc45617b",
+      "weights_sha256": "47aea50efbe29ecf13061be7eff742fdbe5c8a98c6868242a35a24c28776adf1",
+      "summary": {
+        "train": {
+          "denominator": 120,
+          "initial_pairs": 120,
+          "final_pairs": 112,
+          "first": 120,
+          "sample": 113,
+          "lost": 7,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 2
+        },
+        "combinations": {
+          "denominator": 60,
+          "initial_pairs": 60,
+          "final_pairs": 59,
+          "first": 60,
+          "sample": 59,
+          "lost": 1,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        },
+        "values": {
+          "denominator": 60,
+          "initial_pairs": 0,
+          "final_pairs": 0,
+          "first": 0,
+          "sample": 0,
+          "lost": 0,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 0
+        },
+        "questions": {
+          "denominator": 60,
+          "initial_pairs": 60,
+          "final_pairs": 59,
+          "first": 60,
+          "sample": 59,
+          "lost": 1,
+          "gained": 0,
+          "empty": 0,
+          "truncated": 1
+        }
+      }
+    }
+  ]
+}

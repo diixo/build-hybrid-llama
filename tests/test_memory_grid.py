@@ -66,6 +66,14 @@ def test_grid_reserves_groups_and_changes_one_factor(tokenizer):
     assert clean.isdisjoint(splits["values"][0].batch.tokens[:, -2].tolist())
 
 
+def test_grid_requires_a_memory_task_for_every_pair(tokenizer):
+    rows = build_rows()
+    for row in rows["train"][:2]:
+        row["task"] = "qa"
+    with pytest.raises(ValueError, match="memory task"):
+        prepare(tokenizer, rows)
+
+
 def test_rejects_split_pair_and_renamed_duplicate(tokenizer):
     rows = build_rows()
     broken = deepcopy(rows)

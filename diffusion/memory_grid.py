@@ -71,6 +71,8 @@ def prepare(tokenizer, splits):
         if len(rows) != len(items) or not seen_ids.isdisjoint(rows):
             raise ValueError("Duplicate dialogue ID")
         seen_ids.update(rows)
+        if any(r["task"] != "memory" for r in items):
+            raise ValueError("Every grid row must be a memory task")
         pairs = memory_pairs(rows)
         groups = {r["group"] for r in items}
         if not groups.isdisjoint(seen_groups):
