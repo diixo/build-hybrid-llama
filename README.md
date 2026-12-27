@@ -25,14 +25,18 @@ Uniform with cross-entropy (CE) gave both exact answers in **176/180**
 paired checks. GIDD scored 0/180 on the same [small grid](docs/adr/0011-memory-grid.md).
 Both scored 0/180 with values absent from clean training data.
 
-With **two facts**, supervising one head worked on two of nine combinations
-of initial weights and training noise. They solved **263/270** and
+With **two facts** after 498 updates, supervising one head worked on
+two of nine combinations of initial weights and training noise. They solved **263/270** and
 **258/270** held groups, each requiring both questions in both fact orders.
 In the seven other combinations the supervised model solved no groups
 and answered fewer individual two-fact questions correctly than its CE
 control. [The crossed experiment](#does-the-result-survive-new-training-noise)
 shows that the effect is unstable on this synthetic template. Generalization
 and any advantage over GPT-R remain open.
+
+After 996 updates, [four of nine models](#what-changes-during-generation)
+solved at least 244 of 270 groups at the first prediction. Two still
+passed after eight sampled transitions. Our target is at least seven of nine.
 
 [Survey notes and verified code](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md)
 link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
@@ -714,12 +718,43 @@ The two previous leaders reached 270/270 each. **Only 2 of 9 runs
 passed the held threshold of 244/270**, short of the target of seven.
 None of three fresh seed pairs passed.
 
-In a follow-up check on the frozen weights, taking the most likely
-letter and EOS at the first call cleared the same threshold in 4 of
-9 runs. Our eight-transition sampler cleared it in 2 of 9. The next
-CPU check will separate the effect of transition count from the final
-sampling rule. These results use synthetic prompts and fixed draws.
+### What changes during generation?
 
+We kept all 12 models frozen and replayed the original draws. The table
+uses five new random streams on the same prompts. A group requires both
+questions in both fact orders, including the end token. The last action
+uses the reverse distribution. The two eight-call settings share their
+first seven samples.
+
+| Network calls per answer | Final action | Held groups out of 2,430 | Runs passing out of 9 |
+|---:|---|---:|---:|
+| 1 | Sample | 991 | 2 |
+| 1 | Most likely | 1,056 | 4 |
+| 8 | Sample | 966 | 2 |
+| 8 | Most likely | 976 | 2 |
+
+Changing only the eighth action gained 11 groups and lost one.
+**None of the four settings cleared the target of seven runs.**
+The three additional seed pairs all missed the threshold in every setting.
+
+For the two models with weights/noise seeds
+17/23 and 42/23, the network's own top predictions fell from 263 and 253
+correct groups to 229 and 217 before the final action. For 42/23 the
+reverse mode then lost another 11 groups by keeping an incorrect input
+letter. Five other models already scored zero groups on the first call.
+We keep the default sampler. These are repeated measurements on a
+synthetic template.
+
+Verify both reports from the saved token IDs and diagnostic summaries
+without training or loading model weights.
+
+```bash
+python -B -m tools.compare_decoding --verify
+python -B -m tools.diagnose_decoding --verify
+```
+
+- [Decoding protocol, step-by-step counts and reproduction](docs/adr/0028-binding-decoding.md)
+- [First-call gradients and contributions by position](docs/adr/0029-binding-paths.md)
 - [Training trajectories, gradient norms and reproduction](docs/adr/0025-binding-trajectory.md)
 - [Split Muon protocol, all nine results and offline verification](docs/adr/0026-binding-muon.md)
 - [Duration results, key updates and offline checks](docs/adr/0027-binding-duration.md)
@@ -788,6 +823,8 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Miele et al., *Basil 1B* [2612.37545v1](docs/gptr-diffusion/COLLECTION-S06.md#семь-работ-описывают-смешанные-схемы) | Table 17 informed our [split-QKV Muon pilot](docs/adr/0026-binding-muon.md). The [training state](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/train.py#L292-L303) informed our checkpoint checks. | [Basil, optimizer groups](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/components/optimizer.py#L162-L188) |
 | *MV-Split* [2605.06169v1](docs/gptr-diffusion/COLLECTION-S06.md#отбор-по-динамике-и-градиентам) | Lemma 1 motivated a [gradient check](docs/adr/0027-binding-duration.md#два-пути-градиента) for attention with equal values and direct supervision. | [Residual normalization](https://github.com/erwold/mv-split/blob/2ab9ddfc3781e0c8054d694810f7a9772ee16991/dit.py#L66-L123) |
 | Hsieh et al., *EDIT* [2512.00670v1](docs/gptr-diffusion/COLLECTION-S06.md#как-код-повлиял-на-эксперимент) | The projection-level analysis motivated [separate measurements of gradients and parameter changes](tools/trace_routing.py). | [EDIT, moment logger](https://github.com/louisYen/EDIT/blob/64fa15ec68c01e112f289bd52a0e4aad425afdc2/SFT/analysis/adamw_lora_logger_callback.py#L40-L81) |
+| Sahoo et al., *The Diffusion Duality* [2506.10892v3](docs/gptr-diffusion/COLLECTION-S06.md#как-задавать-последний-переход) | Greedy-Tail motivated scoring the network prediction separately from the last reverse transition. | [DUO, final greedy step](https://github.com/s-sahoo/duo/blob/07d60ad7a9c0839de5c379a50c0240d9d86be208/trainer_base.py#L760-L797) |
+| Hayakawa, *From Truncation to Commitment* [2609.01043v2](docs/gptr-diffusion/COLLECTION-S06.md#как-задавать-последний-переход) | Table 5 informed our [paired comparison](docs/adr/0028-binding-decoding.md) of final choices along a shared path. | No dedicated implementation link found in the local PDF. |
 
 We checked repository links in the local PDFs. Pinned sources are documented in
 the [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl) and
