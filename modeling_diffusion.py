@@ -145,11 +145,11 @@ class ContinuousDiffusionTransformer(DiffusionTransformer):
 
     config_class = ContinuousDiffusionConfig
 
-    def forward(self, inputs_embeds, attention_mask=None, *, segment_ids=None):
+    def forward(self, inputs_embeds, attention_mask=None, *, segment_ids=None, logits_to_keep=0):
         if (inputs_embeds.ndim != 3 or not inputs_embeds.is_floating_point()
                 or inputs_embeds.size(-1) != self.config.n_embd):
             raise ValueError("Expected floating point embeddings [batch, length, width]")
         logits = self._embedding_logits(
-            inputs_embeds, attention_mask, causal=False, segment_ids=segment_ids,
+            inputs_embeds, attention_mask, causal=False, segment_ids=segment_ids, logits_to_keep=logits_to_keep,
         )
         return GPTOutput(logits=logits)

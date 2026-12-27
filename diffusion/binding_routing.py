@@ -4,6 +4,9 @@ from math import sqrt
 import torch
 from torch.nn import functional as F
 
+from modeling_gptr import GPTRForCausalLM
+from modeling_diffusion import ContinuousDiffusionTransformer
+
 
 BLOCK, HEAD = 1, 0
 KEYS, VALUES = (2, 6), (4, 8)
@@ -37,19 +40,23 @@ def penalty(scores, which):
 def forward_scores(model, tokens, valid):
     """Keep the native SDPA path. The extra graph branches from the same packed QKV."""
     attn = model.transformer.h[BLOCK].attn
-    if tokens.shape != valid.shape or tokens.size(1) != 20 or attn.n_head != 2 or not attn.use_rope:
+    length = 19 if isinstance(model, GPTRForCausalLM) else 20
+    shape = (len(valid), length)
+    expected = (*shape, 64) if isinstance(model, ContinuousDiffusionTransformer) else shape
+    if tokens.shape != expected or valid.shape != shape or attn.n_head != 2 or not attn.use_rope:
         raise ValueError("Expected the two-head RoPE binding model and a two-token window")
     captured = []
     with attn.c_attn.register_forward_hook(lambda module, args, out: captured.append(out)):
         logits = model(tokens, valid, logits_to_keep=2).logits
     packed, = captured
-    if packed.shape != (len(tokens), 20, 192):
+    if packed.shape != (len(tokens), length, 192):
         raise ValueError("Expected two 32-dimensional heads")
     q, k, _ = packed.chunk(3, -1)
 
     def rotate(x):
-        heads = x.reshape(len(tokens), 20, 2, 32).transpose(1, 2)
-        return attn.rope.apply_rotary(heads[:, HEAD:HEAD+1], 20)[:, 0]
+        heads = x.reshape(len(tokens), length, 2, 32).transpose(1, 2)
+        return attn.rope.apply_rotary(heads[:, HEAD:HEAD+1], length)[:, 0]
 
-    scores = (rotate(q)[:, ANSWER:ANSWER+1] @ rotate(k).transpose(1, 2)).squeeze(1) / sqrt(32)
+    # The penultimate input predicts the letter, at position 17 for GPT-R and 18 otherwise.
+    scores = (rotate(q)[:, -2:-1] @ rotate(k).transpose(1, 2)).squeeze(1) / sqrt(32)
     return logits, scores
