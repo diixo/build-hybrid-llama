@@ -10,7 +10,7 @@ import re
 import sqlite3
 
 from tools.arxiv_index import DB_NAME, RESEARCH, VERSION, fingerprint, read_rows
-from tools.repo_inventory import norm
+from tools.repo_inventory import BASE, PAPER, RENAMED, norm
 from tools.repo_review import HOME, NAME, save
 
 
@@ -75,14 +75,14 @@ def valid_lines(lines, n):
     return True
 
 
-def assess(row, decisions, versions=None, origins=()):
+def assess(row, decisions, versions=None, origins=(), scan_terms=True):
     if row["status"] != "cached":
         return dict(state=row["status"])
     if sha256(row["body"]).hexdigest() != row["digest"]:
         raise ValueError(f"README digest mismatch: {row['url']}")
     lines = row["body"].decode("utf8", "replace").splitlines()
     terms = {}
-    for i, line in enumerate(lines, 1):
+    for i, line in enumerate(lines if scan_terms else (), 1):
         for match in re.finditer(TERMS, line, re.I):
             terms.setdefault(match[0].lower(), i)
     found = [d for d in decisions if d["url"] == row["url"]]
@@ -156,14 +156,84 @@ def write_checked(path, text):
         raise OSError(f"Could not refresh {path}")
 
 
+def cached_reviews(root):
+    """Join only current README revisions with their journal entries, without topic scans."""
+    known = defaultdict(list)
+    for path in sorted((root/"reviews").glob("*.jsonl")):
+        for d in read_rows(path):
+            known[d["url"]].append(d)
+    with closing(readonly(root/"review.sqlite3")) as db:
+        db.row_factory = sqlite3.Row
+        for row in db.execute("""SELECT url,priority,status,sources,location,digest,body,analysis
+                                 FROM jobs WHERE status='cached' ORDER BY priority,url"""):
+            sources = json.loads(row["sources"])
+            versions = {s["version"] for s in sources if s.get("version")}
+            origins = {s["source"] for s in sources if s.get("source")}
+            decision = None
+            if known[row["url"]] and sha256(row["body"]).hexdigest() == row["digest"]:
+                decision = assess(row, known[row["url"]], versions, origins, scan_terms=False).get("decision")
+            yield dict(row), decision
+
+
+def local_pins(root):
+    pins = [p for file in sorted((root/"code-reviews").glob("*.jsonl")) for p in read_rows(file)]
+    for item, decision in cached_reviews(root):
+        if decision and decision.get("code_status") == "inspected":
+            pin = decision["pin"]
+            if pin["url"] != item["url"] or pin["version"] != decision["paper"]:
+                raise ValueError("Source pin belongs to a different project or paper")
+            pins.append(pin)
+    return pins
+
+
+PROJECT_LINK = re.compile(rf"https?://github\.com/({NAME})(?=[/?#\s)\]<>\"'|,]|$)", re.I | re.ASCII)
+
+
+GITHUB_PAGES = {"about", "features", "orgs", "settings", "sponsors", "topics", "users", "marketplace"}
+
+
+def survey_links(root, library):
+    """Plain data only. Do not promote externally linked repositories into the download queue."""
+    local = defaultdict(list)
+    with closing(readonly(library/DB_NAME)) as db:
+        for version, in db.execute("SELECT version FROM documents ORDER BY version"):
+            local[version.split("v")[0]].append(version)
+    with closing(readonly(root/"review.sqlite3")) as db:
+        queued = {r[0] for r in db.execute("SELECT url FROM jobs")}
+    for row, d in cached_reviews(root):
+        if not d or d.get("role") != "survey":
+            continue
+        references = defaultdict(set)
+        for n, line in enumerate(row["body"].decode("utf8", "replace").splitlines(), 1):
+            for name in PROJECT_LINK.findall(line):
+                if name.split("/")[0].lower() in GITHUB_PAGES:
+                    continue
+                url = norm(BASE+name.rstrip("."))
+                url = RENAMED.get(url, url)
+                if url != row["url"] and re.fullmatch(NAME, url.removeprefix(BASE), re.ASCII):
+                    references["github", url].add(n)
+            for paper in PAPER.findall(line):
+                references["arxiv", paper].add(n)
+        for (kind, target), lines in sorted(references.items()):
+            lookup = dict(local_versions=local[target]) if kind == "arxiv" else dict(queued=target in queued)
+            yield dict(url=row["url"], digest=row["digest"], readme=row["location"],
+                       kind=kind, target=target, lines=sorted(lines), **lookup)
+
+
+def refresh(root, library):
+    rows = build(root, library, [*read_rows(PINS), *local_pins(root)])
+    for name, items in (("evidence", rows), ("survey-links", survey_links(root, library))):
+        write_checked(root/(name+".jsonl"), "".join(json.dumps(r, ensure_ascii=False)+"\n" for r in items))
+    write_checked(root/"evidence.html", render(rows, library))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", required=True, type=Path)
     parser.add_argument("--root", type=Path, default=HOME)
     args = parser.parse_args()
-    rows = build(args.root, args.library, read_rows(PINS))
-    write_checked(args.root/"evidence.jsonl", "".join(json.dumps(r, ensure_ascii=False)+"\n" for r in rows))
-    write_checked(args.root/"evidence.html", render(rows, args.library))
+    rows = refresh(args.root, args.library)
     print(json.dumps(dict(total=len(rows), origin=Counter(r["origin"] for r in rows),
                           status=Counter(r["state"] for r in rows),
                           registry=sum(any(s.get("code") for s in r["sources"]) for r in rows),
