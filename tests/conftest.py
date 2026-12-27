@@ -4,6 +4,8 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_choice.py::test_choice_penalty_has_the_exact_value_and_gradient",
+    "tests/test_binding_choice.py::test_choice_update_matches_manual_ce_on_mixed_microbatches",
     "tests/test_binding_readout.py::test_readout_reconstructs_the_change_of_rms_scale",
     "tests/test_binding_control.py::test_binding_control_matches_singles_and_target_frequencies",
     "tests/test_binding_path.py::test_question_path_is_checked_at_the_answer_slot",

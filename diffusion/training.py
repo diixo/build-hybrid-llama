@@ -53,10 +53,33 @@ def _check_uniform_loss(model, uniform_loss):
         raise ValueError("The denoising CE loss requires Uniform")
 
 
+def choice_penalty(scores, clean, other):
+    """Extra binary CE on the clean letter, averaged over all letter/EOS targets."""
+    if (scores.ndim != 3 or scores.size(1) != 2 or clean.shape != scores.shape[:2]
+            or other.shape != (len(clean),) or other.dtype != torch.long or not len(clean)
+            or (other < -1).any() or (other >= scores.size(-1)).any()
+            or (other[:, None] == clean).any()):
+        raise ValueError("Expected a distinct alternative letter or -1 for single facts")
+    rows = (other >= 0).nonzero(as_tuple=True)[0]
+    positive = scores[rows, 0, clean[rows, 0]]
+    negative = scores[rows, 0, other[rows]]
+    if not (torch.isfinite(negative).all() and torch.isfinite(positive).all()):
+        raise ValueError("Expected allowed, finite letter scores")
+    # A sum over the active rows keeps mixed and all-single microbatches consistent.
+    return F.softplus(negative - positive).sum() / clean.numel()
+
+
 def backward_window(model, groups, allowed, generator, microbatch_size, *,
-                    noise_pairs=(), uniform_loss="gidd"):
+                    noise_pairs=(), uniform_loss="gidd", choice_ids=None):
     """Accumulate the mean over examples, including a smaller final microbatch."""
     _check_uniform_loss(model, uniform_loss)
+    if choice_ids is not None:
+        if uniform_loss != "ce" or len(groups) != 1:
+            raise ValueError("Choice supervision requires one Uniform CE group")
+        block, = groups
+        if (block.capacity != 2 or choice_ids.shape != (len(block.ids),)
+                or not block.batch.eligible[:, -2:].all()):
+            raise ValueError("Expected one alternative per letter/EOS example")
     total = sum(len(g.ids) for g in groups)
     loss_sum, changed = 0., 0
     by_group = _pair_rows(model, groups, noise_pairs)
@@ -81,6 +104,8 @@ def backward_window(model, groups, allowed, generator, microbatch_size, *,
                 scores = logits.masked_fill(~allowed, -torch.inf)
                 ce = F.cross_entropy(scores.transpose(1, 2), x, reduction="none")
                 mean = ((ce * mask).sum(1) / mask.sum(1)).mean()
+                if choice_ids is not None:
+                    mean = mean + choice_penalty(scores, x, choice_ids[part])
             else:
                 mean = gidd_loss(logits, x, inputs[part, -width:], mask, draw.times[part], allowed)
             if not torch.isfinite(mean):

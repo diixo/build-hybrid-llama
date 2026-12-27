@@ -1,4 +1,4 @@
-"""CPU-only data control for ADR-0013. Reuse the original training and sampling kernels."""
+"""CPU-only controls for ADR-0013 through ADR-0015. Reuse the original training and sampling kernels."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-from .binding import ANSWERS, FAMILIES, Case, _cases, encode_rows
+from .binding import ANSWERS, FAMILIES, Case, _cases, contrasts, encode_rows
 from .binding_experiment import decode, save, score
 from .diagnose import DECODE_SEEDS, SEEDS
 from .memory_order import MICROBATCH_SIZE
@@ -48,7 +48,27 @@ def datasets(tokenizer):
             {"common": (fixed[0], cycle[0]), "held": (held, group(held, "held", tokenizer))})
 
 
-def _train(path, model, blocks, allowed, seed, steps, loss, setup):
+def choice_ids(tokenizer, blocks):
+    """Use clean partner targets before splitting a block into microbatches."""
+    result = []
+    for i, (rows, block) in enumerate(zip(design()[1], blocks, strict=True)):
+        expected = group(rows, f"block-{i}", tokenizer)
+        if (block.ids != expected.ids or block.capacity != 2 or
+                any(not torch.equal(a, b) for a, b in zip(block.batch, expected.batch, strict=True))):
+            raise ValueError("Choice supervision requires the exact varied schedule")
+        letters = block.batch.tokens[:, -2]
+        other = torch.full_like(letters, -1)
+        for a, b in contrasts(rows)["key"]:
+            if other[a] != -1 or other[b] != -1 or letters[a] == letters[b]:
+                raise ValueError("Expected disjoint question pairs with distinct answers")
+            other[a], other[b] = letters[b], letters[a]
+        if (other >= 0).tolist() != [len(row.order) == 2 for row in rows]:
+            raise ValueError("Only two-fact questions require an alternative")
+        result.append(other)
+    return result
+
+
+def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
@@ -75,6 +95,8 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup):
         optimizer.zero_grad(set_to_none=True)
         with model.register_forward_pre_hook(capture):
             options = {} if ar else {"uniform_loss": loss}
+            if alternatives is not None:
+                options["choice_ids"] = alternatives[step % len(blocks)]
             backward_window(model, [group], allowed, rng, MICROBATCH_SIZE, **options)
         if seen != len(group.ids):
             raise ValueError("Incomplete training step")
@@ -86,7 +108,10 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup):
                         weights=weight_digest(model), train_inputs=inputs), stream)
 
 
-def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False):
+def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
+        choice_weight=0):
+    if choice_weight not in (0, 1) or (choice_weight and (arm != "varied" or loss != "ce")):
+        raise ValueError("Choice weight must be zero or one, enabled only for varied CE")
     if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= STEPS:
         raise ValueError("Invalid schedule")
     allowed = support(tokenizer)
@@ -95,10 +120,14 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     options = {} if ar else {"uniform_loss": loss}
     setup = _setup(model, blocks, allowed, seed, MICROBATCH_SIZE, **options)
     setup.update(arm=arm, steps=steps)
-    path = Path(directory) / f"{arm}-{loss}-{seed}.pt"
+    alternatives = choice_ids(tokenizer, blocks) if choice_weight else None
+    if alternatives is not None:
+        setup["choice"] = dict(version=1, weight=choice_weight, ids=[a.tolist() for a in alternatives])
+    suffix = "-choice" if choice_weight else ""
+    path = Path(directory) / f"{arm}-{loss}{suffix}-{seed}.pt"
     initial = weight_digest(model)
     if train_missing and not path.exists():
-        _train(path, model, blocks, allowed, seed, steps, loss, setup)
+        _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
     state = torch.load(path, map_location="cpu", weights_only=True)
     if setup != state["setup"] or state["initial"] != initial:
         raise ValueError("Checkpoint schedule or initialization differs")
