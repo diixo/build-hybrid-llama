@@ -18,6 +18,22 @@ answer. GPT-R uses causal attention and shifts its training targets once. See th
 [models](modeling_diffusion.py), [design and sources](docs/adr/0004-diffusion-variants.md)
 and [development log](docs/gptr-diffusion/STATUS.md).
 
+## What works so far
+
+With **one fact** and new combinations of familiar questions and values,
+Uniform with cross-entropy (CE) gave both exact answers in **176/180**
+paired checks. GIDD scored 0/180 on the same [small grid](docs/adr/0011-memory-grid.md).
+Both scored 0/180 with values absent from clean training data.
+
+With **two facts**, the model often copies one of the two letters but
+usually gives the same answer to different questions. The CE control
+solved **0/810** groups requiring both questions in both fact orders.
+These are repeated synthetic CPU probes. We have yet to demonstrate
+reliable fact selection or a quality or speed advantage over GPT-R.
+
+[Survey notes and verified code](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md)
+link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
+
 ## Compare on CPU
 
 With the CPU environment below, run from the repository root. The commands use local files
@@ -530,6 +546,50 @@ checkpoints above and a fresh output directory.
 python -m tools.audit_signal --workers 3 --output train_products/signal-check
 ```
 
+## Can the second block select the right position?
+
+Consider two facts, A = red and B = blue, with single letters used in the
+actual test. Changing the question from A to B should change the answer.
+We checked whether an attention head at the first answer position also
+changes its preference between the two value positions.
+
+On the initial held inputs, one head placed **99.94%** of its attention
+on the two letters on average. It preferred the correct letter for both
+questions in **0/540** pairs. Across all six models and both heads, only
+4/6,480 head and question-pair checks passed the margin of 0.00002.
+Five passed with a strict sign check alone. These are attention checks.
+They do not measure generated answers or prove a causal mechanism.
+
+The question and assignment interaction was already small in the individual
+projected contributions. Summing over positions and heads did not cause a
+further tenfold drop relative to the position effect on any seed.
+[ADR-0020](docs/adr/0020-binding-attention.md) derives the decomposition
+and checks the [measurements](docs/experiments/binding-attention-v1/report.json).
+
+## Does changing the reverse transition help?
+
+We tested a mixture of separately normalized posteriors on the same
+six frozen models and random draws. Each paired answer must include EOS.
+
+| Held inputs, three training seeds | CE | CE with mixture | CE + choice | CE + choice with mixture |
+|---|---:|---:|---:|---:|
+| One fact, exact answers / 540 | 530 | 519 | 518 | 508 |
+| Two facts, both questions / 1,620 | 4 | 3 | 2 | 1 |
+| Both questions in both orders / 810 | 0 | 0 | 0 | 0 |
+
+The change gained no new successful pairs. We retain the original sampler.
+A difference of one pair per objective does not establish a general
+ranking. [ADR-0021](docs/adr/0021-binding-bridge.md) checks the
+[paired results](docs/experiments/binding-bridge-v1/report.json) against
+the original trajectories. Both ADRs include checks without checkpoints.
+To repeat the model runs on CPU, use the same six local checkpoints and
+fresh output directories.
+
+```powershell
+python -B -m tools.audit_attention --workers 3 --output train_products/attention-check
+python -B -m tools.audit_binding_bridge --workers 3 --output train_products/bridge-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -577,9 +637,14 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Amin, Yin and Khanna, *Simple Diffusion Language Models Are More Effective Few-Step Generators Than Reported* [2609.33947v1](docs/adr/0017-binding-onset.md#основания-r03) | The grouping caveat on p. 25 motivated [checking the actual draws for each batch slot](tools/audit_onset.py). | [shasanamin/more-effective-dlms](https://github.com/shasanamin/more-effective-dlms) |
 | Huang et al., *SHORE: Parallel Decoding of Masked Diffusion LLMs under Spatial Uncertainty* [2612.20394v1](docs/adr/0018-binding-factors.md#основания-r03) | Appendix E helped us [compare two-factor and three-factor interactions](diffusion/binding_factors.py) across matched prompts. | [sugarblock233/SHORE](https://github.com/sugarblock233/SHORE) |
 | Wu et al., *When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?* [2612.37294v1](docs/adr/0018-binding-factors.md#основания-r03) | Theorem 3 and its discussion motivated [checking logit contrasts and full-vocabulary winners separately](tools/audit_factors.py). | No repository link found in the local PDF. |
+| Ghafoorian et al., *MobileWan* [2607.06173v3](docs/adr/0020-binding-attention.md#источники-и-воспроизведение) | Section 3.1 helped us isolate each head's columns of the output projection. | No implementation of this decomposition verified. |
+| Jeon et al., *A Theoretical Analysis of Why Masked Diffusion Models Mitigate the Reversal Curse* [2602.02133v3](docs/adr/0020-binding-attention.md#источники-и-воспроизведение) | Figure 2 motivated checking the [sum of projected values by position](diffusion/binding_attention.py). | No repository link found in the local PDF. |
+| Khanna et al., *Mercury* [2506.17298v1](docs/adr/0021-binding-bridge.md#основание) | The example in Section 2.1 prompted a [paired test of posterior mixing](tools/audit_binding_bridge.py) in our own Uniform channel. | No Mercury implementation found in the report. |
+| Ye et al., *Sumi* [2606.19005v1](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md#sumi--равномерный-шум-с-нуля) | We cross-checked the order of normalization in our control sampler. | [tohoku-nlp/sumi, ancestral step](https://github.com/tohoku-nlp/sumi/blob/e6a306146613a36b49b64097b0052c4301dfc3a5/src/sumi_eval/sampling.py#L162-L203) |
 
-We checked repository links in the local PDFs. The two function links use revisions
-recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
+We checked repository links in the local PDFs. Pinned sources are documented in
+the [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl) and
+the [survey notes](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md).
 We implemented the methods locally and did not run the authors’ code.
 
 ## CPU checks

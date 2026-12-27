@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md) | Проверить вторую ветвь внимания по головам и позициям. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md) | Проверить обучение выбору позиции на CPU. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1329,6 +1329,62 @@ python -B docs/gptr-diffusion/tools/verify.py
 python -B docs/gptr-diffusion/tools/math_oracle.py
 ```
 
+## S06 · внимание к двум буквам и обратный переход
+
+[Протокол внимания](../adr/0020-binding-attention.md) на базе
+`89e4684` зафиксирован в `0305844`, код в `b2b8511`, результаты в
+`6931338`. [Протокол перехода](../adr/0021-binding-bridge.md) в
+`a2905d3`, код в `94a5503`, результаты в `571464f`. Windows,
+Python 3.10.8, PyTorch 2.8.0+cu126, tokenizers 0.22.2. CPU, три
+процесса по одному потоку. Те же шесть замороженных моделей.
+Новых весов, обучения и изменений штатной генерации нет.
+
+- [Внимание](../experiments/binding-attention-v1/report.json).
+  Сверены 32 184 исходных прогноза, 16 092 пары со скрытым вопросом
+  и 810 первых окон held в FP64. У двух голов по четыре пары на окно.
+  Предпочтение нужной буквы при обоих вопросах отмечено в 4/6 480
+  проверок при запасе 0,00002, в 5/6 480 при строгом знаке.
+  Ни одна голова не прошла все четыре пары ни в одном первом окне held.
+  Отношение длин до сложения 0,0000413–0,0004002. Десятикратного
+  дополнительного ослабления при сложении относительно позиционного
+  контраста нет. Маршрут через другие позиции не исключён.
+- [Обратный переход](../experiments/binding-bridge-v1/report.json).
+  В 60 парных запусках по 10 800 окон на вариант в сумме. В контроле
+  совпали все девять состояний каждой траектории ADR-0016. Смесь
+  нормированных переходов потеряла по одной успешной паре на каждую
+  цель, новых пар нет. У CE правильных одиночных ответов на held
+  стало 519/540 вместо 530/540. Сохраняем контроль. Это проверка
+  нашего Uniform по общей формуле, не воспроизведение Mercury.
+- Исследователи проверили страницы локальных PDF и отдельно
+  [два каталога](SURVEY-REVIEW-2026-12-27.md). Code Researcher
+  сверил привязку источников и функции Sumi и Open-dLLM. Разработчик
+  реализовал обе проверки. Независимые ревьюеры пересчитали внимание
+  на всех 4 023 случаях в FP32 и первых 810 в FP64, отдельно
+  воспроизвели 60 траекторий варианта и сверили 1 332 примера перехода.
+- До реализации девять тестов внимания и три теста перехода падали
+  на отсутствии модулей. При ревью обнаружились пробелы в контроле
+  сводок RMS и совпадения первого перехода. Тесты дополнены, исправления
+  перепроверены. В изолированных копиях обнаружены 31/31 подмен внимания
+  и 11/11 подмен перехода. Среди них замена RMS на среднее, ошибка знака,
+  снятие проверки первого шага и подстановка ID префикса вместо окна.
+  Для каждой проверены diff, компиляция, падение нужного теста при
+  лимите 100 секунд и побайтовое восстановление. До и после 9/9 и 8/8.
+- При исключении каждого из семи новых обязательных тестов по одному
+  сбор отклонён с кодом 4. Полный прогон 252/252, в JUnit нет пропусков,
+  ошибок и падений. Команды ниже используют новые пути для повтора.
+  В конце обоих ADR есть проверки журналов без локальных весов.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_binding_attention.py tests/test_audit_attention.py
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_audit_binding_bridge.py tests/test_audit_ce_bridge.py
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --collect-only
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.audit_attention --workers 3 --output train_products/attention-check
+python -B -m tools.audit_binding_bridge --workers 3 --output train_products/bridge-check
+python -B docs/gptr-diffusion/tools/verify.py
+python -B docs/gptr-diffusion/tools/math_oracle.py
+```
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1381,6 +1437,18 @@ python -B docs/gptr-diffusion/tools/math_oracle.py
 | S06 · common random numbers | [Amin, Yin и Khanna, 2609.33947v1, с. 25](../../../sdlc/.arxiv/pdf/2609.33947v1.pdf#page=25) | Текст и аннотация PDF с. 10, обратный поиск по shasanamin/more-effective-dlms | Ограничения группировки по seed | [Кандидат](https://github.com/shasanamin/more-effective-dlms), SHA, функция и лицензия локально не подтверждены | test_onset_replays_every_transition_and_uses_original_slot |
 | S06 · three-way interaction AND factorial | [Huang и соавт., 2612.20394v1, приложение E, с. 24](../../../sdlc/.arxiv/pdf/2612.20394v1.pdf#page=24) | Текст и аннотации с. 1, поиск по sugarblock233/SHORE | Конечные разности по двум и трём факторам | [Кандидат](https://github.com/sugarblock233/SHORE), SHA, функция и лицензия локально не подтверждены | test_all_eight_contrasts_reconstruct_an_asymmetric_cube |
 | S06 · Walsh AND interaction | [Wu и соавт., 2612.37294v1, с. 15–16](../../../sdlc/.arxiv/pdf/2612.37294v1.pdf#page=15) | PDF и поиск по ID | Ортогональные контрасты и различие между отступами и победителями | В локальной библиотеке не найден связанный Git | test_switch_requires_the_correct_sign_in_both_orders_and_the_full_winner |
+| S06 · attention head output projection | [Ghafoorian и соавт., с. 4, §3.1](../../../sdlc/.arxiv/pdf/2607.06173v3.pdf#page=4) | Сайт проекта из PDF | Столбцы матрицы на каждую голову | Код разложения не подтверждён | Сумма двух проекций, test_two_heads_reconstruct_sdpa_rope_and_both_window_positions |
+| S06 · attention weighted values | [Jeon и соавт., с. 4, рис. 2](../../../sdlc/.arxiv/pdf/2602.02133v3.pdf#page=4) | В PDF и местном реестре ссылки на реализацию нет | Выход как сумма по позициям | Код не найден | Смешанный вклад, test_qbp_times_position_produces_pure_binding_and_partial_head_cancellation |
+| S06 · cancellation | [Bai и соавт., с. 4 и 28](../../../sdlc/.arxiv/pdf/2610.09416v1.pdf#page=28) | В локальной библиотеке связь с Git не найдена | Знак и величина по отдельности | Код не найден | Порядок норм и сумм, test_rms_ordered_ratios_and_zero_denominators |
+| S06 · reverse transition | [Mercury, с. 4, §2.1](../../../sdlc/.arxiv/pdf/2506.17298v1.pdf#page=4) | Текст, аннотации, поиск по ID | Смесь апостериорных переходов | [Проверка ссылок и границы](SURVEY-REVIEW-2026-12-27.md#что-взяли-из-mercury) | Обе позиции и шаги, test_posterior_adjusts_both_current_ids_and_resets_for_each_triple |
+| S06 · uniform diffusion | [Sumi, с. 1–3](../../../sdlc/.arxiv/pdf/2606.19005v1.pdf#page=1) | PDF с. 1 и обратный поиск по tohoku-nlp/sumi | Порядок нормировки в контроле | [_ancestral_step](https://github.com/tohoku-nlp/sumi/blob/e6a306146613a36b49b64097b0052c4301dfc3a5/src/sumi_eval/sampling.py#L162-L203) | Сохранение контроля, test_raw_paths_are_replayed_before_a_paired_comparison |
+
+Для [ADR-0020](../adr/0020-binding-attention.md) сравнили разбиение QKV,
+RoPE и выходную проекцию в `modeling_gptr.py` исходной базы `b01cb95`
+и текущего проекта. Для [ADR-0021](../adr/0021-binding-bridge.md)
+использована ранее проверенная поправка из `tools/audit_ce_bridge.py`.
+[Разбор каталогов](SURVEY-REVIEW-2026-12-27.md) дополняет R03 страницами,
+ревизиями и ограничениями для S06, S08 и S09.
 
 Для [ADR-0019](../adr/0019-binding-signal.md) повторно проверили
 локальные PDF и реестр по двум строкам выше, hidden state difference
