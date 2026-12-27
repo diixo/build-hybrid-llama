@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md) | Проверить, как выбирается первая буква из фактов. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md) | Проверить источник общего предпочтения. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1180,6 +1180,57 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml
 python -B -m tools.audit_observation --workers 3 --output train_products/observation-check
 ```
 
+## S06 · первый выбор буквы из двух фактов
+
+На исходной версии `5187afe` до расчёта закрепили [протокол](../adr/0017-binding-onset.md)
+в `4c1993b`. [Код и проверки](../../tools/audit_onset.py) в `9a6d237`.
+Windows, Python 3.10.8, PyTorch 2.8.0+cu126, tokenizers 0.22.2.
+CPU, три процесса по одному потоку. Шесть моделей ADR-0015 в режиме
+оценки. Обучения, изменений весов и генерации не было.
+
+В 60 запусках совпали все 10 800 строк из ADR-0016, включая начальный шум
+и полные окна после каждого перехода. Второй генератор воспроизвёл
+выборки в тех же слотах троек. В [сводке](../experiments/binding-onset-v1/report.json)
+и [журнале](../experiments/binding-onset-v1/trials.jsonl) есть 4 320 пар
+вопросов и 21 307 пар состояний до первого попадания включительно.
+
+На held перед первым попаданием при одинаковом окне модель предпочитала
+одну и ту же букву для обоих вопросов. Для CE при seed 17, 23, 42
+получили 488/493, 501/508 и 477/482, с добавкой 500/502, 450/461
+и 414/417. У обеих целей большинство на каждом seed. На всех
+шести финальных успехах в момент первого попадания у вопросов совпадали
+лучшие ID сети и совпадали моды перехода. Все 1177 и 1096 первых общих
+букв с последующими переходами остались в обеих траекториях.
+Копирование после попадания не объясняет начальный перекос.
+
+- В первом запуске проверка остановилась на отличии суммы вероятностей
+  FP32 от единицы. Добавили тест и отдельную нормировку для фактической
+  суммы. При том же допуске полный повтор прошёл. Ошибки относительно
+  FP64 сохранены отдельно. Во всех 42 614 прогнозах порядок двух
+  кандидатов сохранился. Архив содержит p в FP64, сумму FP32 и Q.
+  Для точного повторения проверки p в FP32 нужны исходные веса.
+- Исследователи проверили локальные статьи и связи с реализациями.
+  Независимый ревьюер пересчитал все 16 сводок, проверил пути, формулу
+  FP64 и поправку на синтетических данных. По его замечаниям разделены
+  проверки длины пути, исходного окна и выборок второго генератора.
+- Начальная мутация с обменом категорий предпочтения не обнаруживалась
+  на симметричных данных. Добавлен асимметричный пример. После исправлений
+  целевые тесты обнаружили все 27 подмен в изолированных копиях. Дифф
+  и компиляция проверены для каждой подмены, таймаут 100 секунд на вызов.
+  Включены границы пути, сохранение, порядок кандидатов, знаменатель,
+  ориентация, шум, слот, хеши, принадлежность срезам и расчёт по парам.
+  После каждой подмены код восстановлен побайтово. До и после прошли
+  9/9 тестов. Поочерёдное исключение каждого из трёх обязательных тестов
+  отклонено при сборе с кодом 4. Полный запуск 221/221, в JUnit нет
+  пропусков, ошибок или падений. GPU отложен.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_onset.py tests/test_audit_onset.py
+python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-tests
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.audit_onset --workers 3 --output train_products/onset-check
+```
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1228,6 +1279,21 @@ python -B -m tools.audit_observation --workers 3 --output train_products/observa
 | S06 · margin loss AND (token OR logit) | [Du и Ma, 2606.08810v3, с. 95](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=95), [с. 72](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=72) и [с. 100–101](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=100) | PDF с. 3, аннотации проекта и releases, обратный поиск по dodoxxb/continuous-language-readouts | Раздельный контроль отступа и восстановления | [Кандидат](https://github.com/dodoxxb/continuous-language-readouts), SHA, функция и лицензия локально не подтверждены | Отделить уменьшение смещения от точного выбора, test_choice_separates_reduced_bias_from_switching |
 | S06 · observed token AND uniform | [Yu и соавт., 2610.26542v1, с. 4–5](../../../sdlc/.arxiv/pdf/2610.26542v1.pdf#page=4), [с. 13–15](../../../sdlc/.arxiv/pdf/2610.26542v1.pdf#page=13) | Проверены PDF и поиск по ID в локальном реестре | Вклад наблюдения в обратный переход | Связанного репозитория в библиотеке не найдено | test_kernel_bonus_matches_the_reverse_rule_for_every_call |
 | S06 · observed token AND uniform | [Utpala и соавт., 2610.30066v1, с. 5](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=5), [с. 10, рис. 6b](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=10) | Аннотация PDF с. 1 и обратный поиск по SaitejaUtpala/looped_udlm | Сохранение и исправление видимого токена | [Кандидат](https://github.com/SaitejaUtpala/looped_udlm), SHA, функция и лицензия локально не подтверждены | test_natural_hit_uses_the_conflicting_row_and_only_changes_the_first_token |
+| S06 · first hitting AND uniform | [Yao и соавт., 2607.00773v1, с. 4, §2.2](../../../sdlc/.arxiv/pdf/2607.00773v1.pdf#page=4) | PDF и поиск по ID | Допустимость повторных изменений в Uniform | Репозиторий в локальной библиотеке не найден | test_retention_requires_both_letters_at_every_later_step |
+| S06 · common random numbers | [Amin, Yin и Khanna, 2609.33947v1, с. 25](../../../sdlc/.arxiv/pdf/2609.33947v1.pdf#page=25) | Текст и аннотация PDF с. 10, обратный поиск по shasanamin/more-effective-dlms | Ограничения группировки по seed | [Кандидат](https://github.com/shasanamin/more-effective-dlms), SHA, функция и лицензия локально не подтверждены | test_onset_replays_every_transition_and_uses_original_slot |
+
+Для [ADR-0017](../adr/0017-binding-onset.md) проверены проекты S06,
+локальная библиотека и связи публикаций с кодом. Учли различие
+Uniform и поглощающего состояния у Yao и соавторов. У Amin и соавторов
+проверили оговорку о потоке случайности для отдельных примеров.
+В [GIDD, с. 4](../../../sdlc/.arxiv/pdf/2503.04482v2.pdf#page=4)
+сверили формулы (4), (9), (12). Репозиторий dvruette/gidd остаётся
+кандидатом. У зафиксированных реализаций GIDD в EasyDeL, LLaDA и tauLDR
+проверены записи для функции потерь, маскирования и TauLeaping.
+Точный порядок вычислений и форму батча взяли из собственных функций
+[reverse_probs и sample_uniform](https://github.com/diixo/build-hybrid-llama/blob/5187afe9bd884ea463414db610b62ad7681edc09/diffusion/uniform.py#L102-L135)
+и [decode](https://github.com/diixo/build-hybrid-llama/blob/5187afe9bd884ea463414db610b62ad7681edc09/diffusion/binding_experiment.py#L36-L52).
+Сторонний код не запускали.
 
 Для [ADR-0016](../adr/0016-binding-observation.md) повторно проверены
 проекты S06, локальный полнотекстовый поиск и ссылки из PDF. Уточнены

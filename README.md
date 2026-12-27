@@ -425,7 +425,6 @@ read the network once more for both questions.
 With CE, 190 of the 191 apparent repairs simply moved the mistake to the
 other question. The original samples kept the wrong letter through the
 last step. We did not continue sampling from the edited windows.
-Finding how the first letter gets chosen remains open.
 
 With the six checkpoints from the previous section, reproduce the
 [recorded trajectories](docs/experiments/binding-observation-v1/trials.jsonl)
@@ -434,6 +433,34 @@ The audit reads existing weights and fails if any are missing.
 
 ```powershell
 python -m tools.audit_observation --workers 3 --output train_products/observation-check
+```
+
+## What happens before either answer contains a fact letter?
+
+In the same two-question test, we now stop at the first transition
+where either answer starts with G or I. We inspect the network just
+before the draw. When both input windows match, only the question key
+differs between prompts.
+
+| Held-out combinations | Pairs with a first entry | Matching inputs at entry | Network favored the same letter on matching inputs |
+|---|---:|---:|---:|
+| CE | 1,488 / 1,620 | 1,483 / 1,488 | 1,466 / 1,483 |
+| CE + choice penalty | 1,382 / 1,620 | 1,380 / 1,382 | 1,364 / 1,380 |
+
+The common preference was already present before a fact letter appeared.
+The [reverse transition](diffusion/onset.py) preserved the relative order
+of the two candidates. Sampling sometimes picked the less likely one.
+Across both objectives, all six pairs that ended with two correct answers
+started with the same network favorite for both questions at first entry.
+
+[ADR-0017](docs/adr/0017-binding-onset.md) includes a short check of those
+six cases using only the [archived predictions](docs/experiments/binding-onset-v1/trials.jsonl).
+To reproduce the [measurements](docs/experiments/binding-onset-v1/report.json)
+from the six frozen checkpoints, run the command below with a fresh output
+directory. It checks every draw against the original eight-step paths.
+
+```powershell
+python -m tools.audit_onset --workers 3 --output train_products/onset-check
 ```
 
 ## Original masked smoke test
@@ -479,6 +506,8 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Du and Ma, *What Simple Readouts Miss in Continuous Language Diffusion* [2606.08810v3](docs/adr/0015-binding-choice.md#основания-r03) | The margin-loss ablation on p. 95 helped us [test the ranking loss separately from exact generation](tools/compare_choice.py). | [dodoxxb/continuous-language-readouts](https://github.com/dodoxxb/continuous-language-readouts) |
 | Yu et al., *Breaking Diffusion: Parallel Reasoning with Draft Refinement* [2610.26542v1](docs/adr/0016-binding-observation.md#основания-r03) | Appendix C helped us [separate the network prediction from the reverse transition](diffusion/observation.py). | No repository link found in the local PDF. |
 | Utpala et al., *Looped Uniform Diffusion Language Models* [2610.30066v1](docs/adr/0016-binding-observation.md#основания-r03) | Section 3.1 and Figure 6b helped us [measure when a visible token survives and when a mistake is repaired](tools/audit_observation.py). | [SaitejaUtpala/looped_udlm](https://github.com/SaitejaUtpala/looped_udlm) |
+| Yao et al., *Accelerating Discrete Diffusion Models with Parallel-In-Time Sampling* [2607.00773v1](docs/adr/0017-binding-onset.md#основания-r03) | Section 2.2 explains how Uniform can revisit a token. We [track the first candidate and the final answer separately](diffusion/onset.py). | No repository link found in the local PDF. |
+| Amin, Yin and Khanna, *Simple Diffusion Language Models Are More Effective Few-Step Generators Than Reported* [2609.33947v1](docs/adr/0017-binding-onset.md#основания-r03) | The grouping caveat on p. 25 motivated [checking the actual draws for each batch slot](tools/audit_onset.py). | [shasanamin/more-effective-dlms](https://github.com/shasanamin/more-effective-dlms) |
 
 We checked repository links in the local PDFs. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
