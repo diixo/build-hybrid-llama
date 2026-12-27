@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md) | Проверить проекцию сигнала привязки на выходные веса. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md) | Проверить вторую ветвь внимания по головам и позициям. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1274,6 +1274,61 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml
 python -B -m tools.audit_factors --workers 3 --output train_products/factors-check
 ```
 
+## S06 · вектор привязки и выходная проекция
+
+[Протокол](../adr/0019-binding-signal.md) на базе `ef6c274` закреплён
+в `8ccda8e` до измерений. [Программа](../../tools/audit_signal.py),
+[расчёты](../../diffusion/binding_signal.py) и тесты в `a08fde5`.
+Windows, Python 3.10.8, PyTorch 2.8.0+cu126, tokenizers 0.22.2.
+Три процесса по одному потоку CPU. Те же шесть замороженных моделей.
+Обучения, смены архитектуры и запуска GPU не было.
+
+- [Журнал](../experiments/binding-signal-v1/trials.jsonl) содержит
+  4 023 уникальные строки с ключами ADR-0018. Для всех 32 184 входов
+  совпали исходные разности логитов и победители. При скрытом вопросе
+  в каждой из 16 092 пар совпали состояния, ветви и логиты.
+- [Сводка](../experiments/binding-signal-v1/report.json) разделяет
+  первые окна и только поздние. На 135 первых окнах held каждой модели
+  выполнен критерий малой нормы взаимодействия вопроса и назначения
+  букв. После нормализации 0.0083–0.1173% от нормы позиционного эффекта.
+  Отношение модулей согласования по RMS равно 0.945–1.238. Критерий
+  потери при проекции не выполнен. Это не вывод о правильности знака.
+  При замене только коэффициента привязки его предельной положительной
+  проекцией нет ни одной полностью верной восьмёрки из 4 023.
+- В отдельной проверке FP64 на тех же 810 начальных строках held
+  вычислили оба контраста напрямую через попарные разности. Диапазон
+  отношения норм после RMSNorm 0.000082766–0.001173100. Отношение
+  согласования 0.945092–1.238250. Решения по обоим критериям совпали.
+  В первом блоке у CE с добавкой, seed 17, RMS расхождения вектора
+  составил 38.76% его RMS нормы. Точный размер слабых вкладов на
+  этом слое трактовать с осторожностью.
+- Researcher проверил локальные статьи, Code Researcher — ссылки на
+  реализации и порядок операций. Ревьюер независимо пересчитал 24
+  сводки, проверил 32 184 ориентации по исходным фактам и повторил
+  прямые проходы через блоки на 18 первых окнах held в обеих точностях.
+  На повторном ревью он воспроизвёл диапазоны FP64 на всех 810 первых
+  окнах held и подтвердил, что новый тест обнаруживает три подмены.
+- До реализации девять тестов упали на отсутствии модулей. Ревьюер
+  показал, что отключение прохода FP64 не выявлялось этими тестами.
+  Добавлен обязательный успешный пример с реальным RMSNorm и копией
+  весов. В изолированной копии обнаружены 27/27 подмен, включая
+  отключение FP64, замену копии на оригинал и перестановку строк весов.
+  Для каждой проверены diff, компиляция, падение целевого теста при
+  лимите 100 секунд и побайтовое восстановление. До и после 10/10.
+  Сбор без каждого из пяти новых обязательных тестов отклонён с кодом 4.
+  Полный запуск 240/240, в JUnit нет пропусков, ошибок и падений.
+  Проверка 34 файлов исследовательского набора и 13 математических
+  тестов прошла.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_binding_signal.py tests/test_audit_signal.py
+python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-tests
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.audit_signal --workers 3 --output train_products/signal-check
+python -B docs/gptr-diffusion/tools/verify.py
+python -B docs/gptr-diffusion/tools/math_oracle.py
+```
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1326,6 +1381,17 @@ python -B -m tools.audit_factors --workers 3 --output train_products/factors-che
 | S06 · common random numbers | [Amin, Yin и Khanna, 2609.33947v1, с. 25](../../../sdlc/.arxiv/pdf/2609.33947v1.pdf#page=25) | Текст и аннотация PDF с. 10, обратный поиск по shasanamin/more-effective-dlms | Ограничения группировки по seed | [Кандидат](https://github.com/shasanamin/more-effective-dlms), SHA, функция и лицензия локально не подтверждены | test_onset_replays_every_transition_and_uses_original_slot |
 | S06 · three-way interaction AND factorial | [Huang и соавт., 2612.20394v1, приложение E, с. 24](../../../sdlc/.arxiv/pdf/2612.20394v1.pdf#page=24) | Текст и аннотации с. 1, поиск по sugarblock233/SHORE | Конечные разности по двум и трём факторам | [Кандидат](https://github.com/sugarblock233/SHORE), SHA, функция и лицензия локально не подтверждены | test_all_eight_contrasts_reconstruct_an_asymmetric_cube |
 | S06 · Walsh AND interaction | [Wu и соавт., 2612.37294v1, с. 15–16](../../../sdlc/.arxiv/pdf/2612.37294v1.pdf#page=15) | PDF и поиск по ID | Ортогональные контрасты и различие между отступами и победителями | В локальной библиотеке не найден связанный Git | test_switch_requires_the_correct_sign_in_both_orders_and_the_full_winner |
+
+Для [ADR-0019](../adr/0019-binding-signal.md) повторно проверили
+локальные PDF и реестр по двум строкам выше, hidden state difference
+и component-wise logit lens. У [Xu и Li](../../../sdlc/.arxiv/pdf/2612.32943v2.pdf#page=4)
+ссылка на код в тексте и аннотации первой страницы, статус кандидата
+без ревизии. У [Kong, Lee и Jo](../../../sdlc/.arxiv/pdf/2601.14758v5.pdf#page=5)
+связанная реализация в локальной библиотеке не найдена.
+В 23 привязках статей к функциям готового разложения нет.
+Проверили порядок операций в `modeling_gptr.py` в базе `b01cb95` и
+`ef6c274`. Точки съёма и знаки сверили с `diffusion/binding_readout.py`
+и `tools/audit_factors.py`. Реализация и тесты собственные.
 
 Для [ADR-0018](../adr/0018-binding-factors.md) повторно проверены
 проекты S06, полнотекстовый поиск по библиотеке и связь статьи

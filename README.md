@@ -493,6 +493,43 @@ six checkpoints and an unused output directory.
 python -m tools.audit_factors --workers 3 --output train_products/factors-check
 ```
 
+## Does the output projection lose the binding signal?
+
+We replayed the eight prompts above and recorded the vector at the first
+answer position. The **binding contrast** measures how the effect of
+changing the question changes when the two keys exchange their letters.
+The **position contrast** measures the effect of putting the alphabetically
+earlier letter first. Each comparison averages over the other conditions.
+
+| Frozen models | Binding length relative to position after block 2 | After RMSNorm | Relative alignment after RMSNorm |
+|---|---:|---:|---:|
+| CE | 0.0247%–0.0658% | 0.0243%–0.0895% | 0.945–1.238 |
+| CE + choice penalty | 0.0088%–0.1253% | 0.0083%–0.1173% | 0.982–1.167 |
+
+Ranges cover three seeds per objective, with 135 matched initial held
+cases per seed. Length is the root mean square of the vector norms.
+Alignment compares the weighted RMS cosines with the difference of the
+two letter weight vectors. A ratio near one means comparable alignment
+in magnitude. The sign still matters. Of the 810 binding coefficients,
+409 favored the correct relation beyond the numerical tolerance, 281
+opposed it and 120 were within tolerance.
+
+The binding contrast was already small at the second block. Even giving
+it the best possible direction separately in each case, with its length
+and the seven other logit coefficients fixed, would solve zero of the
+4,023 eight-prompt cases. A different output layer could change several
+coefficients at once. This bound applies only to the isolated change.
+
+[ADR-0019](docs/adr/0019-binding-signal.md) includes the derivation and
+a Python check of the [summary](docs/experiments/binding-signal-v1/report.json)
+and [per-case measurements](docs/experiments/binding-signal-v1/trials.jsonl)
+without weights. To repeat the forward passes on CPU, use the six
+checkpoints above and a fresh output directory.
+
+```powershell
+python -m tools.audit_signal --workers 3 --output train_products/signal-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -525,13 +562,13 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | von Rütte et al., *Scaling Behavior of Discrete Diffusion Language Models* [2512.10858v3](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We adapted Eq. 5 with `p(λ) = 1` for [GIDD training](diffusion/uniform.py) and [tested the weighting](tests/test_uniform.py) when a replacement matches the original token. | [gidd-easydel · `compute_loss`](https://github.com/dvruette/gidd-easydel/blob/6525e88f9be3b1af5bc1ead83cecfcf7d282de1e/gidd_easydel/diffusion_trainer/_fn.py#L52) |
 | Sahoo et al., *Simple and Effective Masked Diffusion Language Models* [2406.07524v2](docs/gptr-diffusion/MATH.md#m2-что-предсказывает-сеть) | Our Masked baseline keeps visible tokens fixed and uses [weighted cross-entropy on hidden positions](diffusion/objective.py). | [mdlm · `_loss`](https://github.com/kuleshov-group/mdlm/blob/22cd7e54c2f27c21971297ca6186c26896de8bb8/diffusion.py#L896) |
 | Gourevitch, Janati, et al., *Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation* [2605.22765v1](docs/gptr-diffusion/RECHECK-2026-12-26.md#локальные-основания-и-границы-проверки) | Eq. 11 helped us [test whether the sampler counts the observed token twice](tools/audit_ce_bridge.py) on frozen CE models. | [samsongourevitch/rev_udm](https://github.com/samsongourevitch/rev_udm) |
-| Xu and Li, *A Shared Causal Interface for Variable Binding Across Language Model Architectures* [2612.32943v2](docs/adr/0011-memory-grid.md#основания-r03) | The authors’ grouping and vocabulary choices helped us [test new combinations separately from new values](diffusion/memory_grid.py). | [XrazyMee/shared-causal-binding-interface](https://github.com/XrazyMee/shared-causal-binding-interface) |
+| Xu and Li, *A Shared Causal Interface for Variable Binding Across Language Model Architectures* [2612.32943v2](docs/adr/0011-memory-grid.md#основания-r03) | The authors’ grouping and vocabulary choices helped us [test new combinations separately from new values](diffusion/memory_grid.py). Eq. 1 motivated [matched hidden-state comparisons](docs/adr/0019-binding-signal.md). | [XrazyMee/shared-causal-binding-interface](https://github.com/XrazyMee/shared-causal-binding-interface) |
 | Ackermann et al., *HOLA: Hadamard Higher-Order Attention* [2602.12128v2](docs/adr/0012-binding.md#основания-r03) | The separate copy and retrieval tasks in Appendix B.2–B.4 (p. 16) inspired our [one-fact and two-fact controls](diffusion/binding.py). | No repository link found in the local PDF. |
 | Guo and Yuan, *Label Collapse in Diffusion Language Model In-Context Learning* [2610.16839v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 1 motivated our [paired log-odds diagnostic](tools/audit_binding.py) for models that repeat an answer. | No repository link found in the local PDF. |
 | Kumar, *Discrete Diffusion Language Models Are Training-Free Multi-Label Classifiers* [2608.14649v1](docs/adr/0013-binding-probabilities.md#источники) | Eq. 2 and Algorithm 1 informed the comparison of two label scores at the same position. | [misterpawan/multilabel-classification-dllm-paper](https://github.com/misterpawan/multilabel-classification-dllm-paper) |
 | Karanjai et al., *One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models* [2611.25895v1](docs/adr/0013-binding-probabilities.md#источники) | Appendix J informed the [matched-noise comparisons](diffusion/binding_experiment.py). | No repository link found in the local PDF. |
 | Vicentino, *Autoregressive vs. Masked Diffusion Language Models: A Controlled Comparison* [2603.22075v1](docs/adr/0014-gptr-binding.md#источники) | Table 1 informed our [control for data exposure and updates](diffusion/binding_control.py) when comparing GPT-R and Uniform. | [caiovicentino/arche](https://github.com/caiovicentino/arche) |
-| Kong, Lee and Jo, *Mechanism Shift During Post-training from Autoregressive to Masked Diffusion Language Models* [2601.14758v5](docs/adr/0014-gptr-binding.md#источники) | The component projections and Appendix A.1 helped us [separate first predictions from generation](tools/compare_binding.py) and use each model's output weights. | No repository link found in the local PDF. |
+| Kong, Lee and Jo, *Mechanism Shift During Post-training from Autoregressive to Masked Diffusion Language Models* [2601.14758v5](docs/adr/0014-gptr-binding.md#источники) | The component projections and Appendix A.1 helped us [separate first predictions from generation](tools/compare_binding.py) and interpret [intermediate projections](diffusion/binding_signal.py) as diagnostics. | No repository link found in the local PDF. |
 | Oh et al., *Learning When Diffusion Language Models Should Regenerate* [2611.17320v2](docs/adr/0015-binding-choice.md#основания-r03) | Equations 4 and 5 motivated [adding a logistic ranking term](diffusion/training.py). We compare two letter logits from one prompt. The paper ranks trajectories. | [minhaeoh/DiVR](https://github.com/minhaeoh/DiVR) |
 | Du and Ma, *What Simple Readouts Miss in Continuous Language Diffusion* [2606.08810v3](docs/adr/0015-binding-choice.md#основания-r03) | The margin-loss ablation on p. 95 helped us [test the ranking loss separately from exact generation](tools/compare_choice.py). | [dodoxxb/continuous-language-readouts](https://github.com/dodoxxb/continuous-language-readouts) |
 | Yu et al., *Breaking Diffusion: Parallel Reasoning with Draft Refinement* [2610.26542v1](docs/adr/0016-binding-observation.md#основания-r03) | Appendix C helped us [separate the network prediction from the reverse transition](diffusion/observation.py). | No repository link found in the local PDF. |
