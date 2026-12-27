@@ -120,19 +120,36 @@ def summarize(parts):
                 by_draw={str(d): t["counts"]["four"] for d, t in zip(DECODE_SEEDS, parts, strict=True)})
 
 
+def pair_verdict(control, supervised):
+    primary = magnitude = True
+    for split, size in SIZES.items():
+        old, new = control[split]["counts"], supervised[split]["counts"]
+        if any(c["four_n"] != size or c["single_n"] != 180 for c in (old, new)):
+            raise ValueError("Different evaluation budget")
+        primary &= new["four"] > old["four"] and new["single"] >= old["single"]
+        magnitude &= new["four"] * 10 >= size
+    return dict(primary=primary, magnitude=primary and magnitude)
+
+
 def verdict(runs):
     mapped = {(r["method"], r["seed"]): r["summary"] for r in runs}
     if len(mapped) != len(runs) or set(mapped) != {(m, s) for m in METHODS for s in SEEDS}:
         raise ValueError("Missing or repeated model")
-    primary = magnitude = True
-    for seed in SEEDS:
-        for split, size in SIZES.items():
-            old, new = [mapped[m, seed][split]["counts"] for m in METHODS]
-            if any(c["four_n"] != size or c["single_n"] != 180 for c in (old, new)):
-                raise ValueError("Different evaluation budget")
-            primary &= new["four"] > old["four"] and new["single"] >= old["single"]
-            magnitude &= new["four"] * 10 >= size
-    return dict(primary=primary, magnitude=primary and magnitude)
+    checks = [pair_verdict(*(mapped[m, s] for m in METHODS)) for s in SEEDS]
+    return {k: all(c[k] for c in checks) for k in ("primary", "magnitude")}
+
+
+def measure(model, allowed, evaluation, method, seed):
+    """Run the same visible and hidden trials for the original and crossed designs."""
+    summary, records = {}, []
+    for name, (rows, group) in evaluation.items():
+        parts = []
+        for draw in DECODE_SEEDS:
+            trace, part = audit_trial(model, allowed, rows, group, draw)
+            records.append(dict(method=method, seed=seed, split=name, **trace))
+            parts.append(part)
+        summary[name] = summarize(parts)
+    return summary, records
 
 
 def compare(seed, train_missing=False):
@@ -149,15 +166,11 @@ def compare(seed, train_missing=False):
         print(seed, method, info["weights_sha256"], flush=True)
         if train_missing:
             continue
-        summary = {}
-        for name, (rows, group) in evaluation.items():
-            parts = []
-            for draw in DECODE_SEEDS:
-                trace, part = audit_trial(model, allowed, rows, group, draw)
-                check_trace(previous[seed, name, draw], trace, weight)
-                trials.append(dict(method=method, seed=seed, split=name, **trace))
-                parts.append(part)
-            summary[name] = summarize(parts)
+        summary, records = measure(model, allowed, evaluation, method, seed)
+        for trace in records:
+            check_trace(previous[seed, trace["split"], trace["decode_seed"]], trace, weight)
+        trials.extend(records)
+        for name in summary:
             if weight == 0 and summary[name]["counts"] != archived[seed]["summary"][name]["counts"]:
                 raise ValueError("Baseline grading differs from ADR-0014")
         if weight_digest(model) != info["weights_sha256"]:

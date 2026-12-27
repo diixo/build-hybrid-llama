@@ -4,6 +4,11 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_cross_routing.py::test_compare_preserves_cell_identity_through_the_trace",
+    "tests/test_cross_routing.py::test_orthogonal_components_for_pure_and_mixed_tables",
+    "tests/test_cross_routing.py::test_new_cells_are_paired_by_both_seeds_and_checked_individually",
+    "tests/test_cross_routing.py::test_cross_matches_row_column_and_the_full_diagonal",
+    "tests/test_cross_routing.py::test_pinned_routing_archive_and_corruption_guard",
     "tests/test_binding_cross.py::test_crossed_inputs_replay_the_column_and_keep_the_row",
     "tests/test_binding_cross.py::test_crossed_checkpoint_rejects_wrong_noise_even_with_correct_metadata",
     "tests/test_binding_cross.py::test_noise_override_is_limited_to_the_varied_ce_design",
