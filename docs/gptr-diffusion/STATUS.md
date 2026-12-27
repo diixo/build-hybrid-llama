@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md), [траектории](../adr/0025-binding-trajectory.md), [Muon](../adr/0026-binding-muon.md), [996 шагов](../adr/0027-binding-duration.md), [выбор последнего токена](../adr/0028-binding-decoding.md), [первый вызов](../adr/0029-binding-paths.md), [семейства](../adr/0030-binding-families.md), [старые критерии](../adr/0031-binding-revisit.md), [повторное сокрытие](../adr/0032-remasking.md) | Проверить средний градиент Masked. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md), [траектории](../adr/0025-binding-trajectory.md), [Muon](../adr/0026-binding-muon.md), [996 шагов](../adr/0027-binding-duration.md), [выбор последнего токена](../adr/0028-binding-decoding.md), [первый вызов](../adr/0029-binding-paths.md), [семейства](../adr/0030-binding-families.md), [старые критерии](../adr/0031-binding-revisit.md), [повторное сокрытие](../adr/0032-remasking.md), [средний градиент Masked](../adr/0034-exact-masking.md) | Сравнить два способа обучения Masked при равном числе вызовов. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1990,6 +1990,30 @@ GIDD-EasyDeL, MDLM и rev_udm. Связи с версиями кода прив�
 сторонний код не переносили.
 
 Для S06 запросы, страницы локальных PDF, ссылки на реализации с доступными SHA и границы проверки записаны в [таблице источников ADR-0004](../adr/0004-diffusion-variants.md#обоснование-и-источники). Sumi и GIDD использованы для Uniform, Diffusion-LM и DDIM для Continuous. Проверки находятся в [test_uniform.py](../../tests/test_uniform.py) и [test_compare_diffusion.py](../../tests/test_compare_diffusion.py).
+
+## S06 · точное усреднение масок на CPU · 27 декабря 2026
+
+[ADR-0034](../adr/0034-exact-masking.md) и
+[результаты по блокам](../experiments/binding-exact-v1/report.json).
+Для шести начальных и 12 обученных состояний Masked проверили по шесть
+блоков. Все 108 сравнений с прежней функцией на двух узлах Гаусса
+прошли. Максимальные расхождения составили 4,15 × 10⁻⁷ для потери
+и 4,24 × 10⁻⁷ для градиента. Для CE использовали ту же двумерную форму входа,
+что и в исходной функции. Допуски сохранили. Для тех же логитов наибольшее
+отклонение токенной потери FP32 от её пересчёта в FP64 составило 1,15%.
+
+- `python -B -m tools.verify_exact --output train_products/exact-s06-audit-v1.json`
+  сверил хеши и 237 275 136 компонент градиента на CPU. Веса и генератор
+  остались прежними. Повторный запуск требует нового файла результата.
+- `python -B -m pytest -q tests/test_binding_exact.py` прошёл 15 тестов.
+  В отдельных процессах тесты обнаружили все девять подмен, включая
+  исключение чистого входа, неверный знаменатель, перестановку масок
+  и прежнюю форму входа CE. На ревью блок 0 снимка 42/17 заменили
+  в памяти копией блока 1. Для опубликованной версии закрепили SHA-256.
+  Тест отклонил подмену и принял исходный файл.
+- Без новых шагов AdamW результат Masked остаётся 0/9 по ADR-0030.
+  Дальше сравнить точное усреднение с четырьмя случайными зашумлениями
+  при одинаковом числе вызовов и 996 обновлениях на CPU.
 
 ## Очередь источников · 27 декабря 2026
 
