@@ -4,6 +4,7 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_compare_choice.py::test_choice_separates_reduced_bias_from_switching",
     "tests/test_binding_choice.py::test_choice_penalty_has_the_exact_value_and_gradient",
     "tests/test_binding_choice.py::test_choice_update_matches_manual_ce_on_mixed_microbatches",
     "tests/test_binding_readout.py::test_readout_reconstructs_the_change_of_rms_scale",
