@@ -77,7 +77,7 @@ def choice_ids(tokenizer, blocks):
 def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=0.)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=setup.get("learning_rate", .001), weight_decay=0.)
     # GPT-R predicts at the previous position. Its last input is the clean letter.
     ar = loss == "gptr"
     source = blocks[0].batch.tokens
@@ -117,7 +117,9 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
-        choice_weight=0, route_weight=0, noise_seed=None):
+        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001):
+    if learning_rate != .001 and (learning_rate != .0003 or not route_weight):
+        raise ValueError("The smaller AdamW step is only for supervised routing")
     # The original runs used the initialization seed for both independent generators.
     if noise_seed is not None and (arm != "varied" or loss != "ce" or choice_weight
                                    or type(noise_seed) is not int or not 0 <= noise_seed < 2**63):
@@ -151,6 +153,9 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     if corruption != seed:
         setup["noise_seed"] = corruption
         stem += f"-noise-{corruption}"
+    if learning_rate != .001:
+        setup["learning_rate"] = learning_rate
+        stem += "-lr3e-4"
     path = Path(directory) / (stem + ".pt")
     initial = weight_digest(model)
     if train_missing and not path.exists():

@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_routing_step.py::test_both_learning_rates_reach_the_right_model_and_records",
+    "tests/test_routing_step.py::test_actual_adamw_step_and_checkpoint_identity",
+    "tests/test_routing_step.py::test_step_check_needs_all_three_pairs_and_both_splits",
     "tests/test_cross_routing.py::test_compare_preserves_cell_identity_through_the_trace",
     "tests/test_cross_routing.py::test_orthogonal_components_for_pure_and_mixed_tables",
     "tests/test_cross_routing.py::test_new_cells_are_paired_by_both_seeds_and_checked_individually",
