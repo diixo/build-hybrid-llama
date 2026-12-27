@@ -51,6 +51,8 @@ def compare(cell):
     train, evaluation = comparison_data(tok)
     model, info = fit(tok, train["varied"], "varied", seed=seed, noise_seed=noise, loss="ce",
                       directory=DIRECTORY, route_weight=1, muon=True, train_missing=True)
+    if info["checkpoint"] != old["checkpoint"].removesuffix(".pt")+"-muon-v1.pt":
+        raise ValueError("Expected named hybrid checkpoint")
     check_training(info, old, old, False)
     summary, records = measure(model, support(tok), evaluation, method, seed)
     check_replay(None, records, models[method, seed], traces[method, seed], False)

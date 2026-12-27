@@ -107,3 +107,34 @@ def test_optimizers_are_paired_with_ce_and_adam_and_honor_single_losses():
     for bad in (rows[:-1], rows + rows[:1], rows[1:] + rows[-1:]):
         with pytest.raises(ValueError):
             analyze(bad)
+
+
+def test_comparison_rejects_a_mislabeled_adam_model_and_changed_inputs(monkeypatch):
+    from tools import compare_muon as tool
+    old = tool.archive()[(23, 42)][0]
+    _, traces = tool.reference()
+    info = {k: v for k, v in old.items() if k.endswith("sha256") or k == "checkpoint"}
+    info["weights_sha256"] = "new"
+
+    def load(tok, blocks, arm, **opts):
+        assert arm == "varied" and opts["seed"] == 23 and opts["noise_seed"] == 42
+        assert opts["muon"] is True and opts["loss"] == "ce" and opts["route_weight"] == 1
+        assert opts["directory"] == tool.DIRECTORY and opts["train_missing"]
+        return "new", info
+
+    def measure(model, allowed, evaluation, method, seed):
+        assert (model, method, seed) == ("new", "ce_route", 23)
+        return old["summary"], traces[method, seed]
+
+    monkeypatch.setattr(tool, "fit", load)
+    monkeypatch.setattr(tool, "measure", measure)
+    monkeypatch.setattr(tool, "weight_digest", str)
+    with pytest.raises(ValueError, match="hybrid"):
+        tool.compare((23, 42))
+    info["checkpoint"] = "varied-ce-route-23-noise-42-muon-v1.pt"
+    row, samples = tool.compare((23, 42))
+    assert row["weights_sha256"] == "new" and row["noise_seed"] == 42
+    assert samples == [dict(t, noise_seed=42) for t in traces["ce_route", 23]]
+    info["inputs_sha256"] = "wrong"
+    with pytest.raises(ValueError, match="inputs_sha256"):
+        tool.compare((23, 42))

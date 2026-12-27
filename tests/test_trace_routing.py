@@ -38,6 +38,13 @@ def test_route_ce_excludes_singles_and_respects_field_and_vocabulary():
     targets = torch.tensor([[1, 0], [0, 1], [0, 1]])
     letter, eos, route = losses(logits, scores, allowed, labels, targets)
     assert [letter, eos, route] == pytest.approx([log(4/3), log(2), log(4/3)])
+    # Different errors on the two questions must both contribute.
+    targets[2, 0] = 1
+    scores[2] = torch.tensor([log(3), 0.])
+    logits[2, 1, 1] = log(3)
+    both = (log(4/3) + log(4))/2
+    assert losses(logits, scores, allowed, labels, targets) == pytest.approx(
+        [both, (log(2)+log(4/3))/2, both])
 
 
 def test_copy_uses_the_same_position_in_both_questions_and_requires_eos():
@@ -118,3 +125,35 @@ def test_live_probe_replays_native_windows_without_touching_training_rng():
     assert len(records[0]["sample"]) == len(records[0]["first"]) == 108
     assert all(isinstance(x, int) for x in records[0]["first"])
     assert min(metrics[k] for k in ("letter_ce", "eos_ce", "field_ce")) > 0
+
+
+def test_monitor_measures_selected_qk_gradient_and_real_step_over_six_updates(monkeypatch):
+    from tools import trace_routing as tool
+    from diffusion.real import _build
+    from diffusion.sft import noomo_tokenizer, support
+
+    tok = noomo_tokenizer()
+    model = _build("uniform_diffusion", tok, support(tok), 17).train()
+    w = model.transformer.h[1].attn.c_attn.weight
+    monitor = tool.Monitor("common", None, [{"noise": "fixed"}])
+
+    def probe(m, common, allowed, noise):
+        assert m is model and not m.training and common == "common" and noise == ["fixed"]
+        return {"four": 3}, {}, []
+
+    monkeypatch.setattr(tool, "probe", probe)
+    with torch.no_grad():
+        w.zero_()
+        monitor(0, model, None)
+        for step in range(1, 7):
+            w.grad = torch.full_like(w, 100.)
+            for row, gradient, change in [(0, step, -2*step), (64, 4*step, 3)]:
+                w.grad[row:row+32].zero_()
+                w.grad[row, 0] = gradient
+                w[row, 0] += change
+            w[32, 0] += 50
+            w[128, 1] += 20
+            monitor(step, model, 50+step)
+    assert model.training and monitor.points == [dict(step=6, four=3)]
+    assert monitor.cycles == [dict(step=6, peak=56, grad=53.5, grad_q=3.5, grad_k=14.,
+                                   delta_q=7., delta_k=3.)]
