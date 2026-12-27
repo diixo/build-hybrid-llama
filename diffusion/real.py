@@ -52,7 +52,7 @@ def content_ce(model, groups, allowed):
     return total / count
 
 
-def _greedy(model, prefix, valid, allowed, width):
+def _greedy(model, prefix, valid, allowed, width, *, fixed_width=False):
     eos = model.config.eos_token_id
     tokens = prefix
     done = torch.zeros(len(prefix), dtype=torch.bool)
@@ -62,7 +62,7 @@ def _greedy(model, prefix, valid, allowed, width):
         tokens = torch.cat((tokens, word[:, None]), dim=1)
         valid = torch.cat((valid, (~done)[:, None]), dim=1)
         done |= word.eq(eos)
-        if done.all():
+        if not fixed_width and done.all():
             break
     return tokens[:, prefix.size(1):]
 
