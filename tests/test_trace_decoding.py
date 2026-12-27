@@ -79,6 +79,17 @@ def test_trace_keeps_native_schedule_and_scores_targets_only_after_forward():
         assert all(len(p[k]) == 6 for p in record for k in ("mode", "sample", "post_p"))
     assert actual["1"][0]["clean"] == actual["1"][0]["mode"]
     assert actual["1"][0]["raw_p"] == actual["8"][0]["raw_p"]
+    last = actual["8"][-1]
+    observed = torch.tensor(actual["8"][-2]["sample"])
+    p = torch.tensor([0., .1, 1., -1.])
+    p[0] = -torch.inf
+    posterior = p.softmax(0).expand(6, 2, 4).clone()
+    posterior *= 1+21*torch.nn.functional.one_hot(observed, num_classes=4)
+    posterior /= posterior.sum(-1, keepdim=True)
+    assert last["mode"] == posterior.argmax(-1).tolist() and last["mode"] != last["clean"]
+    expected = posterior.gather(-1, target.unsqueeze(-1)).squeeze(-1)
+    torch.testing.assert_close(torch.tensor(last["post_p"]), expected)
+    assert last["post_p"] != last["raw_p"]
     native = decode(tok, x, x.bool(), seed=701)
     assert actual["noise"] == native["noise"]
     assert actual["8"][-1]["sample"] == native["sample"]
