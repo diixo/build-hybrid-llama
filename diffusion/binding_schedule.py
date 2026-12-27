@@ -1,5 +1,6 @@
 """CPU binding controls with replayable inputs and optional crossed seeds (ADR-0023)."""
 import argparse
+from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 from itertools import combinations
@@ -120,9 +121,11 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives,
             observer(step + 1, model, norm)
         if midpoint is not None and step + 1 == STEPS:
             # Copy the prefix so serialization cannot include uninitialized future storage.
-            midpoint(dict(setup=dict(setup, steps=STEPS), initial=initial, model=model.state_dict(),
-                          rng=rng.get_state(), weights=weight_digest(model),
-                          train_inputs=inputs[:STEPS].clone(), optimizer=optimizer.state_dict()))
+            # state_dict() alone shares storage with later updates.
+            midpoint(dict(setup=dict(setup, steps=STEPS), initial=initial,
+                          model=deepcopy(model.state_dict()), rng=rng.get_state(),
+                          weights=weight_digest(model), train_inputs=inputs[:STEPS].clone(),
+                          optimizer=deepcopy(optimizer.state_dict())))
     path.parent.mkdir(parents=True, exist_ok=True)
     state = dict(setup=setup, initial=initial, model=model.state_dict(), rng=rng.get_state(),
                  weights=weight_digest(model), train_inputs=inputs)
@@ -151,7 +154,8 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
         raise ValueError("Routing weight must be zero or one, enabled only for plain varied CE")
     if choice_weight not in (0, 1) or (choice_weight and (arm != "varied" or loss != "ce")):
         raise ValueError("Choice weight must be zero or one, enabled only for varied CE")
-    if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= (2*STEPS if midpoint is not None else STEPS):
+    budget = 2*STEPS if midpoint is not None else STEPS
+    if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= budget:
         raise ValueError("Invalid schedule")
     allowed = support(tokenizer)
     ar = loss == "gptr"

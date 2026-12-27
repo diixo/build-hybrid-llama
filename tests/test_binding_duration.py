@@ -25,14 +25,11 @@ def test_continuation_matches_short_control_and_exact_adam_resume(tmp_path, monk
     monkeypatch.setattr(schedule, "STEPS", 6)
     snapshots = []
 
-    def capture(state):
-        f = BytesIO()
-        torch.save(state, f)
-        snapshots.append(f.getvalue())
+    capture = snapshots.append
 
     _, end = schedule.fit(tok, blocks, "varied", steps=12, **opts, midpoint=capture)
     assert len(snapshots) == 1 and end["checkpoint"] != reference["checkpoint"]
-    mid = torch.load(BytesIO(snapshots[0]), map_location="cpu", weights_only=True)
+    mid = snapshots[0]
     assert mid["weights"] == reference["weights_sha256"] and mid["setup"]["steps"] == 6
     assert {v["step"].item() for v in mid["optimizer"]["state"].values()} == {6}
     f = BytesIO()
