@@ -33,6 +33,8 @@ reliable fact selection or a quality or speed advantage over GPT-R.
 
 [Survey notes and verified code](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md)
 link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
+The [repository review guide](docs/gptr-diffusion/REPOSITORY-REVIEW.md)
+explains the local queue, rate limits, offline cache and stop command.
 
 ## Compare on CPU
 
