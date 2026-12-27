@@ -4,6 +4,11 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_attention.py::test_qbp_times_position_produces_pure_binding_and_partial_head_cancellation",
+    "tests/test_binding_attention.py::test_route_requires_two_questions_and_one_fixed_head",
+    "tests/test_binding_attention.py::test_rms_ordered_ratios_and_zero_denominators",
+    "tests/test_audit_attention.py::test_two_heads_reconstruct_sdpa_rope_and_both_window_positions",
+    "tests/test_audit_attention.py::test_precision_replays_only_initial_held_records",
     "tests/test_audit_signal.py::test_replay_checks_the_double_copy_with_real_rmsnorm",
     "tests/test_binding_signal.py::test_contrasts_project_after_example_wise_rms_with_signed_branch_cancellation",
     "tests/test_binding_signal.py::test_bound_changes_only_qb_and_keeps_the_strict_tie",
