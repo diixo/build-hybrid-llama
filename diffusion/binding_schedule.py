@@ -1,4 +1,4 @@
-"""CPU-only controls for ADR-0013 through ADR-0015. Reuse the original training and sampling kernels."""
+"""CPU binding controls with replayable inputs and optional crossed seeds (ADR-0023)."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -117,7 +117,12 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
-        choice_weight=0, route_weight=0):
+        choice_weight=0, route_weight=0, noise_seed=None):
+    # The original runs used the initialization seed for both independent generators.
+    if noise_seed is not None and (arm != "varied" or loss != "ce" or choice_weight
+                                   or type(noise_seed) is not int or not 0 <= noise_seed < 2**63):
+        raise ValueError("Explicit noise seed requires nonnegative integers and varied CE")
+    corruption = seed if noise_seed is None else noise_seed
     if route_weight not in (0, 1) or (route_weight and (choice_weight or arm != "varied" or loss != "ce")):
         raise ValueError("Routing weight must be zero or one, enabled only for plain varied CE")
     if choice_weight not in (0, 1) or (choice_weight and (arm != "varied" or loss != "ce")):
@@ -134,17 +139,22 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     if alternatives is not None:
         setup["choice"] = dict(version=1, weight=choice_weight, ids=[a.tolist() for a in alternatives])
     suffix = "-choice" if choice_weight else ""
-    if route_weight:
+    if route_weight or noise_seed is not None:
         _validate_varied(tokenizer, blocks)
+    if route_weight:
         setup["route"] = dict(version=1, weight=route_weight, head=binding_routing.HEAD,
                               block=binding_routing.BLOCK, keys=binding_routing.KEYS,
                               values=binding_routing.VALUES, query=binding_routing.QUESTION,
                               answer=binding_routing.ANSWER)
         suffix = "-route"
-    path = Path(directory) / f"{arm}-{loss}{suffix}-{seed}.pt"
+    stem = f"{arm}-{loss}{suffix}-{seed}"
+    if corruption != seed:
+        setup["noise_seed"] = corruption
+        stem += f"-noise-{corruption}"
+    path = Path(directory) / (stem + ".pt")
     initial = weight_digest(model)
     if train_missing and not path.exists():
-        _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
+        _train(path, model, blocks, allowed, corruption, steps, loss, setup, alternatives)
     state = torch.load(path, map_location="cpu", weights_only=True)
     if setup != state["setup"] or state["initial"] != initial:
         raise ValueError("Checkpoint schedule or initialization differs")
@@ -157,7 +167,7 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     shape = source[:, :-1].shape if ar else source.shape
     if inputs.shape != (steps, *shape) or inputs.dtype != torch.long:
         raise ValueError("Invalid shape of training inputs")
-    rng = torch.Generator().manual_seed(seed)
+    rng = torch.Generator().manual_seed(corruption)
     for i, actual in enumerate(inputs):
         batch = blocks[i % len(blocks)].batch
         expected = batch.tokens[:, :-1] if ar else corrupt_uniform(*batch, allowed, generator=rng).tokens

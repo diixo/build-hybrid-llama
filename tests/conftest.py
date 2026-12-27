@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_cross.py::test_crossed_inputs_replay_the_column_and_keep_the_row",
+    "tests/test_binding_cross.py::test_crossed_checkpoint_rejects_wrong_noise_even_with_correct_metadata",
+    "tests/test_binding_cross.py::test_noise_override_is_limited_to_the_varied_ce_design",
     "tests/test_compare_routing.py::test_pair_switch_requires_both_questions_and_four_requires_both_orders",
     "tests/test_compare_routing.py::test_hidden_control_rejects_changed_noise_or_dependence_on_question",
     "tests/test_compare_routing.py::test_gate_checks_every_split_and_seed_without_rounding",
