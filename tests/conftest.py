@@ -4,6 +4,11 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_audit_signal.py::test_replay_checks_the_double_copy_with_real_rmsnorm",
+    "tests/test_binding_signal.py::test_contrasts_project_after_example_wise_rms_with_signed_branch_cancellation",
+    "tests/test_binding_signal.py::test_bound_changes_only_qb_and_keeps_the_strict_tie",
+    "tests/test_binding_signal.py::test_weighted_alignment_uses_each_pairs_width_and_cancels_within_windows",
+    "tests/test_audit_signal.py::test_hooks_keep_original_slot_and_reject_invisible_leaks_even_with_equal_logits",
     "tests/test_binding_factors.py::test_all_eight_contrasts_reconstruct_an_asymmetric_cube",
     "tests/test_binding_factors.py::test_switch_requires_the_correct_sign_in_both_orders_and_the_full_winner",
     "tests/test_audit_factors.py::test_origins_deduplicate_both_ids_and_recover_the_archived_orientation",
