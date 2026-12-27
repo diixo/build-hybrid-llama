@@ -77,7 +77,11 @@ def choice_ids(tokenizer, blocks):
 def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives, observer=None):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=setup.get("learning_rate", .001), weight_decay=0.)
+    if "muon" in setup:
+        from .binding_muon import Hybrid
+        optimizer = Hybrid(model)
+    else:
+        optimizer = torch.optim.AdamW(model.parameters(), lr=setup.get("learning_rate", .001), weight_decay=0.)
     # GPT-R predicts at the previous position. Its last input is the clean letter.
     ar = loss == "gptr"
     source = blocks[0].batch.tokens
@@ -121,7 +125,9 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives,
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
-        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001, observer=None):
+        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001, observer=None, muon=False):
+    if muon and (not route_weight or learning_rate != .001):
+        raise ValueError("Muon requires supervised routing and the fixed base learning rate")
     if learning_rate != .001 and (learning_rate != .0003 or not route_weight):
         raise ValueError("The smaller AdamW step is only for supervised routing")
     # The original runs used the initialization seed for both independent generators.
@@ -160,6 +166,9 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     if learning_rate != .001:
         setup["learning_rate"] = learning_rate
         stem += "-lr3e-4"
+    if muon:
+        setup["muon"] = dict(version=1, split_qkv=True, ns_steps=5, momentum=.95, scale=.2)
+        stem += "-muon-v1"
     path = Path(directory) / (stem + ".pt")
     initial = weight_digest(model)
     if observer is not None and (not train_missing or path.exists() or not route_weight):

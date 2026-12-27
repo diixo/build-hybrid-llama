@@ -28,7 +28,7 @@ SOURCE_SHA256 = "cc1024464aff8ee1aa38d7b3d1fc351d7c349665daafa356bd70f8e8c1955b5
 FIELDS = ("decode_seed", "noise", "first", "sample", "attention")
 
 
-def archive():
+def archive(method="ce_route"):
     raw = (SOURCE/"report.json").read_bytes().replace(b"\r\n", b"\n")
     trials = (SOURCE/"trials.jsonl").read_bytes()
     if sha256(raw).hexdigest() != SOURCE_SHA256:
@@ -37,9 +37,9 @@ def archive():
     if (sha256(trials).hexdigest() != data["trials_sha256"]
             or any(data[k] != v for k, v in design().items())):
         raise ValueError("Unexpected trials or design")
-    runs = {(r["seed"], r["noise_seed"]): (r, []) for r in data["runs"] if r["method"] == "ce_route"}
+    runs = {(r["seed"], r["noise_seed"]): (r, []) for r in data["runs"] if r["method"] == method}
     for r in map(json.loads, trials.splitlines()):
-        if r["method"] == "ce_route" and r["split"] == "common":
+        if r["method"] == method and r["split"] == "common":
             runs[r["seed"], r["noise_seed"]][1].append({k: r[k] for k in FIELDS})
     return runs
 
