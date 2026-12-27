@@ -74,7 +74,7 @@ def choice_ids(tokenizer, blocks):
     return result
 
 
-def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives):
+def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives, observer=None):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=setup.get("learning_rate", .001), weight_decay=0.)
@@ -84,6 +84,8 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
     shape = source[:, :-1].shape if ar else source.shape
     inputs = torch.empty((steps, *shape), dtype=torch.long)
     model.train()
+    if observer is not None:
+        observer(0, model, None)
     for step in range(steps):
         group = blocks[step % len(blocks)]
         seen = 0
@@ -108,8 +110,10 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
             backward_window(model, [group], allowed, rng, MICROBATCH_SIZE, **options)
         if seen != len(group.ids):
             raise ValueError("Incomplete training step")
-        torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True)
         optimizer.step()
+        if observer is not None:
+            observer(step + 1, model, norm)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:
         torch.save(dict(setup=setup, initial=initial, model=model.state_dict(), rng=rng.get_state(),
@@ -117,7 +121,7 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives)
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
-        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001):
+        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001, observer=None):
     if learning_rate != .001 and (learning_rate != .0003 or not route_weight):
         raise ValueError("The smaller AdamW step is only for supervised routing")
     # The original runs used the initialization seed for both independent generators.
@@ -158,8 +162,10 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
         stem += "-lr3e-4"
     path = Path(directory) / (stem + ".pt")
     initial = weight_digest(model)
+    if observer is not None and (not train_missing or path.exists() or not route_weight):
+        raise ValueError("Observation requires fresh supervised training")
     if train_missing and not path.exists():
-        _train(path, model, blocks, allowed, corruption, steps, loss, setup, alternatives)
+        _train(path, model, blocks, allowed, corruption, steps, loss, setup, alternatives, observer)
     state = torch.load(path, map_location="cpu", weights_only=True)
     if setup != state["setup"] or state["initial"] != initial:
         raise ValueError("Checkpoint schedule or initialization differs")

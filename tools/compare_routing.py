@@ -28,7 +28,7 @@ MARGIN = 2e-5
 
 
 @torch.no_grad()
-def letter_weights(model, allowed, prefix, valid, trace):
+def letter_weights(model, allowed, prefix, valid, trace, *, observe=None):
     """Replay the first call with the original triplet shape and no target tokens."""
     window = torch.tensor(trace["noise"], dtype=torch.long)
     slots = len(FAMILIES)
@@ -47,6 +47,8 @@ def letter_weights(model, allowed, prefix, valid, trace):
             raise ValueError("First prediction changed under observation")
         attention = scores.double().masked_fill(~mask, -torch.inf).softmax(-1)
         weights.extend(attention[:, VALUES].tolist())
+        if observe is not None:
+            observe(part, logits, scores[:, VALUES])
     return weights
 
 
