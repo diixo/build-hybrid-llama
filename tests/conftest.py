@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_audit_observation.py::test_natural_hit_uses_the_conflicting_row_and_only_changes_the_first_token",
+    "tests/test_observation.py::test_observation_effect_distinguishes_copy_key_bias_and_ties",
+    "tests/test_observation.py::test_kernel_bonus_matches_the_reverse_rule_for_every_call",
     "tests/test_compare_choice.py::test_choice_separates_reduced_bias_from_switching",
     "tests/test_binding_choice.py::test_choice_penalty_has_the_exact_value_and_gradient",
     "tests/test_binding_choice.py::test_choice_update_matches_manual_ce_on_mixed_microbatches",
