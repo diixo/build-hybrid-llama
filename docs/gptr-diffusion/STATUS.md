@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md) | Проверить влияние наблюдаемой буквы и EOS. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md) | Проверить, как выбирается первая буква из фактов. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1121,6 +1121,65 @@ python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-t
 python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
 ```
 
+## S06 · почему обе реплики получают одну букву
+
+На чистой ветке `f9b3a68` зафиксировали [протокол](../adr/0016-binding-observation.md)
+в `09dc68b`. [Реализация](../../tools/audit_observation.py) и тесты в
+`7457ff6`. Использовали сохранённые веса ADR-0015, без обучения и
+изменения генерации. Windows, Python 3.10.8, PyTorch 2.8.0+cu126,
+tokenizers 0.22.2. CPU FP32, три процесса по одному потоку.
+
+На held при подстановке двух букв по очереди на каждом seed сеть
+следовала букве в обоих конфликтах 540/540 раз со случайным вторым
+ID и 108/108 раз с EOS. В таблице средние модули полуразностей в натах
+для случайной второй позиции. Последние столбцы относятся к обычной
+генерации и одному измерению с возвратом исходного шума. Считаем
+исправления только по конфликтующему вопросу при первом общем окне
+с буквой из памяти.
+
+| Цель | Seed | Буква | Ключ | Общие окна из 540 | Исправлен один прогноз |
+|---|---:|---:|---:|---:|---:|
+| CE | 17 | 6.9114 | 0.0123 | 407 | 65 |
+| CE | 23 | 6.2335 | 0.0400 | 402 | 50 |
+| CE | 42 | 7.3842 | 0.0188 | 370 | 76 |
+| CE + choice | 17 | 6.1351 | 0.0151 | 389 | 54 |
+| CE + choice | 23 | 6.7802 | 0.0209 | 360 | 82 |
+| CE + choice | 42 | 7.1850 | 0.0199 | 349 | 63 |
+
+Дополнительный расчёт для обоих вопросов в ADR дал 1/1179 верных пар
+после возврата шума для CE и 4/1098 с добавкой. Выбор общей буквы
+почти всегда просто менялся на другую общую букву в случаях исправления.
+Следующая проверка касается **первого появления** буквы. В этих
+измерениях уже наблюдаем состояние после её появления.
+
+- [Сводка](../experiments/binding-observation-v1/report.json) и
+  [окна](../experiments/binding-observation-v1/trials.jsonl) охватывают
+  60 запусков и 4 320 пар вопросов. Воспроизведены 10 800 строк с учётом
+  одиночных фактов. Веса после проверки и все конечные ID совпали.
+- Исследователи сверили локальные публикации и доступные источники кода.
+  Ревьюер отдельно пересчитал 16 сводок, проверил знаменатели и отметил
+  случаи уменьшения ошибочного отступа при показе буквы. Независимый
+  повтор на шести моделях подтвердил расчёт по обоим вопросам для всех
+  2 277 отобранных пар held.
+- Все 18 мутаций в изолированных копиях после проверки diff и компиляции
+  обнаружены целевыми тестами с таймаутом 100 секунд на запуск.
+  Проверены порядок букв, EOS, знак и величина контрастов, нулевой отступ,
+  ядро, отбор окна, соседний шаг, выбор вопроса, позиция логитов,
+  подстановка, совпадение с архивом, состав групп и агрегация.
+  Код восстановлен побайтово. До и после подмен прошли 8/8 тестов.
+- Первый полный запуск выявил пропущенный импорт math в тесте. После
+  исправления повторная проверка сбора отклонила исключение каждого из
+  трёх новых обязательных тестов с кодом 4. Полный запуск 212/212,
+  по JUnit ноль пропусков, ошибок и падений. `verify.py` сверил 34 файла
+  и 5 064 записи, `math_oracle.py` прошёл 13/13. GPU отложен.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q tests/test_observation.py tests/test_audit_observation.py
+python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-tests
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.audit_observation --workers 3 --output train_products/observation-check
+```
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1167,6 +1226,19 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml
 | S06 · component-wise logit lens | [Kong, Lee и Jo, 2601.14758v5, с. 4–5](../../../sdlc/.arxiv/pdf/2601.14758v5.pdf#page=4) и [с. 12–13, A.1](../../../sdlc/.arxiv/pdf/2601.14758v5.pdf#page=12) | В PDF и локальном реестре ссылка на код не найдена | Раздельные измерения первого вызова и генерации | Реализация авторов не проверена | Разложение с собственными выходными весами, test_readout_reconstructs_the_change_of_rms_scale |
 | S06 · pairwise logistic | [Oh и соавт., 2611.17320v2, с. 4–5, (4)–(5)](../../../sdlc/.arxiv/pdf/2611.17320v2.pdf#page=4), [с. 15–16, табл. 7](../../../sdlc/.arxiv/pdf/2611.17320v2.pdf#page=15) | PDF с. 2, текст и аннотация, обратный поиск по minhaeoh/DiVR | Логистическое ранжирование совместно с классификацией | [Кандидат](https://github.com/minhaeoh/DiVR), SHA, функция и лицензия локально не подтверждены | Градиент и знак, test_choice_penalty_has_the_exact_value_and_gradient |
 | S06 · margin loss AND (token OR logit) | [Du и Ma, 2606.08810v3, с. 95](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=95), [с. 72](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=72) и [с. 100–101](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=100) | PDF с. 3, аннотации проекта и releases, обратный поиск по dodoxxb/continuous-language-readouts | Раздельный контроль отступа и восстановления | [Кандидат](https://github.com/dodoxxb/continuous-language-readouts), SHA, функция и лицензия локально не подтверждены | Отделить уменьшение смещения от точного выбора, test_choice_separates_reduced_bias_from_switching |
+| S06 · observed token AND uniform | [Yu и соавт., 2610.26542v1, с. 4–5](../../../sdlc/.arxiv/pdf/2610.26542v1.pdf#page=4), [с. 13–15](../../../sdlc/.arxiv/pdf/2610.26542v1.pdf#page=13) | Проверены PDF и поиск по ID в локальном реестре | Вклад наблюдения в обратный переход | Связанного репозитория в библиотеке не найдено | test_kernel_bonus_matches_the_reverse_rule_for_every_call |
+| S06 · observed token AND uniform | [Utpala и соавт., 2610.30066v1, с. 5](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=5), [с. 10, рис. 6b](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=10) | Аннотация PDF с. 1 и обратный поиск по SaitejaUtpala/looped_udlm | Сохранение и исправление видимого токена | [Кандидат](https://github.com/SaitejaUtpala/looped_udlm), SHA, функция и лицензия локально не подтверждены | test_natural_hit_uses_the_conflicting_row_and_only_changes_the_first_token |
+
+Для [ADR-0016](../adr/0016-binding-observation.md) повторно проверены
+проекты S06, локальный полнотекстовый поиск и ссылки из PDF. Уточнены
+связи с [rev_udm](https://github.com/samsongourevitch/rev_udm)
+и [gidd](https://github.com/dvruette/gidd). Эти ссылки указывают на
+кандидатов. Закреплённая реализация GIDD в EasyDeL относится к функции
+потерь. Для обратного перехода проверены
+[reverse_probs в нашей версии f9b3a68](https://github.com/diixo/build-hybrid-llama/blob/f9b3a689c9028106ac8ea4c667abaee258dd147d/diffusion/uniform.py#L102-L134)
+и [тест по формуле Байеса](../../tests/test_uniform.py).
+Взяли формулу фактического перехода без поправки из опыта с исключением
+наблюдаемого ID. Сторонний код не запускали.
 
 Для [ADR-0015](../adr/0015-binding-choice.md) поиск проектов S06 дополнен
 полнотекстовым поиском по локальным PDF. Обе ссылки есть в библиотеке,

@@ -403,6 +403,39 @@ python -m tools.compare_choice --workers 3 --output train_products/choice-check
 The [eight-call replay](docs/adr/0015-binding-choice.md#что-случилось-после-первого-вызова)
 uses the saved checkpoints and the committed traces.
 
+## Does Uniform follow the question once a letter appears?
+
+Suppose the facts are A = G and B = I. We ask about A and B separately.
+If both answer windows already show G, the right first letters are still
+G and I. In [a controlled test](docs/adr/0016-binding-observation.md)
+we put each fact letter in turn into both windows. All six frozen models
+copied that letter for both questions, even before the reverse transition.
+This also happened with EOS in the second position.
+
+In ordinary eight-step generation we looked for the first time both
+questions shared the same two-token window starting with a fact letter.
+We then replaced only that letter with the original noise token and
+read the network once more for both questions.
+
+| Held-out combinations | Shared window | Wrong answer fixed | Both answers now correct |
+|---|---:|---:|---:|
+| CE | 1,179 / 1,620 | 191 / 1,179 | 1 / 1,179 |
+| CE + choice penalty | 1,098 / 1,620 | 199 / 1,098 | 4 / 1,098 |
+
+With CE, 190 of the 191 apparent repairs simply moved the mistake to the
+other question. The original samples kept the wrong letter through the
+last step. We did not continue sampling from the edited windows.
+Finding how the first letter gets chosen remains open.
+
+With the six checkpoints from the previous section, reproduce the
+[recorded trajectories](docs/experiments/binding-observation-v1/trials.jsonl)
+into a fresh directory and compare the [per-seed results](docs/experiments/binding-observation-v1/report.json).
+The audit reads existing weights and fails if any are missing.
+
+```powershell
+python -m tools.audit_observation --workers 3 --output train_products/observation-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -444,8 +477,10 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Kong, Lee and Jo, *Mechanism Shift During Post-training from Autoregressive to Masked Diffusion Language Models* [2601.14758v5](docs/adr/0014-gptr-binding.md#источники) | The component projections and Appendix A.1 helped us [separate first predictions from generation](tools/compare_binding.py) and use each model's output weights. | No repository link found in the local PDF. |
 | Oh et al., *Learning When Diffusion Language Models Should Regenerate* [2611.17320v2](docs/adr/0015-binding-choice.md#основания-r03) | Equations 4 and 5 motivated [adding a logistic ranking term](diffusion/training.py). We compare two letter logits from one prompt. The paper ranks trajectories. | [minhaeoh/DiVR](https://github.com/minhaeoh/DiVR) |
 | Du and Ma, *What Simple Readouts Miss in Continuous Language Diffusion* [2606.08810v3](docs/adr/0015-binding-choice.md#основания-r03) | The margin-loss ablation on p. 95 helped us [test the ranking loss separately from exact generation](tools/compare_choice.py). | [dodoxxb/continuous-language-readouts](https://github.com/dodoxxb/continuous-language-readouts) |
+| Yu et al., *Breaking Diffusion: Parallel Reasoning with Draft Refinement* [2610.26542v1](docs/adr/0016-binding-observation.md#основания-r03) | Appendix C helped us [separate the network prediction from the reverse transition](diffusion/observation.py). | No repository link found in the local PDF. |
+| Utpala et al., *Looped Uniform Diffusion Language Models* [2610.30066v1](docs/adr/0016-binding-observation.md#основания-r03) | Section 3.1 and Figure 6b helped us [measure when a visible token survives and when a mistake is repaired](tools/audit_observation.py). | [SaitejaUtpala/looped_udlm](https://github.com/SaitejaUtpala/looped_udlm) |
 
-Seven papers link to code on page 1. The two function links use revisions
+We checked repository links in the local PDFs. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
 We implemented the methods locally and did not run the authors’ code.
 
