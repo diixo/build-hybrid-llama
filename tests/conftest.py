@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_onset.py::test_first_entry_uses_either_question_and_includes_last_transition",
+    "tests/test_onset.py::test_unseen_letters_share_a_denominator_and_keep_their_order",
+    "tests/test_audit_onset.py::test_onset_replays_every_transition_and_uses_original_slot",
     "tests/test_audit_observation.py::test_natural_hit_uses_the_conflicting_row_and_only_changes_the_first_token",
     "tests/test_observation.py::test_observation_effect_distinguishes_copy_key_bias_and_ties",
     "tests/test_observation.py::test_kernel_bonus_matches_the_reverse_rule_for_every_call",
