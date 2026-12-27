@@ -4,6 +4,10 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_factors.py::test_all_eight_contrasts_reconstruct_an_asymmetric_cube",
+    "tests/test_binding_factors.py::test_switch_requires_the_correct_sign_in_both_orders_and_the_full_winner",
+    "tests/test_audit_factors.py::test_origins_deduplicate_both_ids_and_recover_the_archived_orientation",
+    "tests/test_audit_factors.py::test_first_call_uses_opposite_signs_for_the_two_legacy_margins",
     "tests/test_onset.py::test_first_entry_uses_either_question_and_includes_last_transition",
     "tests/test_onset.py::test_unseen_letters_share_a_denominator_and_keep_their_order",
     "tests/test_audit_onset.py::test_onset_replays_every_transition_and_uses_original_slot",
