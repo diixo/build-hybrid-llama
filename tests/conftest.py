@@ -6,6 +6,9 @@ import pytest
 REQUIRED = {
     "tests/test_binding_exact.py::test_old_training_path_agrees_on_all_parameters_without_advancing_weights_or_rng",
     "tests/test_binding_exact.py::test_saved_audit_covers_every_initialization_and_checkpoint_in_the_original_report",
+    "tests/test_binding_forcing.py::test_forcing_future_is_invisible_at_every_layer_and_teacher_is_unchanged",
+    "tests/test_binding_forcing.py::test_weighted_soft_targets_follow_code_direction_and_ignore_forbidden_ids",
+    "tests/test_binding_forcing.py::test_forcing_archive_recounts_all_teachers_without_weights",
     "tests/test_routing_step.py::test_both_learning_rates_reach_the_right_model_and_records",
     "tests/test_routing_step.py::test_actual_adamw_step_and_checkpoint_identity",
     "tests/test_routing_step.py::test_step_check_needs_all_three_pairs_and_both_splits",

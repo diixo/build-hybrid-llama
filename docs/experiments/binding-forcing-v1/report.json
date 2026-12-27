@@ -1,0 +1,2842 @@
+{
+  "experiment": "binding-forcing-v1",
+  "source_sha256": "4b50ca4c2c158704af35933a4b81f7377a6b83e1aacb96b56dbea75673da1ed3",
+  "data_sha256": {
+    "matched": "4cb6499bb0e3744767a37a7574f68ec5d8caf880bbe0366fc1dbf48451feaf68",
+    "varied": "810dcd19d3529561cde9f941d6f9853129f2b10f4a40684a73ce1c11fcc3e591",
+    "common": "cc3733b7e7acac50a2911af97608a6b3a7d6ed9b6dd64cd6fec06cb479b0beeb",
+    "held": "f012f84b90d8834f0c7592fc8322520b859c200529ac2c367d5e5a2ff339666a"
+  },
+  "draws": [
+    701,
+    702,
+    703,
+    704,
+    705
+  ],
+  "primary_passes": {
+    "greedy": {
+      "teacher": 0,
+      "frozen": 0,
+      "rising": 0,
+      "independent": 0
+    },
+    "sampled": {
+      "teacher": 0,
+      "rising": 0,
+      "independent": 0
+    }
+  },
+  "extra_passes": {
+    "greedy": {
+      "teacher": 0,
+      "frozen": 0,
+      "rising": 0,
+      "independent": 0
+    },
+    "sampled": {
+      "teacher": 0,
+      "rising": 0,
+      "independent": 0
+    }
+  },
+  "runs": [
+    {
+      "seed": 17,
+      "noise_seed": 17,
+      "info": {
+        "rising": {
+          "seed": 17,
+          "noise_seed": 17,
+          "mode": "rising",
+          "teacher": "c8140b8e4d86f11b30599e5e5a4c8fa208960c94a547b241853dd91e95f961fa",
+          "start": "108cd1de22e4cc34a92a698a3fae7c5820ec597a412b78a27a3025c18a39adff",
+          "end": "0dae5d0530fdd3acab1af55e51c3aadca2548bcf56e97b8131799376d70b3484",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8621,
+            11192,
+            6440,
+            9603
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        },
+        "independent": {
+          "seed": 17,
+          "noise_seed": 17,
+          "mode": "independent",
+          "teacher": "c8140b8e4d86f11b30599e5e5a4c8fa208960c94a547b241853dd91e95f961fa",
+          "start": "108cd1de22e4cc34a92a698a3fae7c5820ec597a412b78a27a3025c18a39adff",
+          "end": "f1b6abd51fe3ad4aaa15249622d8b2608bf203fe7ad274cbbd57b0aa6d7ac0e9",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8316,
+            11497,
+            6777,
+            9266
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        }
+      },
+      "teacher_ceiling": 47,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 208,
+            "two": 100,
+            "four": 46,
+            "eight": 22,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 208,
+            "two": 100,
+            "four": 46,
+            "eight": 22,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 208,
+            "two": 100,
+            "four": 46,
+            "eight": 22,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 208,
+            "two": 100,
+            "four": 46,
+            "eight": 22,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 209,
+            "two": 101,
+            "four": 47,
+            "eight": 23,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 209,
+            "two": 101,
+            "four": 47,
+            "eight": 23,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 209,
+            "two": 101,
+            "four": 47,
+            "eight": 23,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 209,
+            "two": 101,
+            "four": 47,
+            "eight": 23,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 180,
+          "double": 1013,
+          "two": 474,
+          "four": 213,
+          "eight": 100,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 180,
+          "double": 1011,
+          "two": 471,
+          "four": 210,
+          "eight": 97,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 180,
+          "double": 1011,
+          "two": 471,
+          "four": 210,
+          "eight": 97,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 1,
+          "gained_double": 1,
+          "lost_four": 1,
+          "lost_double": 1
+        },
+        "rising_vs_teacher": {
+          "gained_four": 1,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 1,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 1,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 1,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 17,
+      "noise_seed": 23,
+      "info": {
+        "rising": {
+          "seed": 17,
+          "noise_seed": 23,
+          "mode": "rising",
+          "teacher": "73fe1fed43983757debb2ae0be04ad446e0506efc780b04e8c4c7faabded5ae0",
+          "start": "a83ddc867d1e2c8ca0b5b0c962c8049e3fe9c492a805e86e44f8a04a39476860",
+          "end": "6f7ca80501e4ecf159815cbc41c474bfa2daaefebee42c86664fc4a045e6b155",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8729,
+            11045,
+            6423,
+            9659
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        },
+        "independent": {
+          "seed": 17,
+          "noise_seed": 23,
+          "mode": "independent",
+          "teacher": "73fe1fed43983757debb2ae0be04ad446e0506efc780b04e8c4c7faabded5ae0",
+          "start": "a83ddc867d1e2c8ca0b5b0c962c8049e3fe9c492a805e86e44f8a04a39476860",
+          "end": "f60f8844283368627fb92692d51c41b22bef6257b498eaf9a74b00a393dfd67e",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8348,
+            11426,
+            6902,
+            9180
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 170,
+          "double": 237,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 170,
+          "double": 236,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 170,
+          "double": 236,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 17,
+      "noise_seed": 42,
+      "info": {
+        "rising": {
+          "seed": 17,
+          "noise_seed": 42,
+          "mode": "rising",
+          "teacher": "d6b6f21d43cf79331426e4d0760d8020f1502490d674364b3e74d1e8bc523296",
+          "start": "bb948abe35531e28b1ad5ccaaf592c6b84d299687c00b1981f3e40acd839758c",
+          "end": "0a7935f6e74fd5f2131e6eee272ac5a13c1c59335522bdeafc8de27fd985398b",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8762,
+            10988,
+            6529,
+            9577
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        },
+        "independent": {
+          "seed": 17,
+          "noise_seed": 42,
+          "mode": "independent",
+          "teacher": "d6b6f21d43cf79331426e4d0760d8020f1502490d674364b3e74d1e8bc523296",
+          "start": "bb948abe35531e28b1ad5ccaaf592c6b84d299687c00b1981f3e40acd839758c",
+          "end": "859f30f9967d81af74233a37cb7a5e191e5fd707ed4e98a140394134ed9b3918",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8372,
+            11378,
+            6847,
+            9259
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 16,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 16,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 17,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 17,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 17,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 17,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 168,
+          "double": 202,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 168,
+          "double": 202,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 168,
+          "double": 202,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 2
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 1
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 1
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 1,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 17,
+      "info": {
+        "rising": {
+          "seed": 23,
+          "noise_seed": 17,
+          "mode": "rising",
+          "teacher": "3af06ad48d25f0e09cf202d3189b6a11bfd14d953a48dec9762f1d41e5a12603",
+          "start": "f1c0cd00bc17c265c25f3351cd8e32bb4fdb15cb89ddf4940fdf8466909f5082",
+          "end": "f20c2ccc0655437b0783a8b073175dc92ef8c20bed5afcf09476fe910f78e95a",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8621,
+            11192,
+            6440,
+            9603
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        },
+        "independent": {
+          "seed": 23,
+          "noise_seed": 17,
+          "mode": "independent",
+          "teacher": "3af06ad48d25f0e09cf202d3189b6a11bfd14d953a48dec9762f1d41e5a12603",
+          "start": "f1c0cd00bc17c265c25f3351cd8e32bb4fdb15cb89ddf4940fdf8466909f5082",
+          "end": "8bd27f6807d40abcca07be3fbbfde4ca6432991088eb99eb2047278bd08d2a91",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8316,
+            11497,
+            6777,
+            9266
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 81,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 81,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 78,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 177,
+          "double": 348,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 177,
+          "double": 345,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 177,
+          "double": 345,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 3
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 3
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 3
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 23,
+      "info": {
+        "rising": {
+          "seed": 23,
+          "noise_seed": 23,
+          "mode": "rising",
+          "teacher": "0260a3cd9a2c9be96b0deb87907ab9792b6ba62cd869380b43b03c5d58a6cb91",
+          "start": "d0234fb3de6aefb4a4e2d4dede5ac638992033d4595f98c592c1246bd6c64638",
+          "end": "d23c525c79f4adc66407d31d592bba3450cc5d3ed25bac3636ed7e0ac3d8e59b",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8729,
+            11045,
+            6423,
+            9659
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        },
+        "independent": {
+          "seed": 23,
+          "noise_seed": 23,
+          "mode": "independent",
+          "teacher": "0260a3cd9a2c9be96b0deb87907ab9792b6ba62cd869380b43b03c5d58a6cb91",
+          "start": "d0234fb3de6aefb4a4e2d4dede5ac638992033d4595f98c592c1246bd6c64638",
+          "end": "fce5f6d04d59d38e1a7d3f74b1ed9c1fa12eab9450acfce4b75f556fc5ab3b11",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8348,
+            11426,
+            6902,
+            9180
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 24,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 176,
+          "double": 304,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 176,
+          "double": 304,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 176,
+          "double": 304,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 42,
+      "info": {
+        "rising": {
+          "seed": 23,
+          "noise_seed": 42,
+          "mode": "rising",
+          "teacher": "628d691a094d8eb998582851df5525b9f942c357d9978424c1d900f24c715b1f",
+          "start": "c93030df33341bb7c90afbaf1e7cfeffa0a933f370f2fc01cd519da79142ad65",
+          "end": "21ce2c04649e8d962e56779c3042ccfb5d95ad0b76b940eba45459e06b9bebcf",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8762,
+            10988,
+            6529,
+            9577
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        },
+        "independent": {
+          "seed": 23,
+          "noise_seed": 42,
+          "mode": "independent",
+          "teacher": "628d691a094d8eb998582851df5525b9f942c357d9978424c1d900f24c715b1f",
+          "start": "c93030df33341bb7c90afbaf1e7cfeffa0a933f370f2fc01cd519da79142ad65",
+          "end": "f82cf3f4111234805e4949271b2589888cb43da8e5458d88ec1d34a27af3eb53",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8372,
+            11378,
+            6847,
+            9259
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 18,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 160,
+          "double": 178,
+          "two": 1,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 161,
+          "double": 178,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 161,
+          "double": 178,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 17,
+      "info": {
+        "rising": {
+          "seed": 42,
+          "noise_seed": 17,
+          "mode": "rising",
+          "teacher": "6a157c96c52141c7f1cc4b6a59318809b7a16f8a33a59f3d26ea1a5372fc7de3",
+          "start": "43c07b26813fd5ef4adc0ff05749cc32932f74c2e377581edb1fecceb3af9006",
+          "end": "5711f10531175395a476ed18d6bd65b00d1a98224e9ae4ff43a496982bd795ee",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8621,
+            11192,
+            6440,
+            9603
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        },
+        "independent": {
+          "seed": 42,
+          "noise_seed": 17,
+          "mode": "independent",
+          "teacher": "6a157c96c52141c7f1cc4b6a59318809b7a16f8a33a59f3d26ea1a5372fc7de3",
+          "start": "43c07b26813fd5ef4adc0ff05749cc32932f74c2e377581edb1fecceb3af9006",
+          "end": "516c96e82ad2569306f22df6fa81e6041d35f309071976bc7b5066f8f6f9bd9f",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8316,
+            11497,
+            6777,
+            9266
+          ],
+          "letter_masks": "f79459637e37f53dfaec66bbc06d84875faf97a3ab5de2d97e947b42a1bb0b18",
+          "dropout_rng": "e0a6270fb03c30a6b5cb4634e55beb41a6e17177abeec5c0e4587c546019a16a",
+          "draw_rng": "1970c8e7dfab653a94e0695135854d2bdfc28d25fcf15df2c84cedbfcd7d6065"
+        }
+      },
+      "teacher_ceiling": 36,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 180,
+            "two": 72,
+            "four": 36,
+            "eight": 18,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 180,
+          "double": 901,
+          "two": 361,
+          "four": 180,
+          "eight": 90,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 180,
+          "double": 900,
+          "two": 360,
+          "four": 180,
+          "eight": 90,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 180,
+          "double": 900,
+          "two": 360,
+          "four": 180,
+          "eight": 90,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 23,
+      "info": {
+        "rising": {
+          "seed": 42,
+          "noise_seed": 23,
+          "mode": "rising",
+          "teacher": "49c541f4bcb3a2b4e66b14b0215714af773a7335f7aed5ad4294f8f880f84716",
+          "start": "58259f1f151546650a06a8ab075c86e1a7bc70568bf0df8cde60bcaedaa0ce27",
+          "end": "765e62a8e246979b388f54698ad9d79ec5efda6bd4ec5d4fae890e66023413fa",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8729,
+            11045,
+            6423,
+            9659
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        },
+        "independent": {
+          "seed": 42,
+          "noise_seed": 23,
+          "mode": "independent",
+          "teacher": "49c541f4bcb3a2b4e66b14b0215714af773a7335f7aed5ad4294f8f880f84716",
+          "start": "58259f1f151546650a06a8ab075c86e1a7bc70568bf0df8cde60bcaedaa0ce27",
+          "end": "2878d93ef9be87598cd0ca1e4f3735a866af18c811a07bf726d305bd0ce29249",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8348,
+            11426,
+            6902,
+            9180
+          ],
+          "letter_masks": "3947479e0445ed421058e16287506c06681a49a21a63ca06f7f0189005fb026b",
+          "dropout_rng": "bfdd300bf861d91d10c9bb78e0a622eae1efba3a5161f1c6b9ba467e1a4c16bb",
+          "draw_rng": "ab0257064c7e6ffbe0eca17095a52f6d5b2fc90b313a8279a1b5991666e1f45e"
+        }
+      },
+      "teacher_ceiling": 22,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 163,
+            "two": 57,
+            "four": 22,
+            "eight": 10,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 163,
+            "two": 57,
+            "four": 22,
+            "eight": 10,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 163,
+            "two": 57,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 163,
+            "two": 57,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 160,
+            "two": 56,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 160,
+            "two": 56,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 160,
+            "two": 56,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 160,
+            "two": 56,
+            "four": 21,
+            "eight": 9,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 180,
+          "double": 784,
+          "two": 256,
+          "four": 97,
+          "eight": 41,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 180,
+          "double": 781,
+          "two": 253,
+          "four": 95,
+          "eight": 40,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 180,
+          "double": 781,
+          "two": 253,
+          "four": 95,
+          "eight": 40,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 1,
+          "lost_four": 1,
+          "lost_double": 1
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 1,
+          "lost_four": 1,
+          "lost_double": 4
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 1,
+          "lost_four": 1,
+          "lost_double": 4
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 3
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 3
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 42,
+      "info": {
+        "rising": {
+          "seed": 42,
+          "noise_seed": 42,
+          "mode": "rising",
+          "teacher": "ebc0ce3cd9d67c692751e438349cea1c62b817e2d56094c6484c3175b4a85492",
+          "start": "1bf63834dff3ec5103e8dd9c42ce446bc8386ed13a388930e7bd4c56e4ebad8f",
+          "end": "deef79c371cccd3001c980e86d5eb147088b87202b1ea66e62dcd06752dd87a4",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8762,
+            10988,
+            6529,
+            9577
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        },
+        "independent": {
+          "seed": 42,
+          "noise_seed": 42,
+          "mode": "independent",
+          "teacher": "ebc0ce3cd9d67c692751e438349cea1c62b817e2d56094c6484c3175b4a85492",
+          "start": "1bf63834dff3ec5103e8dd9c42ce446bc8386ed13a388930e7bd4c56e4ebad8f",
+          "end": "4cb07d5d0466ec8aecf659616a6a21985a27ade318077eedc87616b46e245f05",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8372,
+            11378,
+            6847,
+            9259
+          ],
+          "letter_masks": "f41bbc09cf8ba498eed95ae9e9144dc4471c33753656ce3e8ddc80c62afaf05b",
+          "dropout_rng": "abe22893f51c4b6a5a23e05f0daf94534e53263d6f897a43c68fea6dd034f23e",
+          "draw_rng": "b69cddd5753d912b693d6016ce83a81b9118398c163fb203d33afa6b34689f95"
+        }
+      },
+      "teacher_ceiling": 30,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 168,
+            "two": 66,
+            "four": 30,
+            "eight": 15,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 180,
+          "double": 830,
+          "two": 324,
+          "four": 141,
+          "eight": 70,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 180,
+          "double": 824,
+          "two": 319,
+          "four": 137,
+          "eight": 68,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 180,
+          "double": 824,
+          "two": 319,
+          "four": 137,
+          "eight": 68,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 59,
+      "noise_seed": 73,
+      "info": {
+        "rising": {
+          "seed": 59,
+          "noise_seed": 73,
+          "mode": "rising",
+          "teacher": "3e3b7805cdd9d17c8cea75d5934a259c99761ee828ce625087b37b400aea2542",
+          "start": "8f0f8cb9e71e64f315e7ed380195581c1b0726146db0324df5e0a9aade832c8f",
+          "end": "100bdaf99a1ecc334b7bc858317494b5a8bb92b44cbe3eecae89277043126b8f",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8871,
+            11009,
+            6507,
+            9469
+          ],
+          "letter_masks": "0767f67e19e77e10c6ce3c9a2999dc4ccfffa16b146cfed67ca1a9303fd05153",
+          "dropout_rng": "bacb2d1128468991e6bb9d50e7f3549e912b6a11eb80c974bc05079d2a50407a",
+          "draw_rng": "84ea43a52e36f492df6f9d5ef3087f4c8f318af175570ce7fe9b1e3a15ce647e"
+        },
+        "independent": {
+          "seed": 59,
+          "noise_seed": 73,
+          "mode": "independent",
+          "teacher": "3e3b7805cdd9d17c8cea75d5934a259c99761ee828ce625087b37b400aea2542",
+          "start": "8f0f8cb9e71e64f315e7ed380195581c1b0726146db0324df5e0a9aade832c8f",
+          "end": "06ad6e1d442ec16c03b81487c111fa8faa813b26e24af6802fffb317345d4840",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8498,
+            11382,
+            6894,
+            9082
+          ],
+          "letter_masks": "0767f67e19e77e10c6ce3c9a2999dc4ccfffa16b146cfed67ca1a9303fd05153",
+          "dropout_rng": "bacb2d1128468991e6bb9d50e7f3549e912b6a11eb80c974bc05079d2a50407a",
+          "draw_rng": "84ea43a52e36f492df6f9d5ef3087f4c8f318af175570ce7fe9b1e3a15ce647e"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 74,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 74,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 73,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 73,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 77,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 77,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 77,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 77,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 178,
+          "double": 362,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 178,
+          "double": 354,
+          "two": 2,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 178,
+          "double": 354,
+          "two": 2,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 3,
+          "lost_four": 0,
+          "lost_double": 4
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 1
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 1
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 83,
+      "noise_seed": 97,
+      "info": {
+        "rising": {
+          "seed": 83,
+          "noise_seed": 97,
+          "mode": "rising",
+          "teacher": "7f7b3f68947eb9cac45ab0728fc86dd78de10b578a73462e7b7ea8212fadc840",
+          "start": "102abae07eb1affc70c06ff48eb3f49350ebc5ee379e007dab98a73e6cad8ff2",
+          "end": "cdbf61d8b4c00ca34862f62690a0eb645d4885b27a2db1e2b3114a1700ef60c7",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8738,
+            10875,
+            6536,
+            9707
+          ],
+          "letter_masks": "0c767d7fef79d07a6653ecd77ee6108e8afa88dc2fdb7f0d6380a6a7c0db31ad",
+          "dropout_rng": "6422a12c524df64f83314e8b0276a7ca91b60816e4f740eee0682447face917a",
+          "draw_rng": "abae1b36740c89d5f3887aad15c3f8c93ddec58ce1e25a7b803c1e0c56564415"
+        },
+        "independent": {
+          "seed": 83,
+          "noise_seed": 97,
+          "mode": "independent",
+          "teacher": "7f7b3f68947eb9cac45ab0728fc86dd78de10b578a73462e7b7ea8212fadc840",
+          "start": "102abae07eb1affc70c06ff48eb3f49350ebc5ee379e007dab98a73e6cad8ff2",
+          "end": "2eaffc388ad2f29002c29c65a7e15c6b71ab4ed22507700d5ebecbb3261c820c",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8398,
+            11215,
+            6913,
+            9330
+          ],
+          "letter_masks": "0c767d7fef79d07a6653ecd77ee6108e8afa88dc2fdb7f0d6380a6a7c0db31ad",
+          "dropout_rng": "6422a12c524df64f83314e8b0276a7ca91b60816e4f740eee0682447face917a",
+          "draw_rng": "abae1b36740c89d5f3887aad15c3f8c93ddec58ce1e25a7b803c1e0c56564415"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 48,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 48,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 36,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 46,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 46,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 46,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 46,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 180,
+          "double": 237,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 180,
+          "double": 242,
+          "two": 1,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 180,
+          "double": 242,
+          "two": 1,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 12
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 6
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 4,
+          "lost_four": 0,
+          "lost_double": 6
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 10,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 10,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    },
+    {
+      "seed": 109,
+      "noise_seed": 127,
+      "info": {
+        "rising": {
+          "seed": 109,
+          "noise_seed": 127,
+          "mode": "rising",
+          "teacher": "50863fee2befe20f0a783e77f6dd7edd250d71b8e57466f87abfd455e3b0194f",
+          "start": "24b970628de62544b3057948389446e8427924e3288c96548bf6ac4718d31caa",
+          "end": "d53a3b1fa7c695e7a225520242284fbd70438824c6712f2f1e04ad22015bfbea",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8460,
+            11193,
+            6502,
+            9701
+          ],
+          "letter_masks": "c2b5e3ecd020ac9ac45bff7677c3557f22843018efbb68d27768c55dfc6d8dba",
+          "dropout_rng": "4a5b75128848f2b78a1a075969887f0df41800d8160c20f211f18e1364d846a2",
+          "draw_rng": "7c366718ee82c81cd523f490889e16c736bb18a0b4824bb893aa9f6997a34471"
+        },
+        "independent": {
+          "seed": 109,
+          "noise_seed": 127,
+          "mode": "independent",
+          "teacher": "50863fee2befe20f0a783e77f6dd7edd250d71b8e57466f87abfd455e3b0194f",
+          "start": "24b970628de62544b3057948389446e8427924e3288c96548bf6ac4718d31caa",
+          "end": "dd058319ea340ce94941c38416ce97a108ec6528b6250c919e661cc13073b8fd",
+          "steps": 996,
+          "lr": 1e-05,
+          "masks": [
+            8145,
+            11508,
+            6842,
+            9361
+          ],
+          "letter_masks": "c2b5e3ecd020ac9ac45bff7677c3557f22843018efbb68d27768c55dfc6d8dba",
+          "dropout_rng": "4a5b75128848f2b78a1a075969887f0df41800d8160c20f211f18e1364d846a2",
+          "draw_rng": "7c366718ee82c81cd523f490889e16c736bb18a0b4824bb893aa9f6997a34471"
+        }
+      },
+      "teacher_ceiling": 0,
+      "greedy": {
+        "teacher": {
+          "first": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "frozen": {
+          "first": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "rising": {
+          "first": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        },
+        "independent": {
+          "first": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          },
+          "final": {
+            "single": 36,
+            "double": 66,
+            "two": 0,
+            "four": 0,
+            "eight": 0,
+            "single_n": 36,
+            "double_n": 216,
+            "two_n": 108,
+            "four_n": 54,
+            "eight_n": 27
+          }
+        }
+      },
+      "sampled": {
+        "teacher": {
+          "single": 178,
+          "double": 282,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "rising": {
+          "single": 178,
+          "double": 282,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        },
+        "independent": {
+          "single": 178,
+          "double": 282,
+          "two": 0,
+          "four": 0,
+          "eight": 0,
+          "single_n": 180,
+          "double_n": 1080,
+          "two_n": 540,
+          "four_n": 270,
+          "eight_n": 135
+        }
+      },
+      "greedy_changes": {
+        "frozen_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_teacher": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "independent_vs_frozen": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        },
+        "rising_vs_independent": {
+          "gained_four": 0,
+          "gained_double": 0,
+          "lost_four": 0,
+          "lost_double": 0
+        }
+      },
+      "sampled_changes": {
+        "gained_four": 0,
+        "gained_double": 0,
+        "lost_four": 0,
+        "lost_double": 0
+      }
+    }
+  ],
+  "trials_sha256": "91a4f1408182b35b37b6f7919531d6c6a3600b4685f12608f29563ab05803fc5"
+}
