@@ -28,7 +28,7 @@ class VectorWindow(_Window):
 
 
 @torch.inference_mode()
-def generate(model, name, prefix, valid, allowed, draw):
+def generate(model, name, prefix, valid, allowed, draw, *, transition=reveal):
     """No target arguments. Reuse the native triplet layout, not an RNG per prompt."""
     n = len(FAMILIES)
     if (model.training or name not in ("gptr", "uniform", "continuous", "masked")
@@ -55,20 +55,20 @@ def generate(model, name, prefix, valid, allowed, draw):
                 logits = wrap(torch.cat((p, answer), 1), attention).logits
                 probs = logits.float().masked_fill(~model.allowed_tokens, -torch.inf).softmax(-1)
                 proposed = torch.multinomial(probs.flatten(0, 1), 1, generator=rng).view_as(answer)
-                answer = reveal(answer, proposed, torch.rand(answer.shape, generator=rng), k, mask)
+                answer = transition(answer, proposed, torch.rand(answer.shape, generator=rng), k, mask)
         first.extend(wrap.first.tolist())
         final.extend(answer.tolist())
     return first, final
 
 
-def generate_records(model, name, batch, allowed):
+def generate_records(model, name, batch, allowed, *, transition=reveal):
     p, v = batch.tokens[:, :-2], batch.valid[:, :-2]
     hidden = v.clone()
     hidden[:, QUESTION] = False
     records = []
     for draw in ([None] if name == "gptr" else DRAWS):
-        first, final = generate(model, name, p, v, allowed, draw)
-        a, b = generate(model, name, p, hidden, allowed, draw)
+        first, final = generate(model, name, p, v, allowed, draw, transition=transition)
+        a, b = generate(model, name, p, hidden, allowed, draw, transition=transition)
         records.append(dict(draw=draw, first=first, final=final, hidden_first=a, hidden_final=b))
     return records
 
