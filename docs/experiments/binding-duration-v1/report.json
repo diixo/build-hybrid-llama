@@ -1,0 +1,2162 @@
+{
+  "arm": "varied",
+  "steps": 996,
+  "seeds": [
+    17,
+    23,
+    42
+  ],
+  "block": 1,
+  "head": 0,
+  "margin": 2e-05,
+  "decode_steps": 8,
+  "decode_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "data_sha256": {
+    "matched": "4cb6499bb0e3744767a37a7574f68ec5d8caf880bbe0366fc1dbf48451feaf68",
+    "varied": "810dcd19d3529561cde9f941d6f9853129f2b10f4a40684a73ce1c11fcc3e591",
+    "common": "cc3733b7e7acac50a2911af97608a6b3a7d6ed9b6dd64cd6fec06cb479b0beeb",
+    "held": "f012f84b90d8834f0c7592fc8322520b859c200529ac2c367d5e5a2ff339666a"
+  },
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "experiment": "S06 Uniform AdamW duration v1",
+  "midpoint": 498,
+  "method": "ce_route",
+  "fresh_pairs": [
+    [
+      59,
+      73
+    ],
+    [
+      83,
+      97
+    ],
+    [
+      109,
+      127
+    ]
+  ],
+  "common_probes": [
+    120,
+    240,
+    300,
+    360,
+    480,
+    498,
+    618,
+    738,
+    858,
+    978,
+    996
+  ],
+  "window_ends": [
+    120,
+    240,
+    360,
+    480,
+    618,
+    738,
+    858,
+    978
+  ],
+  "dk_threshold": 0.012,
+  "source_sha256": "cc1024464aff8ee1aa38d7b3d1fc351d7c349665daafa356bd70f8e8c1955b5a",
+  "trajectory_sha256": "2b35c96303ead7d752d1e26e34ed6dbd72956941ba2b31c2e82e839b7030074f",
+  "runs": [
+    {
+      "seed": 17,
+      "noise_seed": 17,
+      "checkpoint": "varied-ce-route-17-996.pt",
+      "half": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "4ab795a5a89bc592c74ca0112fe6a37628db0861e2636b786a6d69e0af3cd75a",
+        "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+        "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+        "optimizer_sha256": "fd136c3d3df1520819b2d29b131b41b189d169332df567046e63edacbb1eb18a"
+      },
+      "final": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "79072b94a31c351955444d690b3802d9d8ff301c48873a5ed66f294c12ece9aa",
+        "rng_sha256": "2c5a250bb3053db8959f6709d08d8fe56f41b77bd1fe809fbbf3aa46da5f1773",
+        "inputs_sha256": "076b6a026bd48739992d6391a12ded021d72a2103d50f5f64295b2c321ea6d02",
+        "optimizer_sha256": "5f8d4fa4d40706c750dcc0b87b7565de1eb0b60ae8f63678bf3ce35ce76f82aa"
+      },
+      "snapshots": {
+        "618": "fab4fef2a7e2699612f1aa8b4fc255dce5a2464896c0dfb08d6e8732bd929597",
+        "738": "d688fb46690559d2ff6a1e2135f8eaecdf2c8c4e31455c6b7ee3a847a38f5810",
+        "858": "6534cef408513acd449bafcbedcf486bc02e99a3c09019b89160bc8dcc95c54d",
+        "978": "51bcb65258ea074a46bd9740447a2b42e2d06bfb01f937ca9fa5c5b6842c8164"
+      },
+      "analysis": {
+        "common": {
+          "first": 300,
+          "retained": true,
+          "continuous": true
+        },
+        "routes": {
+          "first": 360,
+          "retained": true,
+          "continuous": true
+        },
+        "early_signal": true,
+        "passed": true,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": true
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 360,
+            "two_n": 180,
+            "two": 180,
+            "letter_two": 180,
+            "four_n": 90,
+            "four": 90,
+            "letter_four": 90,
+            "eight_n": 45,
+            "eight": 45,
+            "letter_eight": 45,
+            "eligible": 180,
+            "two_given_copy": 180,
+            "same": 0,
+            "presented": 360
+          },
+          "routes": 180,
+          "mass": 0.8950616457935594,
+          "by_family": {
+            "AB": 30,
+            "CD": 30,
+            "EF": 30
+          },
+          "by_combination": {
+            "GH": 30,
+            "IJ": 30,
+            "KL": 30
+          },
+          "by_draw": {
+            "101": 18,
+            "102": 18,
+            "103": 18,
+            "104": 18,
+            "105": 18
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 1080,
+            "two_n": 540,
+            "two": 540,
+            "letter_two": 540,
+            "four_n": 270,
+            "four": 270,
+            "letter_four": 270,
+            "eight_n": 135,
+            "eight": 135,
+            "letter_eight": 135,
+            "eligible": 540,
+            "two_given_copy": 540,
+            "same": 0,
+            "presented": 1080
+          },
+          "routes": 540,
+          "mass": 0.8949169667606609,
+          "by_family": {
+            "AB": 90,
+            "CD": 90,
+            "EF": 90
+          },
+          "by_combination": {
+            "GI": 30,
+            "GJ": 30,
+            "GK": 30,
+            "HJ": 30,
+            "HK": 30,
+            "HL": 30,
+            "IK": 30,
+            "IL": 30,
+            "JL": 30
+          },
+          "by_draw": {
+            "101": 54,
+            "102": 54,
+            "103": 54,
+            "104": 54,
+            "105": 54
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "noise_seed": 23,
+      "checkpoint": "varied-ce-route-17-noise-23-996.pt",
+      "half": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "822dd13b91a9df098059bb8a8aa795ce40583029ccb6cd57e1012148ccac24a2",
+        "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+        "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+        "optimizer_sha256": "fd87661eff190cf6084e9afe5222696226faf04315042bd202f6f3c4e158692e"
+      },
+      "final": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "327ab3c978974457bb9bbaaecca1a5f780d95125ef768dbbca4ec063d54cb2b6",
+        "rng_sha256": "53ab878d4757ec24b2c039b0565f573e10962a7c3ed5632a592e259299fd31bc",
+        "inputs_sha256": "51cacfef7375af35d68d421c519367c8964eec974159677f2de942fb3aa38433",
+        "optimizer_sha256": "9d7acc7cd05024eb2f15719b2c6ef4751af663899791a4e2f5db9e84af409e16"
+      },
+      "snapshots": {
+        "618": "9d960a5765028e048f26f693e114fe239a77a578ded56545b8e58a3ea3828734",
+        "738": "18222745cd7198b77b6f8719716f4510be9df3226ec1fd2250cf3b427f032824",
+        "858": "2dbc9fe99db35f5d5d56451abe174dfdab907127674cacf165186a31cb9aeb73",
+        "978": "fee84b61e8d2695a23ca1567418313140c9bafb9185a6d3a1ad608659d1a7248"
+      },
+      "analysis": {
+        "common": {
+          "first": 738,
+          "retained": true,
+          "continuous": true
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": true
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 360,
+            "double": 358,
+            "two_n": 180,
+            "two": 178,
+            "letter_two": 180,
+            "four_n": 90,
+            "four": 88,
+            "letter_four": 90,
+            "eight_n": 45,
+            "eight": 44,
+            "letter_eight": 45,
+            "eligible": 178,
+            "two_given_copy": 177,
+            "same": 0,
+            "presented": 358
+          },
+          "routes": 0,
+          "mass": 0.10259713066125808,
+          "by_family": {
+            "AB": 28,
+            "CD": 30,
+            "EF": 30
+          },
+          "by_combination": {
+            "GH": 30,
+            "IJ": 30,
+            "KL": 28
+          },
+          "by_draw": {
+            "101": 18,
+            "102": 18,
+            "103": 18,
+            "104": 18,
+            "105": 16
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 1080,
+            "double": 1033,
+            "two_n": 540,
+            "two": 495,
+            "letter_two": 532,
+            "four_n": 270,
+            "four": 225,
+            "letter_four": 262,
+            "eight_n": 135,
+            "eight": 105,
+            "letter_eight": 128,
+            "eligible": 534,
+            "two_given_copy": 492,
+            "same": 33,
+            "presented": 1068
+          },
+          "routes": 0,
+          "mass": 0.10431219381699157,
+          "by_family": {
+            "AB": 68,
+            "CD": 77,
+            "EF": 80
+          },
+          "by_combination": {
+            "GI": 27,
+            "GJ": 24,
+            "GK": 28,
+            "HJ": 30,
+            "HK": 22,
+            "HL": 28,
+            "IK": 27,
+            "IL": 11,
+            "JL": 28
+          },
+          "by_draw": {
+            "101": 47,
+            "102": 46,
+            "103": 46,
+            "104": 46,
+            "105": 40
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "noise_seed": 42,
+      "checkpoint": "varied-ce-route-17-noise-42-996.pt",
+      "half": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "9665721e6286627c299e90401d074f317a19fe9d4e02a8f8e96a629f21362814",
+        "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+        "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+        "optimizer_sha256": "93351d584e380e6f507370c9f7c787d53cb8c75608e50e1b7e8b4bbe38cc3b2a"
+      },
+      "final": {
+        "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "943dbf0d88bb74781befc765e8f87ad78eb31e369d35fa779c5e83e9b7bfdb7d",
+        "rng_sha256": "89c203664c28ecbeb954ef4a455fbf6b5c7265fc9fe4772b3c91d255ac5f96ea",
+        "inputs_sha256": "d08241aaeab4b36ff429c8c8de176b607f4c23501257c9293e46ac3cc2a45d90",
+        "optimizer_sha256": "4db9460fc580c708f2b209d50cb5894229423cd8253de58f139728c1d4d9cb3f"
+      },
+      "snapshots": {
+        "618": "6dd92c7a60a0a48c49633c9ac32766dde9ea79b55022ba142c4f2f2ad1e113eb",
+        "738": "514c5a8200ed86468f7991a7cc7a8ffca4ac0f34d92acc895ee7b344adea0fc4",
+        "858": "2cbbaf1db34ac11ed04ede28ce0cd137eda0bd0a678d150f0102ddf245e546ca",
+        "978": "3ce17b933b42b2c2c3c7de468731c8b4d60065d30b58454bc20801b6cae32eb4"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": true,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 265,
+            "two_n": 180,
+            "two": 89,
+            "letter_two": 90,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 87,
+            "same": 89,
+            "presented": 356
+          },
+          "routes": 0,
+          "mass": 0.04914824519699768,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 709,
+            "two_n": 540,
+            "two": 244,
+            "letter_two": 270,
+            "four_n": 270,
+            "four": 1,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 244,
+            "same": 271,
+            "presented": 926
+          },
+          "routes": 6,
+          "mass": 0.04912492599003946,
+          "by_family": {
+            "AB": 1,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 1
+          },
+          "by_draw": {
+            "101": 1,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 17,
+      "checkpoint": "varied-ce-route-23-noise-17-996.pt",
+      "half": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "922eb6060bad6e1d845bdb501536807a0de26b0be847627955ae2716763b12af",
+        "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+        "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+        "optimizer_sha256": "9d4e254c77842137162de0702dccbf6bcc506b26e09bdbfcc9de5577763357e1"
+      },
+      "final": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "0127f257a8d03682b676f8f4c35629ec127607b52ece305b907fa325f4b00f3a",
+        "rng_sha256": "2c5a250bb3053db8959f6709d08d8fe56f41b77bd1fe809fbbf3aa46da5f1773",
+        "inputs_sha256": "076b6a026bd48739992d6391a12ded021d72a2103d50f5f64295b2c321ea6d02",
+        "optimizer_sha256": "d1790d848acaea5269582b8c6a58e68ec1b1fe3ab73643001466039de7eb8316"
+      },
+      "snapshots": {
+        "618": "6a4e352d5fdbd2179a8fe40552a140c01b85f914ac8bc5ac73fd60fc0565ce93",
+        "738": "8961d48acd52a6c43bd779942efa834293b802e9cda2d514483552cd69358783",
+        "858": "07a614e12404ef41070579370285b6ad0ae475a27873e2194741d38ce630c22a",
+        "978": "7b23aa55a1dfb5546ddb1b77dd88b9ea3bd5002da0fe36c194fd5bac2da33f38"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 360,
+            "double": 177,
+            "two_n": 180,
+            "two": 1,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 178,
+            "two_given_copy": 1,
+            "same": 179,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.116137764581084,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 1080,
+            "double": 399,
+            "two_n": 540,
+            "two": 3,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 534,
+            "two_given_copy": 3,
+            "same": 529,
+            "presented": 794
+          },
+          "routes": 0,
+          "mass": 0.1209461790451696,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 23,
+      "checkpoint": "varied-ce-route-23-996.pt",
+      "half": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "27218e547d0a23cf34dfd507c9302a234f50e792d50cb43a3afe960bd35e14d9",
+        "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+        "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+        "optimizer_sha256": "16e137ea45a5113cfd65ad66cb1c7f349454d73ea4c4e2cbb8867e47a17c2d42"
+      },
+      "final": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "fed86c4fc08f3b4f6d56f7c871b6f73b82119d45bd00855bed193ba366f19c82",
+        "rng_sha256": "53ab878d4757ec24b2c039b0565f573e10962a7c3ed5632a592e259299fd31bc",
+        "inputs_sha256": "51cacfef7375af35d68d421c519367c8964eec974159677f2de942fb3aa38433",
+        "optimizer_sha256": "bcaccff0a29455d9f5db23422b7a67f14fc5b1627d78f2e9d74082b67fd8ddfd"
+      },
+      "snapshots": {
+        "618": "a3dce0d14a8b57d3dfc6c9a94243e10c845576b78a20370b11f973953da64e88",
+        "738": "d8d80905d73df37cc3e2e8e2663b4bd372ae547c9d2cdd0a450cdc25169ff34b",
+        "858": "a23998abc714d75c16c9e53a32de0398c1d84da129f210255fc0163d2a9ade48",
+        "978": "2e946412af8f771a7378fbd35429b4455184d0573cf28d74f783344a74a4ac3c"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.0993752627248364,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 398,
+            "two_n": 540,
+            "two": 5,
+            "letter_two": 5,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 5,
+            "same": 527,
+            "presented": 790
+          },
+          "routes": 0,
+          "mass": 0.10006498080467893,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "noise_seed": 42,
+      "checkpoint": "varied-ce-route-23-noise-42-996.pt",
+      "half": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "666dd7aba4ee314a18739cf33d0ee7edd073325bdadb718e86e727b8f9350ec6",
+        "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+        "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+        "optimizer_sha256": "a8610a6a4f83ca631ca707b3a3e78764ed1faa959745d4804e91296df2ca6f20"
+      },
+      "final": {
+        "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "4b895de788727ef94bcd502f8e93eff9ee7ed87157e9b657bba2ba5f44750935",
+        "rng_sha256": "89c203664c28ecbeb954ef4a455fbf6b5c7265fc9fe4772b3c91d255ac5f96ea",
+        "inputs_sha256": "d08241aaeab4b36ff429c8c8de176b607f4c23501257c9293e46ac3cc2a45d90",
+        "optimizer_sha256": "6fb59532079619075043c46f02c30448983896790b35b4361a898bbae1f9004b"
+      },
+      "snapshots": {
+        "618": "652a426860f1e78fd2a75189dc05103518a1789b434880f6e40a03f5fd73d53c",
+        "738": "9d713f06e525260de9084f55f759427022d323b7faa79bab0afa98f6a39174e6",
+        "858": "9c2ae5723927628a6ccea3f056755773a3b8b2ef3bf0964f74b340c65706285a",
+        "978": "e0d1beab0d3aef74a7faf6337ddf8cb8ac44e5a0ee35b75ade9e4410f0aa3082"
+      },
+      "analysis": {
+        "common": {
+          "first": 360,
+          "retained": true,
+          "continuous": true
+        },
+        "routes": {
+          "first": 360,
+          "retained": true,
+          "continuous": true
+        },
+        "early_signal": true,
+        "passed": true,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 360,
+            "two_n": 180,
+            "two": 180,
+            "letter_two": 180,
+            "four_n": 90,
+            "four": 90,
+            "letter_four": 90,
+            "eight_n": 45,
+            "eight": 45,
+            "letter_eight": 45,
+            "eligible": 180,
+            "two_given_copy": 180,
+            "same": 0,
+            "presented": 360
+          },
+          "routes": 180,
+          "mass": 0.30646117739370704,
+          "by_family": {
+            "AB": 30,
+            "CD": 30,
+            "EF": 30
+          },
+          "by_combination": {
+            "GH": 30,
+            "IJ": 30,
+            "KL": 30
+          },
+          "by_draw": {
+            "101": 18,
+            "102": 18,
+            "103": 18,
+            "104": 18,
+            "105": 18
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 1080,
+            "two_n": 540,
+            "two": 540,
+            "letter_two": 540,
+            "four_n": 270,
+            "four": 270,
+            "letter_four": 270,
+            "eight_n": 135,
+            "eight": 135,
+            "letter_eight": 135,
+            "eligible": 540,
+            "two_given_copy": 540,
+            "same": 0,
+            "presented": 1080
+          },
+          "routes": 540,
+          "mass": 0.3106841407079763,
+          "by_family": {
+            "AB": 90,
+            "CD": 90,
+            "EF": 90
+          },
+          "by_combination": {
+            "GI": 30,
+            "GJ": 30,
+            "GK": 30,
+            "HJ": 30,
+            "HK": 30,
+            "HL": 30,
+            "IK": 30,
+            "IL": 30,
+            "JL": 30
+          },
+          "by_draw": {
+            "101": 54,
+            "102": 54,
+            "103": 54,
+            "104": 54,
+            "105": 54
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 17,
+      "checkpoint": "varied-ce-route-42-noise-17-996.pt",
+      "half": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "2272942c1667d382c512dfcb206c0b58a92c041320c6615d6a2e6c10142f40be",
+        "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+        "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+        "optimizer_sha256": "e92c0034053c9ffd19c497afa6f1309b061f0dfb2787304105782d551acaf326"
+      },
+      "final": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "29e1588a004344ab8cf5d174e726ce0c4524e82312ac32c32eea7f972120943a",
+        "rng_sha256": "2c5a250bb3053db8959f6709d08d8fe56f41b77bd1fe809fbbf3aa46da5f1773",
+        "inputs_sha256": "076b6a026bd48739992d6391a12ded021d72a2103d50f5f64295b2c321ea6d02",
+        "optimizer_sha256": "c32e0c6cbd901a94ce323d817eb64fc3fcbf65c8cedbe92cbcdf209d4ebff9cb"
+      },
+      "snapshots": {
+        "618": "a47020a1169604554769aeed22f7867ecb9752d35a7c1b6e0a038867b2327e7e",
+        "738": "c380b96079ac1376ba1c5b59a9bad6a7781fd3755747075f2912de76b9ffb3a1",
+        "858": "331daf184f8d5707f0510e08c03e02f5e13af65009c78155bf6794769fdda0c7",
+        "978": "c6a4afd40c16b42e890075d20cf2826c63e2eded01f6342af5e44bebb1adb3c9"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.0987319980147167,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 226,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 0,
+            "same": 539,
+            "presented": 451
+          },
+          "routes": 1,
+          "mass": 0.09850040434648993,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 23,
+      "checkpoint": "varied-ce-route-42-noise-23-996.pt",
+      "half": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "3e8626d4a6e496c4c9762a2fa34c6c45416bc23aedcb38630fe4306ceec9802d",
+        "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+        "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+        "optimizer_sha256": "55ce1e503d30c80372c72c1ac6d527b3b77bb4eb4d60628dd65f87b63c05ec40"
+      },
+      "final": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "137907e731f05ba7d692e47dce89a1c9b032f11b6d7498c042dcb210800649e6",
+        "rng_sha256": "53ab878d4757ec24b2c039b0565f573e10962a7c3ed5632a592e259299fd31bc",
+        "inputs_sha256": "51cacfef7375af35d68d421c519367c8964eec974159677f2de942fb3aa38433",
+        "optimizer_sha256": "90d1fab979c94ee2c7d084ecfec36ff3c246cf559cef956711dd59f3c901664c"
+      },
+      "snapshots": {
+        "618": "faee38e9e503597f4f16f2f993d5b91acfcce9c9a4599e80d848ad8c2eaaf42b",
+        "738": "3fb8cc4124ec457db47501709704043b06fc131aee527fea36b5b37eab6d0c39",
+        "858": "1f3ceb277c3276eb9134d7dd90d8c7568503b56b03d294efbda485a00e8f22c7",
+        "978": "d4c15788e9f5a0d63a832ddab2623d9b7ec9d266da04c324b1b92f3e7d2d778f"
+      },
+      "analysis": {
+        "common": {
+          "first": 858,
+          "retained": true,
+          "continuous": true
+        },
+        "routes": {
+          "first": 858,
+          "retained": true,
+          "continuous": true
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": true,
+            "hit": true
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 360,
+            "two_n": 180,
+            "two": 180,
+            "letter_two": 180,
+            "four_n": 90,
+            "four": 90,
+            "letter_four": 90,
+            "eight_n": 45,
+            "eight": 45,
+            "letter_eight": 45,
+            "eligible": 180,
+            "two_given_copy": 180,
+            "same": 0,
+            "presented": 360
+          },
+          "routes": 180,
+          "mass": 0.38419843805341186,
+          "by_family": {
+            "AB": 30,
+            "CD": 30,
+            "EF": 30
+          },
+          "by_combination": {
+            "GH": 30,
+            "IJ": 30,
+            "KL": 30
+          },
+          "by_draw": {
+            "101": 18,
+            "102": 18,
+            "103": 18,
+            "104": 18,
+            "105": 18
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 1012,
+            "two_n": 540,
+            "two": 474,
+            "letter_two": 523,
+            "four_n": 270,
+            "four": 214,
+            "letter_four": 253,
+            "eight_n": 135,
+            "eight": 101,
+            "letter_eight": 122,
+            "eligible": 540,
+            "two_given_copy": 474,
+            "same": 47,
+            "presented": 1057
+          },
+          "routes": 527,
+          "mass": 0.3629490289281573,
+          "by_family": {
+            "AB": 61,
+            "CD": 71,
+            "EF": 82
+          },
+          "by_combination": {
+            "GI": 30,
+            "GJ": 24,
+            "GK": 15,
+            "HJ": 12,
+            "HK": 26,
+            "HL": 26,
+            "IK": 29,
+            "IL": 28,
+            "JL": 24
+          },
+          "by_draw": {
+            "101": 43,
+            "102": 45,
+            "103": 42,
+            "104": 49,
+            "105": 35
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "noise_seed": 42,
+      "checkpoint": "varied-ce-route-42-996.pt",
+      "half": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "5873f1a672e92ca8f8b8879b6265d13c0ca41ad76f179ed6f7e1e257ea5e5592",
+        "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+        "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+        "optimizer_sha256": "72e7a8d04f55d869be20c544750a325ec8e88a531cc08c8edb4b813c60f50a70"
+      },
+      "final": {
+        "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "04931a8ec77977e4c9db2234655fcb2a5a640e67ca606140d73d3e4dcdd3ab5d",
+        "rng_sha256": "89c203664c28ecbeb954ef4a455fbf6b5c7265fc9fe4772b3c91d255ac5f96ea",
+        "inputs_sha256": "d08241aaeab4b36ff429c8c8de176b607f4c23501257c9293e46ac3cc2a45d90",
+        "optimizer_sha256": "def7c5ea6c88bf06121e10f22e22f4215d177b3140af80b90b8ddbf2177e0860"
+      },
+      "snapshots": {
+        "618": "7a2ed155f2a26325af0975cf339ddf684cabf06c59f5d675a313e92191990ad6",
+        "738": "efdcaeeba4828c117616a0401f2663adb4638a2d82f87fe80d4e1cd39cb8c9fc",
+        "858": "5db0ddd8abb7d95630cee019a0d2fbfcb2177d34aeb7f7c4e8ebaad4818cd51a",
+        "978": "1c512eb65f0c0bd8eb23bb9d5bb9f2515b3fd2c3777240b8d471b796d62b2993"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 180,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.11514539168873417,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 322,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 540,
+            "two_given_copy": 1,
+            "same": 529,
+            "presented": 642
+          },
+          "routes": 0,
+          "mass": 0.11588781360844633,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "noise_seed": 73,
+      "checkpoint": "varied-ce-route-59-noise-73-996.pt",
+      "half": {
+        "initial_sha256": "24e13b737234c00253de50bfd1ac159b19c590e3f1169ee4420963d667ba3ae3",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "091132ef587c92f5a85f64af1a2fde07749ee9a8b3eb835b7094011ea6fd6c29",
+        "rng_sha256": "91fa0dee503b5f109831c51b85b2f25677103795295191e1112ff2c8273103e2",
+        "inputs_sha256": "e73cbcb9d190f1673b80ec0f3a734d8acc17a759b3427d58155a0ab9790e38b6",
+        "optimizer_sha256": "d785bcd4bead2650f580a426a18a40e0cc343bbb9222abba32437cbe1d7cf6f2"
+      },
+      "final": {
+        "initial_sha256": "24e13b737234c00253de50bfd1ac159b19c590e3f1169ee4420963d667ba3ae3",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "08849f3ee953a5b881d8920fd329ff5933a382159868a2e13834f98f6eac34a4",
+        "rng_sha256": "28fe19a4e564115d5b48aa64b87ba8532a35c592fbb5d638a9b740365cd4e440",
+        "inputs_sha256": "ba817fc7d95082e2f3e6dcbb4ffb720638b542ce3137316cfd6052d17e0e9dc2",
+        "optimizer_sha256": "253ae673095c3ac17856ce3904592fd8fbf750a11085d5599c45ae69f06a82a4"
+      },
+      "snapshots": {
+        "120": "f927530ea51abeb366aabf9e3959139b828dbd474f16f48fc416f505dcc3f90f",
+        "240": "4b77006e8985677a783906c6ee759f952ae46fb4de7bd58ccb527232c306532f",
+        "300": "c415900104b1c4f4760d1f22e6c7b0cbc8ed48d38f79ea7fb35543762282a365",
+        "360": "9f9eecf8635b106b65973e9ed2a6a5a96ae037f9ba3b081b4f50617da2d63664",
+        "480": "326a1c308cf3b47a31b8938da422801a9502e5216f673a000d027402fb9e2d6e",
+        "618": "fc61940b47d47d5f11dd76113649a1ada9e3933adcc4707d3129534c66e5bf65",
+        "738": "6ea324a7c33f57f681277e67dc3ecc4c86381224c9826d209fdafe1ec937ecc6",
+        "858": "e02f7a8d1ec25c28f8e0a932e3ebbb5a7c305405941874337a063d39805f538d",
+        "978": "d20829111f8da4dd3de39bdf3f988406844d4a551e19aa0d4af1b73f37ec5794"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 180,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.10136791946839256,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 400,
+            "two_n": 540,
+            "two": 2,
+            "letter_two": 5,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 540,
+            "two_given_copy": 2,
+            "same": 529,
+            "presented": 799
+          },
+          "routes": 3,
+          "mass": 0.10054827544393555,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "noise_seed": 97,
+      "checkpoint": "varied-ce-route-83-noise-97-996.pt",
+      "half": {
+        "initial_sha256": "d612e6021a6d4a2dbaaa1fc6df59ab341b27e12b05aa9cfb98ee7b9ca7528fe0",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "99b729e980a36f79d5d5d3bc5523c0283ee4625b3ac274e43251d1b7a9e509bc",
+        "rng_sha256": "09537388bffbdf34cdf6fea2aaff8257c8270cf1fc6b2839db63cc059efe18f4",
+        "inputs_sha256": "d1e6d5a516d453f2da2b0b2f91cc1584b61bae898ba3bbc3e488c1c8df9adbfc",
+        "optimizer_sha256": "0cde3cc559fdbbff17f3d5c88f6cfdd74be2b0b24a76b99390cbbe2ca32bb101"
+      },
+      "final": {
+        "initial_sha256": "d612e6021a6d4a2dbaaa1fc6df59ab341b27e12b05aa9cfb98ee7b9ca7528fe0",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "ebbc0eb698c34378c0da69c543b46557346e0517839b5d9817478a1ab0b0f727",
+        "rng_sha256": "e06ed9639cc7b64340ae1e0a84d8ba8de934a71a9e1cf39064a30e18afde39f0",
+        "inputs_sha256": "8eacb914f878d32c509563f2dbcaeb98fe99ce821eee04d6e6dc5b367239c414",
+        "optimizer_sha256": "878441cac45922e68c4e468b75b41e6a6ff9fbc455fde89fc3585a770dd88245"
+      },
+      "snapshots": {
+        "120": "767dade2949fda7004c8012fbddd87b206e143a0abe9e35ad38242b6b97342f4",
+        "240": "6bb73ba0e96fab2129587b4833d85eadfea5ac9024682ca1237be6f7b1be2e09",
+        "300": "3b92ac20daff7756d34fc75436623c72df002ab8b88798474e435fe7dce90fb8",
+        "360": "d189aaf69c3f88c357794a8ed61deb7c3827ee2393452fc651f615d4990eb3b6",
+        "480": "21bbd978a9799ee5fd037c12ef69bf536ce566b781c1557006855ea03d141eb4",
+        "618": "7755b9545460e23b4c233e4bb5fa53d094e812c10abb6357203fab0cfb56d58e",
+        "738": "991f7cf6079573e7fa087a94fac680de3a56279ef0007bc9b29d9bccb72d296c",
+        "858": "6a81ea5f86b97489e41bfacf0efaaf79d777aa6208a9ef1c7190fa02bcdba5ad",
+        "978": "606e27b142e949acadc4e88fc4bca42ec6c356175af408eaf00f051158c135c8"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 274,
+            "two_n": 180,
+            "two": 96,
+            "letter_two": 115,
+            "four_n": 90,
+            "four": 7,
+            "letter_four": 25,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 180,
+            "two_given_copy": 96,
+            "same": 84,
+            "presented": 356
+          },
+          "routes": 0,
+          "mass": 0.06747161461505749,
+          "by_family": {
+            "AB": 1,
+            "CD": 2,
+            "EF": 4
+          },
+          "by_combination": {
+            "GH": 5,
+            "IJ": 2,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 2,
+            "102": 2,
+            "103": 0,
+            "104": 0,
+            "105": 3
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 623,
+            "two_n": 540,
+            "two": 179,
+            "letter_two": 220,
+            "four_n": 270,
+            "four": 10,
+            "letter_four": 13,
+            "eight_n": 135,
+            "eight": 1,
+            "letter_eight": 0,
+            "eligible": 540,
+            "two_given_copy": 179,
+            "same": 251,
+            "presented": 793
+          },
+          "routes": 0,
+          "mass": 0.06911499205548727,
+          "by_family": {
+            "AB": 2,
+            "CD": 2,
+            "EF": 6
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 1,
+            "HL": 2,
+            "IK": 0,
+            "IL": 4,
+            "JL": 3
+          },
+          "by_draw": {
+            "101": 1,
+            "102": 3,
+            "103": 2,
+            "104": 2,
+            "105": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 109,
+      "noise_seed": 127,
+      "checkpoint": "varied-ce-route-109-noise-127-996.pt",
+      "half": {
+        "initial_sha256": "08bc2ea7bc55759ed049cef71c7bad67b09fa0ded502d0fe809028312c254283",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "e538d4e1f4d0d1a358c41cc6c8d2313ce21e706cede2c1bdba920856618441ad",
+        "rng_sha256": "34a12060716ab5772f197b0bff114b61c95a2244d1c68cce34010747a3340686",
+        "inputs_sha256": "3e8c788ba2bbffc85b505219e10829192cf55f0a04e719e793c383332b48d1cf",
+        "optimizer_sha256": "189f9fc4fefb2acf50caac99bfbb9b99dcfcbdc7e0d4fa607f4f2e18bc8cf0f1"
+      },
+      "final": {
+        "initial_sha256": "08bc2ea7bc55759ed049cef71c7bad67b09fa0ded502d0fe809028312c254283",
+        "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+        "weights_sha256": "371e041511fde24b63dd6b0d2b7b99c2e85a956265452c0a2dd0bc9215401d8e",
+        "rng_sha256": "f3984c9a65fa5763cb3402f86977f31189e558128917e12306282a9840444f6e",
+        "inputs_sha256": "4db54c3b75eaf0f1df574fdd7025ef13837e92f9f783c271854c283d8d2db026",
+        "optimizer_sha256": "e80fbe958152a6bd545d4c818e3704da4c4f269ce6d972a2331bca0c8f64be7b"
+      },
+      "snapshots": {
+        "120": "31d36b7715126aa77cc9c6f99825bfe7bcdb80c0c567b3fcb65feb460ffd26d7",
+        "240": "9d7b02ce3121660fcde1d8ee6d82d9602c393a58d122870257a7d56f34a4110c",
+        "300": "f89662d55a272b1118f6a14e3c058c295ad0bd82cd7f12ca1532309742c3c025",
+        "360": "57b32ca3f0a14239e347866ee6d9184cc69de829103230e187379bd9ed8b6960",
+        "480": "e7f80b1cedb11b93de871ac35fcefecdcfa0d4a3e114114a0dceae4ed3a3f25b",
+        "618": "b45db9ca9e1b13149e01bcb189906b7f6c65f4c53afbb40679c1125a751c373c",
+        "738": "4471a4cbb6f0f3f883c6f0fe547045bbde29ccf1f889aef776497cffb7356ed9",
+        "858": "399453176c704ba35940eac03456b7d220683b26ddfc0a1690e5b08b09b8d301",
+        "978": "dea769cce609b70444f536ded1ed29763f6a0eca59a00b5f3990b7c9b90b767e"
+      },
+      "analysis": {
+        "common": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "routes": {
+          "first": null,
+          "retained": false,
+          "continuous": false
+        },
+        "early_signal": false,
+        "passed": false,
+        "forecasts": [
+          {
+            "end": 120,
+            "next": 240,
+            "signal": true,
+            "hit": false
+          },
+          {
+            "end": 240,
+            "next": 300,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 360,
+            "next": 480,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 480,
+            "next": 498,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 618,
+            "next": 738,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 738,
+            "next": 858,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 858,
+            "next": 978,
+            "signal": false,
+            "hit": false
+          },
+          {
+            "end": 978,
+            "next": 996,
+            "signal": false,
+            "hit": false
+          }
+        ]
+      },
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 177,
+            "two_n": 180,
+            "two": 1,
+            "letter_two": 1,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 180,
+            "two_given_copy": 1,
+            "same": 179,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.09730810350555408,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 261,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 540,
+            "two_given_copy": 1,
+            "same": 533,
+            "presented": 526
+          },
+          "routes": 0,
+          "mass": 0.09816045497760406,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "passed": 2,
+    "goal_met": false,
+    "fresh_passed": 0,
+    "late": {
+      "reached": 2,
+      "retained": 2,
+      "continuous": 2
+    },
+    "late_forecast": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 20,
+      "fn": 1
+    },
+    "fresh_forecast": {
+      "tp": 0,
+      "fp": 3,
+      "tn": 21,
+      "fn": 0
+    },
+    "fresh_endpoint": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0
+    }
+  },
+  "trials_sha256": "6f9c89a7de9493b5ce52a42ca8354430361d70910d66442aa7c7a5334034b097"
+}
