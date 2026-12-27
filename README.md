@@ -66,10 +66,17 @@ two greedy calls and has no training noise. The nine-run goal applies only to th
 denoisers. Remasking repaired 34 groups and broke 32. No configuration reached
 the target. These are repeated synthetic checks on a familiar split.
 
+In a follow-up we trained two adapters per Masked checkpoint for 996 more
+updates. Both [two-block students](docs/adr/0035-binding-forcing.md) matched
+the teacher's **134/486** groups with two greedy calls. With eight sampling
+calls each scored **622/2,430**, down from **631/2,430**. Increasing the
+noise across blocks gave no group advantage over independent noise levels.
+
 [Matched protocol](docs/adr/0030-binding-families.md) ·
 [Original criteria](docs/adr/0031-binding-revisit.md) ·
 [Remasking and order bound](docs/adr/0032-remasking.md) ·
 [Exact gradient check](docs/adr/0034-exact-masking.md) ·
+[Two-block distillation](docs/adr/0035-binding-forcing.md) ·
 [Projects awaiting code review](docs/gptr-diffusion/COLLECTION-S06.md#какие-проекты-ещё-ждут-проверки-кода)
 
 To recount from the committed journals without model weights, run these commands
@@ -81,6 +88,7 @@ python -B -m tools.compare_decoding --verify
 python -B -m tools.revisit_binding --verify
 python -B -m tools.compare_families --verify
 python -B -m tools.compare_remask --verify
+python -B -m tools.compare_forcing --verify
 ```
 
 ## Compare on CPU
@@ -861,6 +869,7 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Bolatov et al., *Optimizers for Diffusion Models* [2609.23055v1](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | Table 5 guided the [paired learning-rate check](tools/compare_step.py) at fixed training cost. | [diffusion-baselines, trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) |
 | Pham et al., *Language Diffusion Models are Associative Memories Capable of Retrieving Unseen Data* [2604.26841v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | The optimizer settings helped us isolate the step size from warmup and gradient clipping. | [Lemon-cmd, defaults](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/configs/config.yaml#L59-L75) |
 | *MD4* [2406.04329v4](docs/gptr-diffusion/COLLECTION-S06.md#как-выбирали-механизм-маскирования) | The training and reveal equations helped us check the linear schedule and the loss weight on masked slots. | [MD4 sampler](https://github.com/google-deepmind/md4/blob/b9fbf29216f818cccff46cb5727199f86f35593e/md4/models/diffusion/md4.py#L275-L304) |
+| Wang et al., *Discrete Diffusion Forcing* [2508.09192v1](docs/adr/0035-binding-forcing.md#источники-и-границы-переноса) | Algorithm 1 informed our two-block attention test. Table 4 motivated a control with independent noise levels. We followed the training code for the loss direction. | [D2F loss and attention](https://github.com/SJTU-DENG-Lab/Discrete-Diffusion-Forcing/blob/880dfd1fc3b9d6acef80e098a0ae4bb619bc33c6/D2F-train/utils/loss.py#L110-L185) and [mask rates](https://github.com/SJTU-DENG-Lab/Discrete-Diffusion-Forcing/blob/880dfd1fc3b9d6acef80e098a0ae4bb619bc33c6/D2F-train/utils/util.py#L17-L86) |
 | Zheng et al. [2409.02908v6](docs/adr/0034-exact-masking.md#откуда-взят-метод) | Proposition 3.1 helped us derive the four token loss terms for a letter and EOS. We integrated the field penalty separately. | [Our two-slot implementation](diffusion/binding_exact.py) and [independent check](tools/verify_exact.py) |
 | Jia et al. [2511.18159v2](docs/gptr-diffusion/COLLECTION-S06.md#что-меняет-оценку-стабильности) | Separating noise sources motivated the counts of empty rows and active weights. | The linked StableDLLM implementation was unavailable during review. |
 | Wang et al., *ReMDM* [2503.00307v4](docs/adr/0032-remasking.md) | Equations 6 and 7 gave us a way to reopen tokens while preserving each step's marginal mask rate. | [Independent implementation we checked](https://github.com/samsongourevitch/rev_udm/blob/45ff086105568534065b645e3ddb4955efdd2412/src/ddm.py#L551-L599) |
