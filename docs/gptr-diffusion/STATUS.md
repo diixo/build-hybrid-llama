@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md) | Проверить источник общего предпочтения. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md) | Проверить проекцию сигнала привязки на выходные веса. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1231,6 +1231,49 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml
 python -B -m tools.audit_onset --workers 3 --output train_products/onset-check
 ```
 
+## S06 · восемь сопоставимых префиксов
+
+До измерения закрепили [протокол](../adr/0018-binding-factors.md)
+на базе `ddb7caf` в `3e43427`, [инструмент](../../tools/audit_factors.py)
+и проверки в `b3ac034`. Windows, Python 3.10.8, PyTorch 2.8.0+cu126,
+tokenizers 0.22.2. Три процесса по одному потоку CPU. Замороженные
+веса ADR-0015, без нового обучения и без изменения генерации.
+
+- [Сводка](../experiments/binding-factors-v1/report.json) охватывает
+  4 023 уникальных случая из 21 297 совпадающих входов. Архив
+  [разностей и максимумов](../experiments/binding-factors-v1/trials.jsonl)
+  содержит 32 184 прогноза. Проверена неизменность весов. Скрытый ключ
+  устранил разницу во всех 16 092 парах. Разности и максимумы точно
+  совпали с 42 594 наблюдениями ADR-0017 до объединения повторов.
+  На 540 первых окнах CE подтверждены 1 080 пар J, Q из ADR-0014.
+- Критерий постоянного предпочтения не выполнен на всех seed ни у
+  одной цели. На held для CE доля суммы квадратов постоянной части
+  по seed 17, 23, 42 равна 62.88%, 73.59%, 37.86%. Для CE с добавкой
+  получены 72.66%, 14.68%, 25.19%. Вместе с позицией во всех моделях
+  больше 99.90%. В дополнительной проверке удаление обоих слагаемых
+  не дало правильных восьмёрок.
+- Исследователи проверили локальные PDF и сведения о репозиториях.
+  Ревьюер независимо воспроизвёл все 36 сводок преобразованием
+  Уолша–Адамара и сверил старые прогнозы. Из 16 092 пар вопросов
+  1 306 добавлены для полноты плана при окне, которое эта конкретная
+  пара сама не достигла до первого попадания.
+- Первые восемь тестов падали до добавления модулей. Добавлена
+  проверка агрегации повторов и отказа при чтении скрытого вопроса.
+  Мутация проверки блока обнаружила, что надо проверять и согласованную
+  подмену блока у двух строк. После дополнения теста в изолированной
+  копии обнаружены все 26 подмен. Для каждой проверены diff, компиляция,
+  падение целевого теста с лимитом 100 секунд и побайтовое восстановление.
+  До и после прошли 9/9 тестов. Сбор без каждого из четырёх новых
+  обязательных тестов отклонён с кодом 4. Полный запуск 230/230, в JUnit
+  нет пропусков, ошибок и падений. GPU отложен.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_binding_factors.py tests/test_audit_factors.py
+python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-tests
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.audit_factors --workers 3 --output train_products/factors-check
+```
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1281,6 +1324,19 @@ python -B -m tools.audit_onset --workers 3 --output train_products/onset-check
 | S06 · observed token AND uniform | [Utpala и соавт., 2610.30066v1, с. 5](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=5), [с. 10, рис. 6b](../../../sdlc/.arxiv/pdf/2610.30066v1.pdf#page=10) | Аннотация PDF с. 1 и обратный поиск по SaitejaUtpala/looped_udlm | Сохранение и исправление видимого токена | [Кандидат](https://github.com/SaitejaUtpala/looped_udlm), SHA, функция и лицензия локально не подтверждены | test_natural_hit_uses_the_conflicting_row_and_only_changes_the_first_token |
 | S06 · first hitting AND uniform | [Yao и соавт., 2607.00773v1, с. 4, §2.2](../../../sdlc/.arxiv/pdf/2607.00773v1.pdf#page=4) | PDF и поиск по ID | Допустимость повторных изменений в Uniform | Репозиторий в локальной библиотеке не найден | test_retention_requires_both_letters_at_every_later_step |
 | S06 · common random numbers | [Amin, Yin и Khanna, 2609.33947v1, с. 25](../../../sdlc/.arxiv/pdf/2609.33947v1.pdf#page=25) | Текст и аннотация PDF с. 10, обратный поиск по shasanamin/more-effective-dlms | Ограничения группировки по seed | [Кандидат](https://github.com/shasanamin/more-effective-dlms), SHA, функция и лицензия локально не подтверждены | test_onset_replays_every_transition_and_uses_original_slot |
+| S06 · three-way interaction AND factorial | [Huang и соавт., 2612.20394v1, приложение E, с. 24](../../../sdlc/.arxiv/pdf/2612.20394v1.pdf#page=24) | Текст и аннотации с. 1, поиск по sugarblock233/SHORE | Конечные разности по двум и трём факторам | [Кандидат](https://github.com/sugarblock233/SHORE), SHA, функция и лицензия локально не подтверждены | test_all_eight_contrasts_reconstruct_an_asymmetric_cube |
+| S06 · Walsh AND interaction | [Wu и соавт., 2612.37294v1, с. 15–16](../../../sdlc/.arxiv/pdf/2612.37294v1.pdf#page=15) | PDF и поиск по ID | Ортогональные контрасты и различие между отступами и победителями | В локальной библиотеке не найден связанный Git | test_switch_requires_the_correct_sign_in_both_orders_and_the_full_winner |
+
+Для [ADR-0018](../adr/0018-binding-factors.md) повторно проверены
+проекты S06, полнотекстовый поиск по библиотеке и связь статьи
+[Xu и Li, с. 4–5](../../../sdlc/.arxiv/pdf/2612.32943v2.pdf#page=4)
+с [репозиторием авторов](https://github.com/XrazyMee/shared-causal-binding-interface).
+Это кандидат без зафиксированной версии. Перенесли принцип сопоставления
+входов. Сторонний код и вмешательства в активации не применялись.
+Знаки и порядок проверены по закреплённым реализациям
+[interactions](https://github.com/diixo/build-hybrid-llama/blob/ddb7cafb8af425c7b2cd8f6fa838924943bd7a5e/diffusion/binding_readout.py#L86-L107),
+[run_trial](https://github.com/diixo/build-hybrid-llama/blob/ddb7cafb8af425c7b2cd8f6fa838924943bd7a5e/tools/compare_binding.py#L49-L67)
+и [readout](https://github.com/diixo/build-hybrid-llama/blob/ddb7cafb8af425c7b2cd8f6fa838924943bd7a5e/diffusion/onset.py#L63-L89).
 
 Для [ADR-0017](../adr/0017-binding-onset.md) проверены проекты S06,
 локальная библиотека и связи публикаций с кодом. Учли различие

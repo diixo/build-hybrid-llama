@@ -463,6 +463,36 @@ directory. It checks every draw against the original eight-step paths.
 python -m tools.audit_onset --workers 3 --output train_products/onset-check
 ```
 
+## Does the model follow the letter, the position or the question?
+
+Start with A = I and B = G. Ask about A and B. Then reverse the order of
+the facts, swap which key holds each letter and try both changes together.
+The [eight-prefix test](docs/adr/0018-binding-factors.md) holds the same
+partially generated window fixed throughout. We measure the logit of G
+minus that of I, even when I is the correct answer.
+
+| Held-out combinations | Always the same letter | Always the first fact | Always the second fact | Other | All eight correct |
+|---|---:|---:|---:|---:|---:|
+| CE | 947 | 39 | 501 | 41 | 0 / 1,528 |
+| CE + choice penalty | 696 | 625 | 217 | 46 | 0 / 1,584 |
+
+The first four columns classify the relative ranking of the two letters
+across all eight prompts. Each case uses a distinct model, key family,
+letter pair and input window. The same letter dominated in some models,
+the position of the letter in others. Subtracting both effects from the
+measured logit gaps yielded no correct eight-prompt group. This diagnostic
+leaves generation unchanged.
+
+The [per-seed results](docs/experiments/binding-factors-v1/report.json)
+separate initial windows from those seen only later. The [recorded logit gaps
+and source rows](docs/experiments/binding-factors-v1/trials.jsonl) allow
+the table to be checked without weights. For a full replay, use the same
+six checkpoints and an unused output directory.
+
+```powershell
+python -m tools.audit_factors --workers 3 --output train_products/factors-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -508,6 +538,8 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Utpala et al., *Looped Uniform Diffusion Language Models* [2610.30066v1](docs/adr/0016-binding-observation.md#основания-r03) | Section 3.1 and Figure 6b helped us [measure when a visible token survives and when a mistake is repaired](tools/audit_observation.py). | [SaitejaUtpala/looped_udlm](https://github.com/SaitejaUtpala/looped_udlm) |
 | Yao et al., *Accelerating Discrete Diffusion Models with Parallel-In-Time Sampling* [2607.00773v1](docs/adr/0017-binding-onset.md#основания-r03) | Section 2.2 explains how Uniform can revisit a token. We [track the first candidate and the final answer separately](diffusion/onset.py). | No repository link found in the local PDF. |
 | Amin, Yin and Khanna, *Simple Diffusion Language Models Are More Effective Few-Step Generators Than Reported* [2609.33947v1](docs/adr/0017-binding-onset.md#основания-r03) | The grouping caveat on p. 25 motivated [checking the actual draws for each batch slot](tools/audit_onset.py). | [shasanamin/more-effective-dlms](https://github.com/shasanamin/more-effective-dlms) |
+| Huang et al., *SHORE: Parallel Decoding of Masked Diffusion LLMs under Spatial Uncertainty* [2612.20394v1](docs/adr/0018-binding-factors.md#основания-r03) | Appendix E helped us [compare two-factor and three-factor interactions](diffusion/binding_factors.py) across matched prompts. | [sugarblock233/SHORE](https://github.com/sugarblock233/SHORE) |
+| Wu et al., *When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?* [2612.37294v1](docs/adr/0018-binding-factors.md#основания-r03) | Theorem 3 and its discussion motivated [checking logit contrasts and full-vocabulary winners separately](tools/audit_factors.py). | No repository link found in the local PDF. |
 
 We checked repository links in the local PDFs. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
