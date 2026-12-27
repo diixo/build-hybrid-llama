@@ -88,3 +88,211 @@ $$
    первичный критерий, не принимать вариант как новую базу. Не менять
    голову, вес или срок обучения после проверки. Новая архитектура,
    GPU и настройка на E2 за рамками опыта.
+
+## Результат и решение
+
+Протокол зафиксирован в `8cf724f`. По [отчёту](../experiments/binding-routing-v1/report.json)
+и [журналу](../experiments/binding-routing-v1/trials.jsonl) **один запуск
+из трёх решил задачу почти полностью**. Первичный критерий и ориентир
+величины не выполнены. Оставляем исходную CE контролем для этих опытов.
+Не выбираем удачный seed как новую базу.
+
+В таблице одиночные ответы приведены один раз. Все числа относятся к
+конечным окнам с EOS. В паре меняется только вопрос, четвёрка проверяет
+также порядок, восьмёрка добавляет обмен значений между ключами.
+
+| Seed | Цель | Один факт /180 | Четвёрки common /90 | Два факта held /1080 | Пары held /540 | Четвёрки held /270 | Восьмёрки held /135 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 17 | CE | 178 | 0 | 493 | 0 | 0 | 0 |
+| 17 | CE + выбор позиции | 178 | 88 | 1069 | 529 | **263** | 131 |
+| 23 | CE | 174 | 0 | 506 | 1 | 0 | 0 |
+| 23 | CE + выбор позиции | 176 | 0 | 380 | 9 | 0 | 0 |
+| 42 | CE | 178 | 0 | 483 | 3 | 0 | 0 |
+| 42 | CE + выбор позиции | 176 | 0 | 371 | 2 | 0 | 0 |
+
+Пример из held, seed 17, поток 101, строки с индексами 36, 39, 42,
+45, 48, 51, 54, 57. Для памяти `A = G. B = I.` вопросы `Код A?`
+и `Код B?` требуют G и I. При обратном порядке фактов ответы те же.
+После обмена значений нужны I и G в обоих порядках. Контроль вернул
+восемь I. Вариант вернул G, I, G, I, I, G, I, G. Везде есть EOS.
+
+На seed 17 в held по семействам AB, CD и EF получили 83, 90, 90
+четвёрок из 90. По потокам 101–105 получили 54, 54, 54, 54, 47 из 54.
+По сочетаниям GI, GJ, GK, HJ, HK, HL, IK, IL, JL получили 30, 30,
+28, 30, 28, 30, 28, 30, 29 из 30. В common по семействам 28, 30,
+30 из 30, по сочетаниям GH, IJ, KL столько же, по потокам 18, 18,
+18, 18, 16 из 18. У остальных пяти моделей во всех разрезах нули.
+Все пропуски четвёрок в удачном запуске приходятся на AB и поток 105.
+При закрытом ключе на всех шести моделях в 4 320 из 4 320 пар
+совпали первые прогнозы и конечные окна. Скрытый контроль не мог
+различить требуемые ответы.
+
+### Что получилось в самой голове
+
+Только блок 1, голова 0, позиции с нуля, первое зашумлённое окно held.
+Для диагностики после опыта приводим также среднюю условную потерю
+$-\log p_i$ по 1 080 примерам с двумя фактами без множителя $1/(2N)$.
+Это оценка на полном начальном шуме. На обучении уровень шума менялся.
+
+| Seed | Цель | Средняя масса двух полей | Средняя потеря, нат | Оба предпочтения /540 | Первая буква /1080 |
+|---|---|---:|---:|---:|---:|
+| 17 | CE | 0,99433 | 3,009217 | 0 | 539 |
+| 17 | CE + выбор позиции | 0,98275 | 0,000459 | 540 | 1080 |
+| 23 | CE | 0,40401 | 2,079231 | 0 | 540 |
+| 23 | CE + выбор позиции | 0,10691 | 0,706019 | 0 | 426 |
+| 42 | CE | 0,99419 | 2,507254 | 0 | 540 |
+| 42 | CE + выбор позиции | 0,11039 | 0,695009 | 0 | 449 |
+
+При $M_i=a_{ij_i}+a_{ik_i}$ разность весов равна
+$M_i(2p_i-1)=M_i\tanh((s_{ij_i}-s_{ik_i})/2)$.
+На seed 17 исходная CE уже отдавала двум полям почти всю массу,
+не различая вопросы по критерию. С добавкой первая буква была верна
+во всех 1 080 случаях, к концу потеряно 11 букв. EOS верен во всех
+1 080 окнах. На seed 23 и 42 условная потеря приблизилась к уровню
+равных логитов $\log 2$, масса на двух полях мала. Каждая из этих
+моделей стала хуже отвечать на два факта по отдельности. Кроме того,
+на seed 42 потеряны два одиночных ответа. Одновременное изменение
+внимания и ответов ещё не доказывает причинную роль данной головы.
+
+Внутри каждой пары совпали начальные веса, расписание, зашумлённые
+входы и состояние генератора. Для CE совпали конечные веса и
+результаты с ADR-0014. Между запусками менялись **сразу два фактора**,
+начальные веса и обучающий шум. Нельзя приписать расхождение одному
+из них. В held новые пары знакомых букв, фиксированные позиции и
+знакомые ключи. Повторные потоки не дают независимой выборки новых задач.
+
+### Основания R03
+
+- [Bourouis и соавт., с. 4, (5)–(6)](../../../sdlc/.arxiv/pdf/2612.16999v1.pdf#page=4)
+  совместили основную цель с InfoNCE для преобразованных Q и K.
+  В их задаче используются видео, PRoPE и 128 отрицательных примеров.
+  У нас обычный RoPE, штатный масштаб и один конкурирующий ключ
+  в позиции значения. Из работы взят принцип дополнительного обучения
+  Q и K. Ссылку на авторскую реализацию в локальном PDF не нашли.
+- [Catruna и Radoi, рис. 5 и с. 7–8](../../../sdlc/.arxiv/pdf/2607.15893v2.pdf#page=6)
+  анализировали взаимодействие Q и K в головах индукции при маскировании.
+  Это мотивирует раздельную проверку предпочтения и конечного ответа.
+  Ссылка на TransformerLens относится к библиотеке. Перенос результата
+  на Uniform из этой работы не следует.
+- Сверили [контроль перестановки у Boesch и соавт.](../../../sdlc/.arxiv/pdf/2609.34253v1.pdf#page=3)
+  с [кодом родственного опыта DualGoose](https://github.com/JIBSIL/dualgoose/blob/8ca624a465e22a26583716399ef9a216da1f5627/scripts/dg_c9_harden.py#L69-L162).
+  В `_derangement`, `make_batch` и `run_trial` переставленные значения
+  при старой цели служат отрицательным контролем. В нашей восьмёрке
+  цель меняется вместе со значением. При смене порядка целых фактов
+  она сохраняется. Это разные проверки.
+- [Guo и соавт., с. 4, табл. 1](../../../sdlc/.arxiv/pdf/2610.27580v1.pdf#page=4)
+  и [surgery.py](https://github.com/Guoyuchen1/dlm-factual-access/blob/5ef77a920e8bd01eefbf74dd995f87302fcc04c9/mechanism/surgery.py#L20-L109)
+  используют ограничение рёбер и подстановку активаций при оценке.
+  84% в таблице относятся к нормированному косвенному эффекту. Мы
+  не проводили такое вмешательство, поэтому ограничиваем выводы о
+  причинности. Внешний код не запускали и не переносили.
+
+## Воспроизведение
+
+В корне проекта модели, в том же CPU-окружении. Обучение в
+`train_products/binding-routing-v1` создаёт только отсутствующие веса.
+Для обучения с нуля используйте чистую копию проекта. Для отчёта
+указан новый путь. Проверки контрольных сумм рассчитаны на точное
+совпадение с прежним CPU-запуском, включая версию PyTorch и порядок
+операций. Локальный опыт выполнен на Python 3.10.8 и PyTorch 2.8.0+cu126
+с вычислениями только на CPU. На другом окружении сначала проверьте
+сохранённый журнал.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = ""
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+foreach ($seed in 17, 23, 42) {
+    python -B -m tools.compare_routing --fit-seed $seed
+    if ($LASTEXITCODE) { throw "Training or control check failed for $seed" }
+}
+python -B -m tools.compare_routing --workers 3 --output train_products/routing-check
+```
+
+<details>
+<summary>Проверка чисел без весов и обучения</summary>
+
+```python
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json, math
+from pathlib import Path
+from diffusion.binding_control import comparison_data, manifest
+from diffusion.sft import TOKENIZER, noomo_tokenizer
+
+d = Path("docs/experiments/binding-routing-v1")
+raw = (d/"report.json").read_bytes().replace(b"\r\n", b"\n")
+assert sha256(raw).hexdigest() == "31595aab8dcdeeea875d91130f586f9f8a309709b3a02c5da81c159965a77084"
+meta = json.loads(raw)
+raw = (d/"trials.jsonl").read_bytes()
+assert sha256(raw).hexdigest() == meta["trials_sha256"]
+assert meta["data_sha256"] == manifest()
+assert meta["tokenizer_sha256"] == sha256(TOKENIZER.read_bytes()).hexdigest()
+_, data = comparison_data(noomo_tokenizer())
+models = {(r["method"], r["seed"]): r for r in meta["runs"]}
+assert len(models) == len(meta["runs"]) == 6
+trials = list(map(json.loads, raw.splitlines()))
+index = {(t["method"], t["seed"], t["split"], t["decode_seed"]): t for t in trials}
+assert len(index) == len(trials) == 60
+primary = effect = True
+for seed in (17, 23, 42):
+    a, b = [models[m, seed] for m in ("ce", "ce_route")]
+    for field in ("initial_sha256", "schedule_sha256", "inputs_sha256", "rng_sha256"):
+        assert a[field] == b[field]
+    assert a["weights_sha256"] != b["weights_sha256"]
+    for split, limit in (("common", 90), ("held", 270)):
+        rows, block = data[split]
+        target = block.batch.tokens[:, -2:].tolist()
+        pairs, fours, eights = (defaultdict(list) for _ in range(3))
+        for i, r in enumerate(rows):
+            if len(r.order) == 2:
+                pairs[r.family, r.order, r.values].append(i)
+                fours[tuple(sorted(zip(r.order, r.values)))].append(i)
+                eights[r.family, tuple(sorted(r.values))].append(i)
+        for model in a, b:
+            s = model["summary"][split]
+            c, fam, combo, draws = (Counter() for _ in range(4))
+            mass, routes, nll = [], 0, []
+            first_ok = eos_ok = 0
+            for draw in range(101, 106):
+                key = seed, split, draw
+                t = index[(model["method"], *key)]
+                assert t["noise"] == index[("ce", *key)]["noise"]
+                ok = [x == y for x, y in zip(t["sample"], target, strict=True)]
+                c["single"] += sum(v for v, r in zip(ok, rows) if len(r.order) == 1)
+                c["double"] += sum(v for v, r in zip(ok, rows) if len(r.order) == 2)
+                for n, name, groups in ((2, "two", pairs), (4, "four", fours), (8, "eight", eights)):
+                    assert all(len(g) == n for g in groups.values())
+                    c[name] += sum(all(ok[i] for i in g) for g in groups.values())
+                for g in fours.values():
+                    won = all(ok[i] for i in g)
+                    r = rows[g[0]]
+                    fam[r.family] += won
+                    combo["".join(sorted(r.values))] += won
+                    draws[str(draw)] += won
+                for i, j in pairs.values():
+                    assert target[i] != target[j]
+                    assert all(t[f][i] == t[f][j] for f in ("hidden_first", "hidden_sample"))
+                    prefs = []
+                    for k in (i, j):
+                        w = t["attention"][k]
+                        mass.append(sum(w))
+                        z = rows[k].order.index(rows[k].query)
+                        nll.append(-math.log(w[z]/sum(w)))
+                        first_ok += t["first"][k] == target[k][0]
+                        eos_ok += t["sample"][k][1] == target[k][1]
+                        prefs.append(w[z] - w[1-z] > 2e-5)
+                    routes += all(prefs)
+            assert all(c[k] == s["counts"][k] for k in c)
+            assert len(mass) == 4*limit and math.isclose(sum(mass)/len(mass), s["mass"])
+            assert routes == s["routes"] and s["counts"]["four_n"] == limit
+            assert (dict(fam), dict(combo), dict(draws)) == (s["by_family"], s["by_combination"], s["by_draw"])
+            print(seed, split, model["method"], dict(c), routes, first_ok, eos_ok,
+                  round(sum(nll)/len(nll), 6))
+        old, new = [r["summary"][split]["counts"] for r in (a, b)]
+        primary &= new["four"] > old["four"] and new["single"] >= old["single"]
+        effect &= 10*new["four"] >= limit
+assert meta["verdict"] == {"primary": primary, "magnitude": primary and effect}
+```
+
+</details>
