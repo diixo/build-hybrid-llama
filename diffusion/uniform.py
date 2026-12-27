@@ -118,8 +118,13 @@ def reverse_probs(logits, observed, allowed, *, t, s):
 
 
 @torch.no_grad()
-def sample_uniform(model, prefix, valid, *, capacity, steps, generator=None):
-    """Generate a fixed-width window from random IDs, revisiting all slots at every step."""
+def sample_uniform(model, prefix, valid, *, capacity, steps, generator=None, final="sample", observe=None):
+    """Sample all positions. Optional final argmax applies to the reverse distribution.
+
+    A read-only observer receives (steps_left, input_ids, logits, probabilities, output_ids).
+    """
+    if final not in ("sample", "argmax") or (observe is not None and not callable(observe)):
+        raise ValueError("Expected a terminal rule and an optional callable observer")
     if prefix.ndim != 2 or valid.shape != prefix.shape or valid.dtype != torch.bool:
         raise ValueError("Expected prefix and boolean validity mask of shape [batch, length]")
     if steps < 1 or capacity < 1 or prefix.size(1) + capacity > model.config.block_size:
@@ -131,5 +136,11 @@ def sample_uniform(model, prefix, valid, *, capacity, steps, generator=None):
         tokens = torch.cat((prefix, answer), dim=1)
         logits = model(tokens, attention_mask=attention).logits[:, -capacity:]
         probs = reverse_probs(logits, answer, allowed, t=k / steps, s=(k - 1) / steps)
-        answer = torch.multinomial(probs.flatten(0, 1), 1, generator=generator).view_as(answer)
+        if k == 1 and final == "argmax":
+            chosen = probs.argmax(-1)
+        else:
+            chosen = torch.multinomial(probs.flatten(0, 1), 1, generator=generator).view_as(answer)
+        if observe is not None:
+            observe(k, answer, logits, probs, chosen)
+        answer = chosen
     return answer
