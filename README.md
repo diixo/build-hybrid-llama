@@ -371,6 +371,38 @@ and [token IDs and margins](docs/experiments/binding-gptr-v1/trials.jsonl).
 The [short calculation](docs/adr/0014-gptr-binding.md#граница-для-усиления-ответа-на-вопрос)
 checks what removing the preference for one letter could achieve at the first call.
 
+## Does a penalty for choosing the other value help?
+
+With `A = G, B = I` and a question about A, [the experiment](docs/adr/0015-binding-choice.md)
+adds a training penalty when I scores above G. It also penalizes near ties.
+The term is zero for single facts and EOS. Both models generate from the
+same full vocabulary without receiving a list of candidates.
+
+We trained six models from scratch on CPU. The three zero-weight controls
+reproduced the previous CE weights and all 30 prediction records.
+On the nine held-out value combinations, adding the penalty increased
+correct first-call pairs from 6 to 9 out of 1,620. Only one of those nine
+pairs still had both letters on top at the second call. Full answers with
+EOS fell from 4 to 2 pairs. The two runs passed different pairs.
+Neither passed a four-question group, even on shared training prompts.
+
+We keep ordinary CE as the reference. The [per-seed results](docs/experiments/binding-choice-v1/report.json)
+and [raw predictions](docs/experiments/binding-choice-v1/trials.jsonl)
+show how copy accuracy and letter preferences changed.
+To reproduce, run the commands below in the original CPU environment.
+Each fit command trains missing models and verifies existing checkpoints
+in `train_products/binding-choice-v1`. Use an unused output directory.
+
+```powershell
+python -m tools.compare_choice --fit-seed 17
+python -m tools.compare_choice --fit-seed 23
+python -m tools.compare_choice --fit-seed 42
+python -m tools.compare_choice --workers 3 --output train_products/choice-check
+```
+
+The [eight-call replay](docs/adr/0015-binding-choice.md#что-случилось-после-первого-вызова)
+uses the saved checkpoints and the committed traces.
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -410,6 +442,8 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Karanjai et al., *One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models* [2611.25895v1](docs/adr/0013-binding-probabilities.md#источники) | Appendix J informed the [matched-noise comparisons](diffusion/binding_experiment.py). | No repository link found in the local PDF. |
 | Vicentino, *Autoregressive vs. Masked Diffusion Language Models: A Controlled Comparison* [2603.22075v1](docs/adr/0014-gptr-binding.md#источники) | Table 1 informed our [control for data exposure and updates](diffusion/binding_control.py) when comparing GPT-R and Uniform. | [caiovicentino/arche](https://github.com/caiovicentino/arche) |
 | Kong, Lee and Jo, *Mechanism Shift During Post-training from Autoregressive to Masked Diffusion Language Models* [2601.14758v5](docs/adr/0014-gptr-binding.md#источники) | The component projections and Appendix A.1 helped us [separate first predictions from generation](tools/compare_binding.py) and use each model's output weights. | No repository link found in the local PDF. |
+| Oh et al., *Learning When Diffusion Language Models Should Regenerate* [2611.17320v2](docs/adr/0015-binding-choice.md#основания-r03) | Equations 4 and 5 motivated [adding a logistic ranking term](diffusion/training.py). We compare two letter logits from one prompt. The paper ranks trajectories. | [minhaeoh/DiVR](https://github.com/minhaeoh/DiVR) |
+| Du and Ma, *What Simple Readouts Miss in Continuous Language Diffusion* [2606.08810v3](docs/adr/0015-binding-choice.md#основания-r03) | The margin-loss ablation on p. 95 helped us [test the ranking loss separately from exact generation](tools/compare_choice.py). | [dodoxxb/continuous-language-readouts](https://github.com/dodoxxb/continuous-language-readouts) |
 
 Seven papers link to code on page 1. The two function links use revisions
 recorded in our [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl).
