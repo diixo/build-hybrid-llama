@@ -4,6 +4,10 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_compare_routing.py::test_pair_switch_requires_both_questions_and_four_requires_both_orders",
+    "tests/test_compare_routing.py::test_hidden_control_rejects_changed_noise_or_dependence_on_question",
+    "tests/test_compare_routing.py::test_gate_checks_every_split_and_seed_without_rounding",
+    "tests/test_compare_routing.py::test_native_prediction_and_hidden_sampler_on_untrained_cpu",
     "tests/test_binding_routing.py::test_route_labels_use_visible_keys_not_letters_or_clean_answers",
     "tests/test_binding_routing.py::test_route_penalty_derivative_and_mixed_denominator",
     "tests/test_binding_routing.py::test_route_backward_matches_whole_block_independent_rope",
