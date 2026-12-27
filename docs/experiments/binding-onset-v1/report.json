@@ -1,0 +1,2498 @@
+{
+  "experiment": "S06 first candidate entry",
+  "source_sha256": "4de37b5d00a016c8e994eb665737a8b8c67e12ed52739f54719ed1d1f18eac39",
+  "steps": 8,
+  "runs": [
+    {
+      "method": "ce",
+      "seed": 17,
+      "checkpoint": "varied-ce-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "fc65d5856f97c12ba728b34f5699cf7769375dca5ccaad77db9103173e71cb21",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            22,
+            20,
+            36,
+            26,
+            14,
+            9,
+            19,
+            30
+          ],
+          "outcomes": {
+            "same": {
+              "n": 176,
+              "shared": 176,
+              "exact": 0,
+              "follow": 146,
+              "retained": 146
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 4,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 803,
+            "rank": {
+              "same": 795,
+              "correct": 4,
+              "reversed": 4,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 98,
+              "other": 76,
+              "neither": 2
+            },
+            "error": 1.7839963850629914e-07,
+            "log_error": 2.331570572167152e-07,
+            "ideal_error": 6.783666297582869e-07,
+            "ideal_log_error": 2.810120416363304e-07,
+            "sum_error": 7.774571727736657e-06,
+            "top_same": 775,
+            "top_correct": 4,
+            "top_draw": 238,
+            "mode_same": 210,
+            "mode_correct": 0,
+            "mode_draw": 616,
+            "changed": 1146,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.42028102631289815,
+            "abs_D": 0.0014367860696680964,
+            "mass_p": 0.9498252303557765,
+            "mass_q": 0.21507255439683226,
+            "lower": 0.0,
+            "independent": 0.01788934704336463,
+            "upper": 0.08763227582826874
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 176,
+            "rank": {
+              "same": 174,
+              "correct": 1,
+              "reversed": 1,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 98,
+              "other": 76,
+              "neither": 2
+            },
+            "error": 1.7839963850629914e-07,
+            "log_error": 1.7559827281132812e-07,
+            "ideal_error": 3.783232298826267e-07,
+            "ideal_log_error": 2.1792134008435937e-07,
+            "sum_error": 3.8030396538601963e-06,
+            "top_same": 174,
+            "top_correct": 1,
+            "top_draw": 198,
+            "mode_same": 52,
+            "mode_correct": 0,
+            "mode_draw": 44,
+            "changed": 248,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.38666253740137274,
+            "abs_D": 0.0014837167479775169,
+            "mass_p": 0.9739102828637152,
+            "mass_q": 0.33916525199840014,
+            "lower": 0.0,
+            "independent": 0.04690358060147588,
+            "upper": 0.13748411861756307
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 0,
+          "by_step": [
+            56,
+            36,
+            80,
+            92,
+            58,
+            50,
+            36,
+            86
+          ],
+          "outcomes": {
+            "same": {
+              "n": 493,
+              "shared": 493,
+              "exact": 0,
+              "follow": 407,
+              "retained": 407
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 1,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 46,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2633,
+            "rank": {
+              "same": 2619,
+              "correct": 7,
+              "reversed": 7,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 413,
+              "other": 75,
+              "neither": 5
+            },
+            "error": 2.3262337456309012e-07,
+            "log_error": 2.4021974187604656e-07,
+            "ideal_error": 2.0273223019950937e-05,
+            "ideal_log_error": 3.436813762469626e-06,
+            "sum_error": 9.050800428411776e-05,
+            "top_same": 2579,
+            "top_correct": 7,
+            "top_draw": 911,
+            "mode_same": 670,
+            "mode_correct": 0,
+            "mode_draw": 2207,
+            "changed": 3843,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.2607600609250182,
+            "abs_D": 0.013917297181456522,
+            "mass_p": 0.8738896765169676,
+            "mass_q": 0.1947496502454454,
+            "lower": 0.0,
+            "independent": 0.006815999237580329,
+            "upper": 0.0332662087048892
+          },
+          "risk_apart": {
+            "n": 1,
+            "rank": {
+              "same": 1,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 1.3714859609104124e-08,
+            "log_error": 8.980166654737332e-08,
+            "ideal_error": 3.271595832299301e-07,
+            "ideal_log_error": 4.6465328296108055e-07,
+            "sum_error": 3.826060130407427e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 1,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 1,
+            "changed": 1,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.671216607093811,
+            "abs_D": 0.3236137628555298,
+            "mass_p": 0.4140683741555062,
+            "mass_q": 0.20203342523407541,
+            "lower": 0.0,
+            "independent": 1.2551336509027857e-09,
+            "upper": 5.300453853607223e-09
+          },
+          "entry_shared": {
+            "n": 493,
+            "rank": {
+              "same": 488,
+              "correct": 3,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 413,
+              "other": 75,
+              "neither": 5
+            },
+            "error": 2.3262337456309012e-07,
+            "log_error": 2.4021974187604656e-07,
+            "ideal_error": 2.0273223019950937e-05,
+            "ideal_log_error": 2.0189235501177905e-06,
+            "sum_error": 8.924625501549599e-05,
+            "top_same": 488,
+            "top_correct": 3,
+            "top_draw": 831,
+            "mode_same": 152,
+            "mode_correct": 0,
+            "mode_draw": 252,
+            "changed": 682,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.4132658700188565,
+            "abs_D": 0.013942200562049603,
+            "mass_p": 0.8987630791763896,
+            "mass_q": 0.3088607149446654,
+            "lower": 0.0,
+            "independent": 0.015392174492064025,
+            "upper": 0.04495300098112642
+          },
+          "entry_apart": {
+            "n": 1,
+            "rank": {
+              "same": 1,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 1.3714859609104124e-08,
+            "log_error": 8.980166654737332e-08,
+            "ideal_error": 3.271595832299301e-07,
+            "ideal_log_error": 4.6465328296108055e-07,
+            "sum_error": 3.826060130407427e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 1,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 1,
+            "changed": 1,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.671216607093811,
+            "abs_D": 0.3236137628555298,
+            "mass_p": 0.4140683741555062,
+            "mass_q": 0.20203342523407541,
+            "lower": 0.0,
+            "independent": 1.2551336509027857e-09,
+            "upper": 5.300453853607223e-09
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 17,
+      "checkpoint": "varied-ce-choice-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "575e1721acdd0f8d7b58fa675912689ea7faa180b789e700ab0cb6bac7e2a144",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            20,
+            14,
+            28,
+            26,
+            26,
+            8,
+            16,
+            30
+          ],
+          "outcomes": {
+            "same": {
+              "n": 168,
+              "shared": 168,
+              "exact": 0,
+              "follow": 138,
+              "retained": 138
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 12,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 862,
+            "rank": {
+              "same": 862,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 104,
+              "other": 64,
+              "neither": 0
+            },
+            "error": 1.9534620898653543e-07,
+            "log_error": 2.143700927881298e-07,
+            "ideal_error": 4.7114914363266536e-06,
+            "ideal_log_error": 2.6283997733855813e-07,
+            "sum_error": 3.9680082196014155e-05,
+            "top_same": 818,
+            "top_correct": 0,
+            "top_draw": 296,
+            "mode_same": 210,
+            "mode_correct": 0,
+            "mode_draw": 708,
+            "changed": 1216,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.7674145336217504,
+            "abs_D": 0.002693993032946664,
+            "mass_p": 0.897312936450812,
+            "mass_q": 0.20000234641538134,
+            "lower": 0.0,
+            "independent": 0.01324021767765791,
+            "upper": 0.06526674606578782
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 168,
+            "rank": {
+              "same": 168,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 104,
+              "other": 64,
+              "neither": 0
+            },
+            "error": 1.9534620898653543e-07,
+            "log_error": 1.7399003660045764e-07,
+            "ideal_error": 3.986611929268635e-06,
+            "ideal_log_error": 1.897569728015469e-07,
+            "sum_error": 2.7434946542115313e-05,
+            "top_same": 168,
+            "top_correct": 0,
+            "top_draw": 208,
+            "mode_same": 50,
+            "mode_correct": 0,
+            "mode_draw": 48,
+            "changed": 236,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.6661288057054792,
+            "abs_D": 0.0017136761120387486,
+            "mass_p": 0.9447048472878092,
+            "mass_q": 0.33294686932294143,
+            "lower": 0.0,
+            "independent": 0.03746323198759995,
+            "upper": 0.11061085654156548
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 1,
+          "by_step": [
+            52,
+            38,
+            64,
+            102,
+            74,
+            35,
+            26,
+            111
+          ],
+          "outcomes": {
+            "same": {
+              "n": 500,
+              "shared": 500,
+              "exact": 0,
+              "follow": 389,
+              "retained": 389
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 2,
+              "shared": 2,
+              "exact": 1,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 38,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2682,
+            "rank": {
+              "same": 2675,
+              "correct": 5,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 427,
+              "other": 71,
+              "neither": 2
+            },
+            "error": 2.0035794168205e-07,
+            "log_error": 2.1756321899601971e-07,
+            "ideal_error": 5.226955863080196e-06,
+            "ideal_log_error": 6.9482876696724816e-06,
+            "sum_error": 8.438707863334116e-05,
+            "top_same": 2541,
+            "top_correct": 5,
+            "top_draw": 1125,
+            "mode_same": 673,
+            "mode_correct": 1,
+            "mode_draw": 2320,
+            "changed": 3748,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 3.2532607969466114,
+            "abs_D": 0.01671381987003494,
+            "mass_p": 0.8496718664200256,
+            "mass_q": 0.19157500702631108,
+            "lower": 0.0,
+            "independent": 0.0044466480648862805,
+            "upper": 0.021146629477237208
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 502,
+            "rank": {
+              "same": 500,
+              "correct": 1,
+              "reversed": 1,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 427,
+              "other": 71,
+              "neither": 2
+            },
+            "error": 2.0035794168205e-07,
+            "log_error": 1.8740851004395154e-07,
+            "ideal_error": 5.10972477413274e-06,
+            "ideal_log_error": 1.9793715466676076e-06,
+            "sum_error": 3.0269103184821233e-05,
+            "top_same": 500,
+            "top_correct": 1,
+            "top_draw": 857,
+            "mode_same": 167,
+            "mode_correct": 0,
+            "mode_draw": 284,
+            "changed": 670,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 3.42623484704599,
+            "abs_D": 0.015256706936900835,
+            "mass_p": 0.8938071075594204,
+            "mass_q": 0.32616902550993637,
+            "lower": 0.0,
+            "independent": 0.012438874031357556,
+            "upper": 0.03430475714479423
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        }
+      }
+    },
+    {
+      "method": "ce",
+      "seed": 23,
+      "checkpoint": "varied-ce-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "4801af5e8b95a64de8cb2e3eb1646545a157c62df959182200e7c42987e0a7e6",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            24,
+            16,
+            34,
+            22,
+            20,
+            12,
+            20,
+            28
+          ],
+          "outcomes": {
+            "same": {
+              "n": 174,
+              "shared": 174,
+              "exact": 0,
+              "follow": 146,
+              "retained": 146
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 2,
+              "shared": 2,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 4,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 814,
+            "rank": {
+              "same": 807,
+              "correct": 4,
+              "reversed": 3,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 92,
+              "other": 82,
+              "neither": 0
+            },
+            "error": 1.5722081048163972e-07,
+            "log_error": 2.248812980276682e-07,
+            "ideal_error": 6.515433911835622e-07,
+            "ideal_log_error": 2.574668407362424e-07,
+            "sum_error": 1.982864278105012e-05,
+            "top_same": 787,
+            "top_correct": 4,
+            "top_draw": 226,
+            "mode_same": 202,
+            "mode_correct": 3,
+            "mode_draw": 646,
+            "changed": 1172,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.4092665840425421,
+            "abs_D": 0.002419844013467175,
+            "mass_p": 0.9389392393274834,
+            "mass_q": 0.2079078621183811,
+            "lower": 0.0,
+            "independent": 0.01578464583061417,
+            "upper": 0.08405641024775037
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 176,
+            "rank": {
+              "same": 176,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 92,
+              "other": 82,
+              "neither": 0
+            },
+            "error": 1.5722081048163972e-07,
+            "log_error": 2.248812980276682e-07,
+            "ideal_error": 4.181801190883405e-07,
+            "ideal_log_error": 2.574668407362424e-07,
+            "sum_error": 3.834267680247194e-06,
+            "top_same": 176,
+            "top_correct": 0,
+            "top_draw": 186,
+            "mode_same": 52,
+            "mode_correct": 0,
+            "mode_draw": 42,
+            "changed": 248,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.41355009512467816,
+            "abs_D": 0.002324841239235618,
+            "mass_p": 0.9610716917329035,
+            "mass_q": 0.32388858569108625,
+            "lower": 0.0,
+            "independent": 0.04042762783986236,
+            "upper": 0.1300877387190915
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 1,
+          "by_step": [
+            46,
+            46,
+            84,
+            83,
+            66,
+            42,
+            40,
+            101
+          ],
+          "outcomes": {
+            "same": {
+              "n": 500,
+              "shared": 500,
+              "exact": 0,
+              "follow": 402,
+              "retained": 402
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 7,
+              "shared": 7,
+              "exact": 1,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 32,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2648,
+            "rank": {
+              "same": 2594,
+              "correct": 27,
+              "reversed": 27,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 458,
+              "other": 35,
+              "neither": 7
+            },
+            "error": 2.152592398774189e-07,
+            "log_error": 2.329310961890485e-07,
+            "ideal_error": 2.0524945020639063e-05,
+            "ideal_log_error": 6.66061884224689e-06,
+            "sum_error": 9.304683161914795e-05,
+            "top_same": 2490,
+            "top_correct": 17,
+            "top_draw": 1173,
+            "mode_same": 670,
+            "mode_correct": 5,
+            "mode_draw": 2256,
+            "changed": 3691,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.368359968291309,
+            "abs_D": 0.028223715339902665,
+            "mass_p": 0.8396376848267114,
+            "mass_q": 0.19105564483992787,
+            "lower": 0.0,
+            "independent": 0.007154362852393043,
+            "upper": 0.03414819986076063
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 508,
+            "rank": {
+              "same": 501,
+              "correct": 3,
+              "reversed": 4,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 458,
+              "other": 35,
+              "neither": 7
+            },
+            "error": 2.152592398774189e-07,
+            "log_error": 2.1494307111957767e-07,
+            "ideal_error": 2.0322845005082968e-05,
+            "ideal_log_error": 6.472789232603304e-06,
+            "sum_error": 8.959180733114636e-05,
+            "top_same": 501,
+            "top_correct": 3,
+            "top_draw": 929,
+            "mode_same": 154,
+            "mode_correct": 0,
+            "mode_draw": 291,
+            "changed": 706,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.542241697705637,
+            "abs_D": 0.03035567172868984,
+            "mass_p": 0.8777276554330814,
+            "mass_q": 0.32350927470405455,
+            "lower": 0.0,
+            "independent": 0.020275407174854803,
+            "upper": 0.056160192045210826
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 23,
+      "checkpoint": "varied-ce-choice-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "9855cf39906b29b53c1916f78af20aa4b549d0e92f730e9e1ae10ae32017f2b2",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            21,
+            16,
+            34,
+            24,
+            18,
+            12,
+            20,
+            30
+          ],
+          "outcomes": {
+            "same": {
+              "n": 174,
+              "shared": 174,
+              "exact": 0,
+              "follow": 144,
+              "retained": 144
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 5,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 833,
+            "rank": {
+              "same": 825,
+              "correct": 4,
+              "reversed": 4,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 114,
+              "other": 59,
+              "neither": 1
+            },
+            "error": 1.4659270219929965e-07,
+            "log_error": 2.002591461547354e-07,
+            "ideal_error": 1.02047910299774e-06,
+            "ideal_log_error": 2.60591739298377e-07,
+            "sum_error": 3.075310621269978e-05,
+            "top_same": 800,
+            "top_correct": 4,
+            "top_draw": 279,
+            "mode_same": 207,
+            "mode_correct": 1,
+            "mode_draw": 686,
+            "changed": 1196,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.4803835074870097,
+            "abs_D": 0.007921804757822318,
+            "mass_p": 0.9190691420854652,
+            "mass_q": 0.20664372954080246,
+            "lower": 0.0,
+            "independent": 0.015523361665434561,
+            "upper": 0.08061867817485574
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 175,
+            "rank": {
+              "same": 174,
+              "correct": 1,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 114,
+              "other": 59,
+              "neither": 1
+            },
+            "error": 1.4659270219929965e-07,
+            "log_error": 1.677033409919204e-07,
+            "ideal_error": 1.02047910299774e-06,
+            "ideal_log_error": 2.0636161668363684e-07,
+            "sum_error": 6.3530979090842266e-06,
+            "top_same": 174,
+            "top_correct": 1,
+            "top_draw": 229,
+            "mode_same": 51,
+            "mode_correct": 0,
+            "mode_draw": 60,
+            "changed": 248,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.47877323423113144,
+            "abs_D": 0.00646021979195731,
+            "mass_p": 0.9483306646553293,
+            "mass_q": 0.33169249919376204,
+            "lower": 0.0,
+            "independent": 0.04149910454075906,
+            "upper": 0.12919270145041603
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 1,
+          "by_step": [
+            52,
+            36,
+            81,
+            72,
+            52,
+            40,
+            30,
+            99
+          ],
+          "outcomes": {
+            "same": {
+              "n": 454,
+              "shared": 454,
+              "exact": 0,
+              "follow": 358,
+              "retained": 358
+            },
+            "correct": {
+              "n": 1,
+              "shared": 1,
+              "exact": 1,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 6,
+              "shared": 5,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 78,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2779,
+            "rank": {
+              "same": 2732,
+              "correct": 20,
+              "reversed": 27,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 339,
+              "other": 104,
+              "neither": 11
+            },
+            "error": 1.7401626251078994e-07,
+            "log_error": 2.0826032054444e-07,
+            "ideal_error": 6.730164234192149e-06,
+            "ideal_log_error": 1.052978436888452e-06,
+            "sum_error": 3.9734563923587984e-05,
+            "top_same": 2458,
+            "top_correct": 19,
+            "top_draw": 1243,
+            "mode_same": 636,
+            "mode_correct": 7,
+            "mode_draw": 2582,
+            "changed": 3708,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 1.2639723677736427,
+            "abs_D": 0.02056801821011011,
+            "mass_p": 0.7383757446227637,
+            "mass_q": 0.170873447749323,
+            "lower": 0.0,
+            "independent": 0.008732058733915724,
+            "upper": 0.04278521888498871
+          },
+          "risk_apart": {
+            "n": 2,
+            "rank": {
+              "same": 0,
+              "correct": 0,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 8.871237910934582e-09,
+            "log_error": 5.549094961310175e-08,
+            "ideal_error": 4.924822044616306e-07,
+            "ideal_log_error": 2.76078569783067e-07,
+            "sum_error": 3.378939346276866e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 3,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 2,
+            "changed": 2,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.7241450548171997,
+            "abs_D": 0.8560644388198853,
+            "mass_p": 0.37445191175352116,
+            "mass_q": 0.05733262067066569,
+            "lower": 0.0,
+            "independent": 1.3030130807851016e-09,
+            "upper": 6.979244915328309e-08
+          },
+          "entry_shared": {
+            "n": 461,
+            "rank": {
+              "same": 450,
+              "correct": 4,
+              "reversed": 7,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 339,
+              "other": 104,
+              "neither": 11
+            },
+            "error": 1.7401626251078994e-07,
+            "log_error": 2.0647596032929982e-07,
+            "ideal_error": 6.426334587583682e-06,
+            "ideal_log_error": 2.4135895682064756e-07,
+            "sum_error": 3.3893767195536384e-05,
+            "top_same": 450,
+            "top_correct": 4,
+            "top_draw": 693,
+            "mode_same": 147,
+            "mode_correct": 2,
+            "mode_draw": 220,
+            "changed": 620,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 1.4275101689609684,
+            "abs_D": 0.01598841559602485,
+            "mass_p": 0.830262855010225,
+            "mass_q": 0.3139037876733359,
+            "lower": 0.0,
+            "independent": 0.028098803964915892,
+            "upper": 0.07786722582867955
+          },
+          "entry_apart": {
+            "n": 1,
+            "rank": {
+              "same": 0,
+              "correct": 0,
+              "reversed": 1,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 8.871237910934582e-09,
+            "log_error": 4.860380586890756e-08,
+            "ideal_error": 4.924822044616306e-07,
+            "ideal_log_error": 1.059292920047028e-07,
+            "sum_error": 3.375604322286563e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 2,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 1,
+            "changed": 1,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.6601545810699463,
+            "abs_D": 0.7838470935821533,
+            "mass_p": 0.37072353200451763,
+            "mass_q": 0.06110967726011296,
+            "lower": 0.0,
+            "independent": 1.0887240346812698e-09,
+            "upper": 4.6645887152863e-08
+          }
+        }
+      }
+    },
+    {
+      "method": "ce",
+      "seed": 42,
+      "checkpoint": "varied-ce-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "c2232ef5f9b93a84dbe4f4cddc254298cacff6549cad3de16190a74a82fc73c1",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            22,
+            14,
+            32,
+            26,
+            16,
+            16,
+            20,
+            30
+          ],
+          "outcomes": {
+            "same": {
+              "n": 176,
+              "shared": 176,
+              "exact": 0,
+              "follow": 146,
+              "retained": 146
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 4,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 838,
+            "rank": {
+              "same": 823,
+              "correct": 6,
+              "reversed": 9,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 105,
+              "other": 66,
+              "neither": 5
+            },
+            "error": 1.407976072398398e-07,
+            "log_error": 2.534309024859738e-07,
+            "ideal_error": 2.133358882716596e-06,
+            "ideal_log_error": 7.391706553505628e-07,
+            "sum_error": 3.306372251543621e-05,
+            "top_same": 803,
+            "top_correct": 6,
+            "top_draw": 255,
+            "mode_same": 208,
+            "mode_correct": 0,
+            "mode_draw": 696,
+            "changed": 1220,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.48050937419290474,
+            "abs_D": 0.011783773119523588,
+            "mass_p": 0.9477813958472548,
+            "mass_q": 0.21310489841722027,
+            "lower": 0.0,
+            "independent": 0.01661002975227711,
+            "upper": 0.08353315923753633
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 176,
+            "rank": {
+              "same": 171,
+              "correct": 1,
+              "reversed": 4,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 105,
+              "other": 66,
+              "neither": 5
+            },
+            "error": 1.407976072398398e-07,
+            "log_error": 2.0049496507468234e-07,
+            "ideal_error": 2.133358882716596e-06,
+            "ideal_log_error": 2.0876333062247454e-07,
+            "sum_error": 1.2073790436772924e-05,
+            "top_same": 171,
+            "top_correct": 1,
+            "top_draw": 215,
+            "mode_same": 50,
+            "mode_correct": 0,
+            "mode_draw": 60,
+            "changed": 252,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.45581806789744983,
+            "abs_D": 0.01218314062465321,
+            "mass_p": 0.9706377852517509,
+            "mass_q": 0.34041854834967206,
+            "lower": 0.0,
+            "independent": 0.04428719882945143,
+            "upper": 0.1332990607267923
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 3,
+          "by_step": [
+            55,
+            40,
+            75,
+            82,
+            48,
+            42,
+            38,
+            106
+          ],
+          "outcomes": {
+            "same": {
+              "n": 469,
+              "shared": 469,
+              "exact": 0,
+              "follow": 368,
+              "retained": 368
+            },
+            "correct": {
+              "n": 1,
+              "shared": 1,
+              "exact": 1,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 15,
+              "shared": 11,
+              "exact": 2,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 54,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2721,
+            "rank": {
+              "same": 2705,
+              "correct": 9,
+              "reversed": 7,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 375,
+              "other": 89,
+              "neither": 5
+            },
+            "error": 2.3302914842204814e-07,
+            "log_error": 2.3328980214287753e-07,
+            "ideal_error": 6.257149628818848e-06,
+            "ideal_log_error": 1.1005651732176602e-06,
+            "sum_error": 3.9410160059816235e-05,
+            "top_same": 2561,
+            "top_correct": 9,
+            "top_draw": 1053,
+            "mode_same": 652,
+            "mode_correct": 2,
+            "mode_draw": 2488,
+            "changed": 3842,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 1.5088276907347091,
+            "abs_D": 0.023325317837393753,
+            "mass_p": 0.8526051163355577,
+            "mass_q": 0.1931250769273128,
+            "lower": 0.0,
+            "independent": 0.008852524595076797,
+            "upper": 0.04058187386383207
+          },
+          "risk_apart": {
+            "n": 5,
+            "rank": {
+              "same": 2,
+              "correct": 1,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 3.5159309463850263e-08,
+            "log_error": 1.2202159749286068e-07,
+            "ideal_error": 3.199248229335261e-06,
+            "ideal_log_error": 1.8045063798766137e-07,
+            "sum_error": 3.774798133093782e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 6,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 7,
+            "changed": 2,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.9254356384277344,
+            "abs_D": 1.0565564155578613,
+            "mass_p": 0.41979028799593954,
+            "mass_q": 0.2631222137047396,
+            "lower": 0.0,
+            "independent": 4.491949414539794e-09,
+            "upper": 1.511162412981548e-08
+          },
+          "entry_shared": {
+            "n": 482,
+            "rank": {
+              "same": 477,
+              "correct": 3,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 375,
+              "other": 89,
+              "neither": 5
+            },
+            "error": 2.3302914842204814e-07,
+            "log_error": 2.2418657819045507e-07,
+            "ideal_error": 6.257149628818848e-06,
+            "ideal_log_error": 2.3666364956653752e-07,
+            "sum_error": 2.95121294655587e-05,
+            "top_same": 477,
+            "top_correct": 3,
+            "top_draw": 765,
+            "mode_same": 153,
+            "mode_correct": 1,
+            "mode_draw": 251,
+            "changed": 654,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 1.558157009207856,
+            "abs_D": 0.0253506414128537,
+            "mass_p": 0.9063997221809178,
+            "mass_q": 0.3291870395974662,
+            "lower": 0.0,
+            "independent": 0.025394783288264385,
+            "upper": 0.06768545251498115
+          },
+          "entry_apart": {
+            "n": 4,
+            "rank": {
+              "same": 1,
+              "correct": 1,
+              "reversed": 2,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 3.5159309463850263e-08,
+            "log_error": 1.2202159749286068e-07,
+            "ideal_error": 3.199248229335261e-06,
+            "ideal_log_error": 1.8045063798766137e-07,
+            "sum_error": 3.774798133093782e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 5,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 5,
+            "changed": 1,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.7244447469711304,
+            "abs_D": 0.9270644187927246,
+            "mass_p": 0.4056147833439129,
+            "mass_q": 0.29955299743014796,
+            "lower": 0.0,
+            "independent": 4.2514751636262434e-09,
+            "upper": 1.2869122878456096e-08
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 42,
+      "checkpoint": "varied-ce-choice-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "53fa09297a3e44143d65332bb7a5421eab1a50232801bb8b8cdb75e5f2100cab",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+      "summary": {
+        "common": {
+          "pairs": 180,
+          "exact": 0,
+          "by_step": [
+            24,
+            12,
+            37,
+            22,
+            16,
+            14,
+            21,
+            30
+          ],
+          "outcomes": {
+            "same": {
+              "n": 175,
+              "shared": 175,
+              "exact": 0,
+              "follow": 145,
+              "retained": 145
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 4,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 830,
+            "rank": {
+              "same": 829,
+              "correct": 0,
+              "reversed": 1,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 89,
+              "other": 86,
+              "neither": 0
+            },
+            "error": 1.2858339504262517e-07,
+            "log_error": 2.105577898703359e-07,
+            "ideal_error": 5.489438808931046e-07,
+            "ideal_log_error": 6.397816640912879e-07,
+            "sum_error": 3.550161166288035e-05,
+            "top_same": 809,
+            "top_correct": 0,
+            "top_draw": 219,
+            "mode_same": 207,
+            "mode_correct": 0,
+            "mode_draw": 673,
+            "changed": 1204,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.3447801174887692,
+            "abs_D": 0.004137063170053873,
+            "mass_p": 0.9347120576611234,
+            "mass_q": 0.21060454623572658,
+            "lower": 0.0,
+            "independent": 0.017071135573046497,
+            "upper": 0.08850103375559305
+          },
+          "risk_apart": {
+            "n": 0
+          },
+          "entry_shared": {
+            "n": 176,
+            "rank": {
+              "same": 176,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 89,
+              "other": 86,
+              "neither": 0
+            },
+            "error": 1.2858339504262517e-07,
+            "log_error": 1.6393015922488985e-07,
+            "ideal_error": 4.2771530009422243e-07,
+            "ideal_log_error": 1.686271802192607e-07,
+            "sum_error": 3.93069892368203e-06,
+            "top_same": 176,
+            "top_correct": 0,
+            "top_draw": 179,
+            "mode_same": 52,
+            "mode_correct": 0,
+            "mode_draw": 41,
+            "changed": 248,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 0.32680088552561676,
+            "abs_D": 0.0038962608033960514,
+            "mass_p": 0.9572949835994923,
+            "mass_q": 0.33462889085058123,
+            "lower": 0.0,
+            "independent": 0.04526910631145879,
+            "upper": 0.14083983562886715
+          },
+          "entry_apart": {
+            "n": 0
+          }
+        },
+        "held": {
+          "pairs": 540,
+          "exact": 0,
+          "by_step": [
+            50,
+            32,
+            76,
+            67,
+            50,
+            48,
+            28,
+            67
+          ],
+          "outcomes": {
+            "same": {
+              "n": 415,
+              "shared": 415,
+              "exact": 0,
+              "follow": 349,
+              "retained": 349
+            },
+            "correct": {
+              "n": 0,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "reversed": {
+              "n": 1,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "one": {
+              "n": 2,
+              "shared": 1,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            },
+            "none": {
+              "n": 122,
+              "shared": 0,
+              "exact": 0,
+              "follow": 0,
+              "retained": 0
+            }
+          },
+          "risk_shared": {
+            "n": 2854,
+            "rank": {
+              "same": 2819,
+              "correct": 17,
+              "reversed": 18,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 344,
+              "other": 68,
+              "neither": 3
+            },
+            "error": 1.7118570883045692e-07,
+            "log_error": 2.6292310550957154e-07,
+            "ideal_error": 8.67646276456191e-06,
+            "ideal_log_error": 7.34295121862516e-06,
+            "sum_error": 7.461694756116799e-05,
+            "top_same": 2481,
+            "top_correct": 3,
+            "top_draw": 1394,
+            "mode_same": 641,
+            "mode_correct": 2,
+            "mode_draw": 2684,
+            "changed": 3712,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.1533839431941804,
+            "abs_D": 0.012352588716385325,
+            "mass_p": 0.7084006961894591,
+            "mass_q": 0.15765247823182502,
+            "lower": 0.0,
+            "independent": 0.005313384699816347,
+            "upper": 0.028658143734789476
+          },
+          "risk_apart": {
+            "n": 2,
+            "rank": {
+              "same": 2,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 3.475996310231544e-08,
+            "log_error": 1.1834190516424314e-07,
+            "ideal_error": 6.976489856647117e-07,
+            "ideal_log_error": 7.500385983405522e-07,
+            "sum_error": 1.5785880414398434e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 3,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 3,
+            "changed": 2,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 3.0356684923171997,
+            "abs_D": 1.6134861707687378,
+            "mass_p": 0.3650522347895161,
+            "mass_q": 0.06644774568378797,
+            "lower": 0.0,
+            "independent": 5.737534161432815e-11,
+            "upper": 4.61183802258347e-08
+          },
+          "entry_shared": {
+            "n": 417,
+            "rank": {
+              "same": 414,
+              "correct": 2,
+              "reversed": 1,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 344,
+              "other": 68,
+              "neither": 3
+            },
+            "error": 1.7118570883045692e-07,
+            "log_error": 1.8712337501725074e-07,
+            "ideal_error": 7.106176559357191e-06,
+            "ideal_log_error": 2.837795251231512e-06,
+            "sum_error": 6.75695867933257e-05,
+            "top_same": 414,
+            "top_correct": 2,
+            "top_draw": 693,
+            "mode_same": 119,
+            "mode_correct": 1,
+            "mode_draw": 195,
+            "changed": 592,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 2.244027776397961,
+            "abs_D": 0.00744517015324508,
+            "mass_p": 0.8286579041333814,
+            "mass_q": 0.28362338377510177,
+            "lower": 0.0,
+            "independent": 0.01535958608829352,
+            "upper": 0.04968518362137265
+          },
+          "entry_apart": {
+            "n": 1,
+            "rank": {
+              "same": 1,
+              "correct": 0,
+              "reversed": 0,
+              "tie": 0
+            },
+            "common_draw": {
+              "favored": 0,
+              "other": 0,
+              "neither": 0
+            },
+            "error": 3.475996310231544e-08,
+            "log_error": 2.5877570308807663e-08,
+            "ideal_error": 6.976489856647117e-07,
+            "ideal_log_error": 5.869931491986335e-07,
+            "sum_error": 1.5785880414398434e-05,
+            "top_same": 0,
+            "top_correct": 0,
+            "top_draw": 2,
+            "mode_same": 0,
+            "mode_correct": 0,
+            "mode_draw": 1,
+            "changed": 1,
+            "q_ties": 0,
+            "flips": 0,
+            "abs_B": 3.0356684923171997,
+            "abs_D": 1.6134861707687378,
+            "mass_p": 0.3650522347895161,
+            "mass_q": 0.07246118068609775,
+            "lower": 0.0,
+            "independent": 5.072822704706247e-11,
+            "upper": 3.6765250399639626e-08
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "ce/common": {
+      "pairs": 540,
+      "exact": 0,
+      "by_step": [
+        68,
+        50,
+        102,
+        74,
+        50,
+        37,
+        59,
+        88
+      ],
+      "outcomes": {
+        "same": {
+          "n": 526,
+          "shared": 526,
+          "exact": 0,
+          "follow": 438,
+          "retained": 438
+        },
+        "correct": {
+          "n": 0,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "reversed": {
+          "n": 0,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "one": {
+          "n": 2,
+          "shared": 2,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "none": {
+          "n": 12,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        }
+      },
+      "risk_shared": {
+        "n": 2455,
+        "rank": {
+          "same": 2425,
+          "correct": 14,
+          "reversed": 16,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 295,
+          "other": 224,
+          "neither": 7
+        },
+        "error": 1.7839963850629914e-07,
+        "log_error": 2.534309024859738e-07,
+        "ideal_error": 2.133358882716596e-06,
+        "ideal_log_error": 7.391706553505628e-07,
+        "sum_error": 3.306372251543621e-05,
+        "top_same": 2365,
+        "top_correct": 14,
+        "top_draw": 719,
+        "mode_same": 620,
+        "mode_correct": 3,
+        "mode_draw": 1958,
+        "changed": 3538,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.4371875841603017,
+        "abs_D": 0.0052946208208010295,
+        "mass_p": 0.9455181305532626,
+        "mass_q": 0.21202532212572264,
+        "lower": 0.0,
+        "independent": 0.016754807460020348,
+        "upper": 0.08504742275878781
+      },
+      "risk_apart": {
+        "n": 0
+      },
+      "entry_shared": {
+        "n": 528,
+        "rank": {
+          "same": 521,
+          "correct": 2,
+          "reversed": 5,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 295,
+          "other": 224,
+          "neither": 7
+        },
+        "error": 1.7839963850629914e-07,
+        "log_error": 2.248812980276682e-07,
+        "ideal_error": 2.133358882716596e-06,
+        "ideal_log_error": 2.574668407362424e-07,
+        "sum_error": 1.2073790436772924e-05,
+        "top_same": 521,
+        "top_correct": 2,
+        "top_draw": 599,
+        "mode_same": 154,
+        "mode_correct": 0,
+        "mode_draw": 146,
+        "changed": 748,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.41867690014116693,
+        "abs_D": 0.005330566203955448,
+        "mass_p": 0.9685399199494565,
+        "mass_q": 0.33449079534638615,
+        "lower": 0.0,
+        "independent": 0.043872802423596556,
+        "upper": 0.1336236393544823
+      },
+      "entry_apart": {
+        "n": 0
+      }
+    },
+    "ce/held": {
+      "pairs": 1620,
+      "exact": 4,
+      "by_step": [
+        157,
+        122,
+        239,
+        257,
+        172,
+        134,
+        114,
+        293
+      ],
+      "outcomes": {
+        "same": {
+          "n": 1462,
+          "shared": 1462,
+          "exact": 0,
+          "follow": 1177,
+          "retained": 1177
+        },
+        "correct": {
+          "n": 1,
+          "shared": 1,
+          "exact": 1,
+          "follow": 0,
+          "retained": 0
+        },
+        "reversed": {
+          "n": 2,
+          "shared": 2,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "one": {
+          "n": 23,
+          "shared": 18,
+          "exact": 3,
+          "follow": 0,
+          "retained": 0
+        },
+        "none": {
+          "n": 132,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        }
+      },
+      "risk_shared": {
+        "n": 8002,
+        "rank": {
+          "same": 7918,
+          "correct": 43,
+          "reversed": 41,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 1246,
+          "other": 199,
+          "neither": 17
+        },
+        "error": 2.3302914842204814e-07,
+        "log_error": 2.4021974187604656e-07,
+        "ideal_error": 2.0524945020639063e-05,
+        "ideal_log_error": 6.66061884224689e-06,
+        "sum_error": 9.304683161914795e-05,
+        "top_same": 7630,
+        "top_correct": 33,
+        "top_draw": 3137,
+        "mode_same": 1992,
+        "mode_correct": 7,
+        "mode_draw": 6951,
+        "changed": 11376,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 2.040679652954274,
+        "abs_D": 0.02185064128147784,
+        "mass_p": 0.8553174992800999,
+        "mass_q": 0.19297482016390963,
+        "lower": 0.0,
+        "independent": 0.007620469663695295,
+        "upper": 0.03604569351846469
+      },
+      "risk_apart": {
+        "n": 6,
+        "rank": {
+          "same": 3,
+          "correct": 1,
+          "reversed": 2,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 0,
+          "other": 0,
+          "neither": 0
+        },
+        "error": 3.5159309463850263e-08,
+        "log_error": 1.2202159749286068e-07,
+        "ideal_error": 3.199248229335261e-06,
+        "ideal_log_error": 4.6465328296108055e-07,
+        "sum_error": 3.826060130407427e-05,
+        "top_same": 0,
+        "top_correct": 0,
+        "top_draw": 7,
+        "mode_same": 0,
+        "mode_correct": 0,
+        "mode_draw": 8,
+        "changed": 3,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.8830657998720804,
+        "abs_D": 0.9343993067741394,
+        "mass_p": 0.4188366356892006,
+        "mass_q": 0.25294074895962887,
+        "lower": 0.0,
+        "independent": 3.9524801206002925e-09,
+        "upper": 1.3476429083780772e-08
+      },
+      "entry_shared": {
+        "n": 1483,
+        "rank": {
+          "same": 1466,
+          "correct": 9,
+          "reversed": 8,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 1246,
+          "other": 199,
+          "neither": 17
+        },
+        "error": 2.3302914842204814e-07,
+        "log_error": 2.4021974187604656e-07,
+        "ideal_error": 2.0322845005082968e-05,
+        "ideal_log_error": 6.472789232603304e-06,
+        "sum_error": 8.959180733114636e-05,
+        "top_same": 1466,
+        "top_correct": 9,
+        "top_draw": 2525,
+        "mode_same": 459,
+        "mode_correct": 1,
+        "mode_draw": 794,
+        "changed": 2042,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 2.179521601343187,
+        "abs_D": 0.023272552445219405,
+        "mass_p": 0.8940394558902008,
+        "mass_q": 0.3204849609597832,
+        "lower": 0.0,
+        "independent": 0.0203159368943744,
+        "upper": 0.05618044177672511
+      },
+      "entry_apart": {
+        "n": 5,
+        "rank": {
+          "same": 2,
+          "correct": 1,
+          "reversed": 2,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 0,
+          "other": 0,
+          "neither": 0
+        },
+        "error": 3.5159309463850263e-08,
+        "log_error": 1.2202159749286068e-07,
+        "ideal_error": 3.199248229335261e-06,
+        "ideal_log_error": 4.6465328296108055e-07,
+        "sum_error": 3.826060130407427e-05,
+        "top_same": 0,
+        "top_correct": 0,
+        "top_draw": 6,
+        "mode_same": 0,
+        "mode_correct": 0,
+        "mode_draw": 6,
+        "changed": 2,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.7137991189956665,
+        "abs_D": 0.8063742876052856,
+        "mass_p": 0.4073055015062315,
+        "mass_q": 0.28004908299093345,
+        "lower": 0.0,
+        "independent": 3.6522068610815517e-09,
+        "upper": 1.1355389073486322e-08
+      }
+    },
+    "ce_choice/common": {
+      "pairs": 540,
+      "exact": 0,
+      "by_step": [
+        65,
+        42,
+        99,
+        72,
+        60,
+        34,
+        57,
+        90
+      ],
+      "outcomes": {
+        "same": {
+          "n": 517,
+          "shared": 517,
+          "exact": 0,
+          "follow": 427,
+          "retained": 427
+        },
+        "correct": {
+          "n": 0,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "reversed": {
+          "n": 0,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "one": {
+          "n": 2,
+          "shared": 2,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "none": {
+          "n": 21,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        }
+      },
+      "risk_shared": {
+        "n": 2525,
+        "rank": {
+          "same": 2516,
+          "correct": 4,
+          "reversed": 5,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 307,
+          "other": 209,
+          "neither": 1
+        },
+        "error": 1.9534620898653543e-07,
+        "log_error": 2.143700927881298e-07,
+        "ideal_error": 4.7114914363266536e-06,
+        "ideal_log_error": 6.397816640912879e-07,
+        "sum_error": 3.9680082196014155e-05,
+        "top_same": 2427,
+        "top_correct": 4,
+        "top_draw": 794,
+        "mode_same": 624,
+        "mode_correct": 1,
+        "mode_draw": 2067,
+        "changed": 3616,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.5337973414789332,
+        "abs_D": 0.004893009025271576,
+        "mass_p": 0.9167839027471386,
+        "mass_q": 0.20567842482899018,
+        "lower": 0.0,
+        "independent": 0.015252701160822455,
+        "upper": 0.07796877308732918
+      },
+      "risk_apart": {
+        "n": 0
+      },
+      "entry_shared": {
+        "n": 519,
+        "rank": {
+          "same": 518,
+          "correct": 1,
+          "reversed": 0,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 307,
+          "other": 209,
+          "neither": 1
+        },
+        "error": 1.9534620898653543e-07,
+        "log_error": 1.7399003660045764e-07,
+        "ideal_error": 3.986611929268635e-06,
+        "ideal_log_error": 2.0636161668363684e-07,
+        "sum_error": 2.7434946542115313e-05,
+        "top_same": 518,
+        "top_correct": 1,
+        "top_draw": 616,
+        "mode_same": 153,
+        "mode_correct": 0,
+        "mode_draw": 149,
+        "changed": 732,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 0.4878842219681639,
+        "abs_D": 0.004054292778059237,
+        "mass_p": 0.9501969128565418,
+        "mass_q": 0.33309430866062584,
+        "lower": 0.0,
+        "independent": 0.04147115410282538,
+        "upper": 0.12712747152887557
+      },
+      "entry_apart": {
+        "n": 0
+      }
+    },
+    "ce_choice/held": {
+      "pairs": 1620,
+      "exact": 2,
+      "by_step": [
+        154,
+        106,
+        221,
+        241,
+        176,
+        123,
+        84,
+        277
+      ],
+      "outcomes": {
+        "same": {
+          "n": 1369,
+          "shared": 1369,
+          "exact": 0,
+          "follow": 1096,
+          "retained": 1096
+        },
+        "correct": {
+          "n": 1,
+          "shared": 1,
+          "exact": 1,
+          "follow": 0,
+          "retained": 0
+        },
+        "reversed": {
+          "n": 2,
+          "shared": 2,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        },
+        "one": {
+          "n": 10,
+          "shared": 8,
+          "exact": 1,
+          "follow": 0,
+          "retained": 0
+        },
+        "none": {
+          "n": 238,
+          "shared": 0,
+          "exact": 0,
+          "follow": 0,
+          "retained": 0
+        }
+      },
+      "risk_shared": {
+        "n": 8315,
+        "rank": {
+          "same": 8226,
+          "correct": 42,
+          "reversed": 47,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 1110,
+          "other": 243,
+          "neither": 16
+        },
+        "error": 2.0035794168205e-07,
+        "log_error": 2.6292310550957154e-07,
+        "ideal_error": 8.67646276456191e-06,
+        "ideal_log_error": 7.34295121862516e-06,
+        "sum_error": 8.438707863334116e-05,
+        "top_same": 7480,
+        "top_correct": 27,
+        "top_draw": 3762,
+        "mode_same": 1950,
+        "mode_correct": 10,
+        "mode_draw": 7586,
+        "changed": 11168,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 2.2108938594503855,
+        "abs_D": 0.01650502413636722,
+        "mass_p": 0.7639857759434617,
+        "mass_q": 0.17301282658010383,
+        "lower": 0.0,
+        "independent": 0.006176392214654558,
+        "upper": 0.030956792033484424
+      },
+      "risk_apart": {
+        "n": 4,
+        "rank": {
+          "same": 2,
+          "correct": 0,
+          "reversed": 2,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 0,
+          "other": 0,
+          "neither": 0
+        },
+        "error": 3.475996310231544e-08,
+        "log_error": 1.1834190516424314e-07,
+        "ideal_error": 6.976489856647117e-07,
+        "ideal_log_error": 7.500385983405522e-07,
+        "sum_error": 3.378939346276866e-05,
+        "top_same": 0,
+        "top_correct": 0,
+        "top_draw": 6,
+        "mode_same": 0,
+        "mode_correct": 0,
+        "mode_draw": 5,
+        "changed": 4,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 1.8799067735671997,
+        "abs_D": 1.2347753047943115,
+        "mass_p": 0.3697520732715186,
+        "mass_q": 0.06189018317722683,
+        "lower": 0.0,
+        "independent": 6.801942111997149e-10,
+        "upper": 5.795541468955889e-08
+      },
+      "entry_shared": {
+        "n": 1380,
+        "rank": {
+          "same": 1364,
+          "correct": 7,
+          "reversed": 9,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 1110,
+          "other": 243,
+          "neither": 16
+        },
+        "error": 2.0035794168205e-07,
+        "log_error": 2.0647596032929982e-07,
+        "ideal_error": 7.106176559357191e-06,
+        "ideal_log_error": 2.837795251231512e-06,
+        "sum_error": 6.75695867933257e-05,
+        "top_same": 1364,
+        "top_correct": 7,
+        "top_draw": 2243,
+        "mode_same": 433,
+        "mode_correct": 3,
+        "mode_draw": 699,
+        "changed": 1882,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 2.4013127999029296,
+        "abs_D": 0.013140697410141212,
+        "mass_p": 0.8528932537522919,
+        "mass_q": 0.3092155419982705,
+        "lower": 0.0,
+        "independent": 0.01855276144230878,
+        "upper": 0.053504710698420554
+      },
+      "entry_apart": {
+        "n": 2,
+        "rank": {
+          "same": 1,
+          "correct": 0,
+          "reversed": 1,
+          "tie": 0
+        },
+        "common_draw": {
+          "favored": 0,
+          "other": 0,
+          "neither": 0
+        },
+        "error": 3.475996310231544e-08,
+        "log_error": 4.860380586890756e-08,
+        "ideal_error": 6.976489856647117e-07,
+        "ideal_log_error": 5.869931491986335e-07,
+        "sum_error": 3.375604322286563e-05,
+        "top_same": 0,
+        "top_correct": 0,
+        "top_draw": 4,
+        "mode_same": 0,
+        "mode_correct": 0,
+        "mode_draw": 2,
+        "changed": 2,
+        "q_ties": 0,
+        "flips": 0,
+        "abs_B": 1.847911536693573,
+        "abs_D": 1.1986666321754456,
+        "mass_p": 0.36788788339701683,
+        "mass_q": 0.06678542897310535,
+        "lower": 0.0,
+        "independent": 5.697261308641661e-10,
+        "upper": 4.170556877625131e-08
+      }
+    }
+  },
+  "trials_sha256": "142c3734d297e08fc76b76d9ee56761c511e6b6d00d2ceb0dc5a27a9ceaee885"
+}
