@@ -74,7 +74,7 @@ def choice_ids(tokenizer, blocks):
     return result
 
 
-def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives, observer=None):
+def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives, observer=None, midpoint=None):
     initial = weight_digest(model)
     rng = torch.Generator().manual_seed(seed)
     if "muon" in setup:
@@ -118,14 +118,26 @@ def _train(path, model, blocks, allowed, seed, steps, loss, setup, alternatives,
         optimizer.step()
         if observer is not None:
             observer(step + 1, model, norm)
+        if midpoint is not None and step + 1 == STEPS:
+            # Copy the prefix so serialization cannot include uninitialized future storage.
+            midpoint(dict(setup=dict(setup, steps=STEPS), initial=initial, model=model.state_dict(),
+                          rng=rng.get_state(), weights=weight_digest(model),
+                          train_inputs=inputs[:STEPS].clone(), optimizer=optimizer.state_dict()))
     path.parent.mkdir(parents=True, exist_ok=True)
+    state = dict(setup=setup, initial=initial, model=model.state_dict(), rng=rng.get_state(),
+                 weights=weight_digest(model), train_inputs=inputs)
+    if midpoint is not None:
+        state["optimizer"] = optimizer.state_dict()
     with path.open("xb") as stream:
-        torch.save(dict(setup=setup, initial=initial, model=model.state_dict(), rng=rng.get_state(),
-                        weights=weight_digest(model), train_inputs=inputs), stream)
+        torch.save(state, stream)
 
 
 def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINTS, train_missing=False,
-        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001, observer=None, muon=False):
+        choice_weight=0, route_weight=0, noise_seed=None, learning_rate=.001, observer=None, muon=False,
+        midpoint=None):
+    if midpoint is not None and (steps != 2*STEPS or not callable(midpoint) or not train_missing
+                                 or not route_weight or muon or learning_rate != .001 or noise_seed is None):
+        raise ValueError("Duration control requires fresh supervised AdamW with explicit seeds")
     if muon and (not route_weight or learning_rate != .001):
         raise ValueError("Muon requires supervised routing and the fixed base learning rate")
     if learning_rate != .001 and (learning_rate != .0003 or not route_weight):
@@ -139,7 +151,7 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
         raise ValueError("Routing weight must be zero or one, enabled only for plain varied CE")
     if choice_weight not in (0, 1) or (choice_weight and (arm != "varied" or loss != "ce")):
         raise ValueError("Choice weight must be zero or one, enabled only for varied CE")
-    if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= STEPS:
+    if arm not in ("fixed", "varied", "matched") or len(blocks) != 6 or not 1 <= steps <= (2*STEPS if midpoint is not None else STEPS):
         raise ValueError("Invalid schedule")
     allowed = support(tokenizer)
     ar = loss == "gptr"
@@ -169,12 +181,14 @@ def fit(tokenizer, blocks, arm, *, seed, loss, steps=STEPS, directory=CHECKPOINT
     if muon:
         setup["muon"] = dict(version=1, split_qkv=True, ns_steps=5, momentum=.95, scale=.2)
         stem += "-muon-v1"
+    if midpoint is not None:
+        stem += f"-{steps}"
     path = Path(directory) / (stem + ".pt")
     initial = weight_digest(model)
-    if observer is not None and (not train_missing or path.exists() or not route_weight):
+    if (observer is not None or midpoint is not None) and (not train_missing or path.exists() or not route_weight):
         raise ValueError("Observation requires fresh supervised training")
     if train_missing and not path.exists():
-        _train(path, model, blocks, allowed, corruption, steps, loss, setup, alternatives, observer)
+        _train(path, model, blocks, allowed, corruption, steps, loss, setup, alternatives, observer, midpoint)
     state = torch.load(path, map_location="cpu", weights_only=True)
     if setup != state["setup"] or state["initial"] != initial:
         raise ValueError("Checkpoint schedule or initialization differs")

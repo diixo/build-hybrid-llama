@@ -136,7 +136,8 @@ def probe(model, common, allowed, noise):
 
 
 class Monitor:
-    def __init__(self, common, allowed, records):
+    def __init__(self, common, allowed, records, *, probe_steps=POINTS):
+        self.probe_steps = probe_steps
         self.common, self.allowed = common, allowed
         self.noise = [r["noise"] for r in records]
         self.cycles, self.points, self.buffer = [], [], []
@@ -160,7 +161,7 @@ class Monitor:
             means = {k: fmean(p[k] for p in self.buffer) for k in self.buffer[0]}
             self.cycles.append(dict(step=step, peak=max(p["grad"] for p in self.buffer), **means))
             self.buffer.clear()
-        if step in POINTS:
+        if step in self.probe_steps:
             model.eval()
             try:
                 metrics, self.final, self.samples = probe(model, self.common, self.allowed, self.noise)
