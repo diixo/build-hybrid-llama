@@ -1,0 +1,632 @@
+{
+  "experiment": "S06 clean posterior mixture",
+  "source_sha256": "4de37b5d00a016c8e994eb665737a8b8c67e12ed52739f54719ed1d1f18eac39",
+  "steps": 8,
+  "runs": [
+    {
+      "method": "ce",
+      "seed": 17,
+      "checkpoint": "varied-ce-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "fc65d5856f97c12ba728b34f5699cf7769375dca5ccaad77db9103173e71cb21",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 360,
+            "double": 172,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 168,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 344
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 493,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 0,
+            "same": 539,
+            "presented": 987
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 1080,
+            "double": 490,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 508,
+            "two_given_copy": 0,
+            "same": 540,
+            "presented": 980
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 540
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 17,
+      "checkpoint": "varied-ce-choice-17.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "575e1721acdd0f8d7b58fa675912689ea7faa180b789e700ab0cb6bac7e2a144",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 171,
+            "double_n": 360,
+            "double": 168,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 166,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 336
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 163,
+            "double_n": 360,
+            "double": 168,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 156,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 336
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 171,
+            "double_n": 1080,
+            "double": 502,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 496,
+            "two_given_copy": 1,
+            "same": 538,
+            "presented": 1004
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 163,
+            "double_n": 1080,
+            "double": 485,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 468,
+            "two_given_copy": 0,
+            "same": 539,
+            "presented": 972
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 1,
+            "neither": 539
+          }
+        }
+      }
+    },
+    {
+      "method": "ce",
+      "seed": 23,
+      "checkpoint": "varied-ce-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "4801af5e8b95a64de8cb2e3eb1646545a157c62df959182200e7c42987e0a7e6",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 3,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 168,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 171,
+            "double_n": 360,
+            "double": 174,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 3,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 162,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 348
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 1080,
+            "double": 506,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 5,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 508,
+            "two_given_copy": 1,
+            "same": 535,
+            "presented": 1014
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 171,
+            "double_n": 1080,
+            "double": 501,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 5,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 492,
+            "two_given_copy": 1,
+            "same": 537,
+            "presented": 1004
+          },
+          "pairs": {
+            "both": 1,
+            "gained": 0,
+            "lost": 0,
+            "neither": 539
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 23,
+      "checkpoint": "varied-ce-choice-23.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "9855cf39906b29b53c1916f78af20aa4b549d0e92f730e9e1ae10ae32017f2b2",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 177,
+            "double_n": 360,
+            "double": 175,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 174,
+            "two_given_copy": 0,
+            "same": 179,
+            "presented": 349
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 175,
+            "double_n": 360,
+            "double": 168,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 170,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 336
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 177,
+            "double_n": 1080,
+            "double": 460,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 6,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 524,
+            "two_given_copy": 1,
+            "same": 534,
+            "presented": 920
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 175,
+            "double_n": 1080,
+            "double": 442,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 6,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 512,
+            "two_given_copy": 1,
+            "same": 535,
+            "presented": 883
+          },
+          "pairs": {
+            "both": 1,
+            "gained": 0,
+            "lost": 0,
+            "neither": 539
+          }
+        }
+      }
+    },
+    {
+      "method": "ce",
+      "seed": 42,
+      "checkpoint": "varied-ce-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "c2232ef5f9b93a84dbe4f4cddc254298cacff6549cad3de16190a74a82fc73c1",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 360,
+            "double": 172,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 168,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 344
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 483,
+            "two_n": 540,
+            "two": 3,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 3,
+            "same": 529,
+            "presented": 966
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 174,
+            "double_n": 1080,
+            "double": 472,
+            "two_n": 540,
+            "two": 2,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 508,
+            "two_given_copy": 2,
+            "same": 529,
+            "presented": 945
+          },
+          "pairs": {
+            "both": 2,
+            "gained": 0,
+            "lost": 1,
+            "neither": 537
+          }
+        }
+      }
+    },
+    {
+      "method": "ce_choice",
+      "seed": 42,
+      "checkpoint": "varied-ce-choice-42.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "53fa09297a3e44143d65332bb7a5421eab1a50232801bb8b8cdb75e5f2100cab",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6",
+      "summary": {
+        "common": {
+          "raw": {
+            "single_n": 180,
+            "single": 170,
+            "double_n": 360,
+            "double": 175,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 160,
+            "two_given_copy": 0,
+            "same": 179,
+            "presented": 352
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 170,
+            "double_n": 360,
+            "double": 168,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 160,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 336
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 180
+          }
+        },
+        "held": {
+          "raw": {
+            "single_n": 180,
+            "single": 170,
+            "double_n": 1080,
+            "double": 416,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 2,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 488,
+            "two_given_copy": 0,
+            "same": 537,
+            "presented": 834
+          },
+          "mixture": {
+            "single_n": 180,
+            "single": 170,
+            "double_n": 1080,
+            "double": 406,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 2,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 488,
+            "two_given_copy": 0,
+            "same": 538,
+            "presented": 813
+          },
+          "pairs": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 540
+          }
+        }
+      }
+    }
+  ],
+  "trials_sha256": "48f99bf3816c153062a60e3212d7a01cac64c5e7fc8d055bf65c4e5d58bbe4bf"
+}
