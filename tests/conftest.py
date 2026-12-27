@@ -4,6 +4,8 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_audit_binding_bridge.py::test_posterior_adjusts_both_current_ids_and_resets_for_each_triple",
+    "tests/test_audit_binding_bridge.py::test_raw_paths_are_replayed_before_a_paired_comparison",
     "tests/test_binding_attention.py::test_qbp_times_position_produces_pure_binding_and_partial_head_cancellation",
     "tests/test_binding_attention.py::test_route_requires_two_questions_and_one_fixed_head",
     "tests/test_binding_attention.py::test_rms_ordered_ratios_and_zero_denominators",
