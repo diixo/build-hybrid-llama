@@ -9,6 +9,7 @@ from torch.nn import functional as F
 
 from modeling_diffusion import UniformDiffusionTransformer
 from modeling_gptr import GPTRForCausalLM
+from . import binding_routing
 from .sft import autoregressive_targets
 from .uniform import corrupt_uniform, gidd_loss
 
@@ -70,9 +71,17 @@ def choice_penalty(scores, clean, other):
 
 
 def backward_window(model, groups, allowed, generator, microbatch_size, *,
-                    noise_pairs=(), uniform_loss="gidd", choice_ids=None):
+                    noise_pairs=(), uniform_loss="gidd", choice_ids=None, route=False):
     """Accumulate the mean over examples, including a smaller final microbatch."""
     _check_uniform_loss(model, uniform_loss)
+    if route:
+        if (uniform_loss != "ce" or choice_ids is not None or len(groups) != 1
+                or groups[0].capacity != 2 or noise_pairs
+                or not groups[0].batch.eligible[:, -2:].all()
+                or groups[0].batch.eligible[:, :-2].any()):
+            raise ValueError("Routing requires one two-token Uniform CE group and independent noise")
+        batch = groups[0].batch
+        which = binding_routing.labels(batch.tokens[:, :-2], batch.valid[:, :-2])
     if choice_ids is not None:
         if uniform_loss != "ce" or len(groups) != 1:
             raise ValueError("Choice supervision requires one Uniform CE group")
@@ -96,7 +105,10 @@ def backward_window(model, groups, allowed, generator, microbatch_size, *,
             changed += int((inputs != batch.tokens).sum())
         for start in range(0, len(ids), microbatch_size):
             part = slice(start, start + microbatch_size)
-            logits = model(inputs[part], valid[part], logits_to_keep=width).logits
+            if route:
+                logits, attention = binding_routing.forward_scores(model, inputs[part], valid[part])
+            else:
+                logits = model(inputs[part], valid[part], logits_to_keep=width).logits
             x, mask = clean[part], eligible[part]
             # AR has already shifted its inputs. Uniform uses the noisy window
             # and predicts every clean target in place, including repeated EOS.
@@ -106,6 +118,8 @@ def backward_window(model, groups, allowed, generator, microbatch_size, *,
                 mean = ((ce * mask).sum(1) / mask.sum(1)).mean()
                 if choice_ids is not None:
                     mean = mean + choice_penalty(scores, x, choice_ids[part])
+                if route:
+                    mean = mean + binding_routing.penalty(attention[:, binding_routing.VALUES], which[part])
             else:
                 mean = gidd_loss(logits, x, inputs[part, -width:], mask, draw.times[part], allowed)
             if not torch.isfinite(mean):

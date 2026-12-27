@@ -4,6 +4,10 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_binding_routing.py::test_route_labels_use_visible_keys_not_letters_or_clean_answers",
+    "tests/test_binding_routing.py::test_route_penalty_derivative_and_mixed_denominator",
+    "tests/test_binding_routing.py::test_route_backward_matches_whole_block_independent_rope",
+    "tests/test_binding_routing.py::test_route_checkpoint_and_exact_zero_control",
     "tests/test_audit_binding_bridge.py::test_posterior_adjusts_both_current_ids_and_resets_for_each_triple",
     "tests/test_audit_binding_bridge.py::test_raw_paths_are_replayed_before_a_paired_comparison",
     "tests/test_binding_attention.py::test_qbp_times_position_produces_pure_binding_and_partial_head_cancellation",
