@@ -2,7 +2,7 @@
 
 [Рабочий план](../../todo/SDLC_GPTR_DIFFUSION.md) и журнал ведутся в этом репозитории.
 
-Семейство **Diffusion Transformer** объединяет три независимых текстовых модели в [modeling_diffusion.py](../../modeling_diffusion.py). Приоритет разработки — `UniformDiffusionTransformer` без токена MASK. `MaskedDiffusionTransformer` остаётся исходным вариантом A из [плана](SDLC_GPTR_DIFFUSION.md) и [карточек](backlog.jsonl). `ContinuousDiffusionTransformer` служит экспериментом в пространстве эмбеддингов. Авторегрессионный GPT-R обучается отдельно. Решение и локальные источники собраны в [ADR-0004](../adr/0004-diffusion-variants.md). Снимок плана сохранён для проверки по SHA256SUMS.
+Семейство **Diffusion Transformer** объединяет три независимых текстовых модели в [modeling_diffusion.py](../../modeling_diffusion.py). Базой сравнения служит `UniformDiffusionTransformer` без токена MASK. `MaskedDiffusionTransformer` остаётся исходным вариантом A из [плана](SDLC_GPTR_DIFFUSION.md) и [карточек](backlog.jsonl). `ContinuousDiffusionTransformer` служит экспериментом в пространстве эмбеддингов. Авторегрессионный GPT-R обучается отдельно. Решение и локальные источники собраны в [ADR-0004](../adr/0004-diffusion-variants.md). Снимок плана сохранён для проверки по SHA256SUMS.
 
 Один и тот же токенизатор и порядок примеров нужны в E1. Сравниваем конечные ответы и задержку на независимых заданиях E2. Подробности в [протоколе](EXPERIMENTS.md). Обучение на корпусе, GPU, DDP и публикация требуют отдельного запуска.
 
@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md), [траектории](../adr/0025-binding-trajectory.md), [Muon](../adr/0026-binding-muon.md), [996 шагов](../adr/0027-binding-duration.md), [выбор последнего токена](../adr/0028-binding-decoding.md), [первый вызов](../adr/0029-binding-paths.md) | Проверить эффект входной буквы. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md), [траектории](../adr/0025-binding-trajectory.md), [Muon](../adr/0026-binding-muon.md), [996 шагов](../adr/0027-binding-duration.md), [выбор последнего токена](../adr/0028-binding-decoding.md), [первый вызов](../adr/0029-binding-paths.md), [семейства](../adr/0030-binding-families.md), [старые критерии](../adr/0031-binding-revisit.md), [повторное сокрытие](../adr/0032-remasking.md) | Проверить средний градиент Masked. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1710,8 +1710,67 @@ torch 2.8.0+cu126, по одному потоку в четырёх процес
   `python -B docs/gptr-diffusion/tools/math_oracle.py` прошёл 13 проверок,
   `python -B docs/gptr-diffusion/tools/verify.py` сверил 34 файла
   и 5 064 записи. Веса, локальная карта, библиотека и черновик
-  статьи остаются вне Git. Следующий контроль — [замена входной буквы](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--меняет-ли-входная-буква-прогноз).
+  статьи остаются вне Git. Следующий контроль — [замена входной буквы](../../todo/SDLC_GPTR_DIFFUSION.md#отложенный-контроль-s06--меняет-ли-входная-буква-прогноз).
   GPU, DDP, обобщение за пределами E0 не проверялись.
+
+## S06 · повторная оценка моделей, масок и источников
+
+27 декабря 2026. Старт `444d234`, чистая ветка `research/gptr-diffusion`.
+Сначала [условия сравнения](../adr/0030-binding-families.md) `8e3d818`,
+[историческая проверка](../adr/0031-binding-revisit.md) `40968e3`.
+Обучение `a72441a`, формула окна `574e344`, проверки `06ff9ac` и
+`fe624bf`. Для [повторного маскирования](../adr/0032-remasking.md)
+отдельные условия `bd8ebde`, проверка `5de20f7`. Сверка исходных критериев
+`7bc41b8`, новый поиск по локальным статьям `7a8de38`. [Реестр и журналы](S06-CHECKPOINTS.tsv)
+в `6204f82`. Один поток на процесс, CPU AVX2, FP32, Python 3.10.8,
+torch 2.8.0+cu126 без CUDA, офлайн. Исходные данные и gpt-noomo-32k
+сверены по хешам. Команды воспроизведения приведены в трёх ADR.
+
+- RED. В командах ниже используется `python -B -m pytest -p no:cacheprovider -q --tb=short`.
+  Для `tests/test_binding_families.py`, `tests/test_family_readout.py`,
+  `tests/test_compare_families.py` вначале 11, 8 и 3 отказа при отсутствии
+  реализации. Добавили проверки пропущенного источника, ширины при раннем
+  EOS и профиля масок. Новые тесты поймали все три проблемы. В
+  `tests/test_repo_evidence.py` две ошибки до появления тем и фильтра,
+  в `tests/test_verify_origins.py` сначала три, затем одна до проверки
+  исходных решений. В `tests/test_compare_remask.py` пять без реализации,
+  ещё одна без счётчика фактических событий.
+- GREEN. В первой тройке файлов 25 тестов, в последних трёх 19.
+  На базовом наборе инструкций CPU дополнительно прошли 11 проверок
+  обучения. Для раннего протокола расписания оставили именно его
+  четыре группы счётчиков. Перепроверили пересечение только по вопросам
+  с двумя фактами. Одиночные запросы могут повторяться по замыслу набора.
+- Мутации. В отдельных процессах проверяли единственное совпадение,
+  подменяли исполняемый код в памяти и требовали падения выбранного
+  теста. Все 20 первых подмен и 14 дополнительных обнаружены. В их
+  числе сдвиг цели, отключение градиента добавки, повторное раскрытие,
+  округление на 90%, 6 вместо 7, скрытый ключ, EOS, подмена решения,
+  нулевая вероятность возврата и отключение счётчика. Лимиты 85 и 125 с.
+  Проверены восстановление модулей, исходные байты и повторная регрессия.
+  В V8 на четырёх карточках проверены фильтры темы и статуса вместе,
+  а также две отдельные поломки фильтра привязки к коду.
+- Регрессия. Первый полный запуск 360/360. После расширения
+  `python -B -m pytest -p no:cacheprovider --collect-only -q tests --require-core-tests`
+  собрал 372. Команда
+  `python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=train_products/endpoints-s06-tests.xml --tb=short`
+  дала 372 успешных, ноль пропусков и ошибок. `test_hf.py` вне этой
+  проверки. Численный оракул исходного плана дал 13 проверок,
+  контроль снимка — 34 файла и 5 064 записи.
+- Исследователи сверили страницы PDF и реализации по SHA. Новый
+  [срез коллекции](COLLECTION-S06.md#какие-проекты-ещё-ждут-проверки-кода)
+  включает также источники, которых пока нет в кеше README.
+  Независимый ревьюер перепроверил 155 520 окон исходных серий.
+  После замечаний добавлены пересчёт решений и прямой контроль
+  фактических возвратов. Ревьюер повторно проверил исправления.
+  Повторный запуск на 12 моделях дал те же ответы и жребии.
+  Отдельный подсчёт по позициям ключей, значений, вопроса и EOS
+  совпал на всех трёх новых журналах. У шести старых GPT-R заново
+  сверены видимые и скрытые ответы после исправления ширины.
+- Итог. Порог преодолели те же две комбинации 17/17 и 23/42 на двух
+  длительностях. Обычное маскирование и один способ повторного
+  сокрытия не решили проблему. Дальше — проверка среднего градиента
+  на двух позициях по [плану](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--точное-усреднение-масок-на-cpu).
+  Уровень E0. Тренировки на корпусе, GPU и E2 не начинались.
 
 ## Шаблон записи для следующего изменения
 
@@ -1806,6 +1865,14 @@ torch 2.8.0+cu126, по одному потоку в четырёх процес
 | S06 · MD4 | [2406.04329v4, с. 4](../../../sdlc/.arxiv/pdf/2406.04329v4.pdf#page=4) | GitHub на с. 1 | Проверить вес по расписанию | [diffusion_loss](https://github.com/google-deepmind/md4/blob/b9fbf29216f818cccff46cb5727199f86f35593e/md4/models/diffusion/md4.py#L203-L240) | test_objective_matches_manual_ce_and_unconditional_routing |
 | S06 · LLaDA | [2502.09992v3, с. 5](../../../sdlc/.arxiv/pdf/2502.09992v3.pdf#page=5) | Страница проекта и прямой адрес в 2606.25331v1 | Окно из двух токенов и EOS | [get_num_transfer_tokens](https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/generate.py#L20-L37) | Не переносили квоту на 8 шагов |
 | S06 · стабильность | [2511.18159v2, с. 2](../../../sdlc/.arxiv/pdf/2511.18159v2.pdf#page=2) | GitHub на с. 1 | Учитывать уровни шума и пустые строки | [StableDLLM](https://github.com/Qwen-Applications/StableDLLM) ответил 404 | test_frozen_training_metadata_cannot_silently_change |
+| S06 · ReMDM | [2503.00307v4, с. 3–5](../../../sdlc/.arxiv/pdf/2503.00307v4.pdf#page=3) | Формулы 6 и 7 | Сохранить вероятность маски | [Независимый ReMDLM](https://github.com/samsongourevitch/rev_udm/blob/45ff086105568534065b645e3ddb4955efdd2412/src/ddm.py#L551-L599) | ADR-0032 |
+| S06 · rev_udm | [2605.22765v1, с. 8](../../../sdlc/.arxiv/pdf/2605.22765v1.pdf#page=8) | С. 1 | Разделить MUDM и ReMDM | [ddm.py](https://github.com/samsongourevitch/rev_udm/blob/45ff086105568534065b645e3ddb4955efdd2412/src/ddm.py#L551-L599) | Алгоритм 4 не подтверждён |
+| S06 · CoDR | [2610.08833v1, с. 3–4](../../../sdlc/.arxiv/pdf/2610.08833v1.pdf#page=3) | С. 1 | Падение вероятности после нового контекста | [generate](https://github.com/YueWu0301/CoDR/blob/4db32cdab1224b726ae81a787fdae900d01dbaf2/codr/generation.py#L124-L177) | Учесть проверочные вызовы |
+| S06 · RemeDi | [2509.23653v1, с. 4](../../../sdlc/.arxiv/pdf/2509.23653v1.pdf#page=4) | С. 1 | Проверить округление | [Генератор](https://github.com/maple-research-lab/RemeDi/blob/2e1b19d34db09e345898f6c5b6ed60418659821a/inference.py#L64-L90) | Нет места для возврата в режиме 2/8 |
+| S06 · T2M | [2605.26436v1, с. 6](../../../sdlc/.arxiv/pdf/2605.26436v1.pdf#page=6) | С. 1 | Квота при двух местах | [Проект](https://github.com/synsis/remasked_DLM) | SHA не установлен |
+| S06 · PAPL | [2509.23405v3, с. 5](../../../sdlc/.arxiv/pdf/2509.23405v3.pdf#page=5) | С. 1 | Разделить порядок и веса CE | [Пример](https://github.com/pengzhangzhi/PAPL/blob/c59e4e156b8472f7dfa41c3543b5d9893a86fc56/README.md#L26-L50) | Оценивать EOS отдельно |
+| S06 · Scatter | [2604.24832v1, с. 4](../../../sdlc/.arxiv/pdf/2604.24832v1.pdf#page=4) | С. 2 | Проверить применимость | [Выбор блока](https://github.com/stein-wang0226/trainable-masked-diffusion/blob/21053816a4cbe99b202719c777f957c1fde0d7fc/src/models_prompt_respond.py#L3340-L3355) | В одном блоке нет выбора |
+| S06 · DMax | [2604.08302v3, с. 4 и 6](../../../sdlc/.arxiv/pdf/2604.08302v3.pdf#page=4) | С. 1 | Обучение на собственных ID | [Цикл OPUT](https://github.com/czg1225/DMax/blob/43fafdadc0b5e84d0ee09387b52f13fa37701fda/dFactory/tasks/train_llada2_bd_oput.py#L445-L490) | Отдельная гипотеза |
 
 Для [ADR-0020](../adr/0020-binding-attention.md) сравнили разбиение QKV,
 RoPE и выходную проекцию в `modeling_gptr.py` исходной базы `b01cb95`

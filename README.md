@@ -3,14 +3,14 @@
 [Working plan](todo/SDLC_GPTR_DIFFUSION.md) · [Experiment log](docs/gptr-diffusion/STATUS.md)
 
 Train three text denoisers and an autoregressive GPT-R control from scratch on the same prompts.
-The current focus is **Uniform Diffusion Transformer**. It learns to correct random token
-substitutions without adding a MASK token. Each run creates its own model and optimizer.
+**Uniform Diffusion Transformer** is our reference for measuring stability across training runs.
+It corrects random token substitutions. We also test masked and continuous diffusion on the same tasks.
 
 | CLI name | Training target | Generation |
 |---|---|---|
 | `gptr` | Predict the next token from earlier tokens | Greedy, left to right |
 | `masked_diffusion` | Restore hidden tokens at random mask rates | Reveal masked slots in stages |
-| `uniform_diffusion` | Predict clean tokens from random replacements using GIDD | Start with random IDs and revise the whole answer |
+| `uniform_diffusion` | Predict clean tokens from random replacements using GIDD or CE | Start with random IDs and revise the whole answer |
 | `continuous_diffusion` | Predict clean tokens from noisy embeddings | Refine Gaussian noise in embedding space, then select tokens |
 
 Only Masked adds a vocabulary entry. All three denoisers see the full prompt and the noisy
@@ -42,6 +42,45 @@ passed after eight sampled transitions. Our target is at least seven of nine.
 link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
 The [repository review guide](docs/gptr-diffusion/REPOSITORY-REVIEW.md)
 explains the local queue, rate limits, offline cache and stop command.
+
+## Which earlier models still pass?
+
+The [checkpoint index](docs/gptr-diffusion/S06-CHECKPOINTS.tsv) lists 120 distinct
+saved states. We replayed seven reports on 18 earlier memory models and checked the
+original criteria for 72 historical two-fact models. On the common two-fact test,
+four historical states pass. They come from just **two** weight/noise pairs,
+17/17 and 23/42, each measured at 498 and 996 updates. The same 12 Uniform states
+at 996 updates also serve as controls for 30 newly trained models.
+
+| Model at 996 updates | Exact four-question groups | Runs over 90% | Extra runs over 90% |
+|---|---:|---:|---:|
+| Uniform with field supervision | 966/2,430 | 2/9 | 0/3 |
+| Masked | 631/2,430 | 0/9 | 0/3 |
+| Masked with probabilistic remasking, same weights | 633/2,430 | 0/9 | 0/3 |
+| Continuous | 2/2,430 | 0/9 | 0/3 |
+| Autoregressive GPT-R | 0/162 | 0/3 | 0/3 |
+
+Each group requires the right letter and EOS for both questions in both fact orders.
+The denoisers use five shared decoding seeds and eight calls per answer. GPT-R uses
+two greedy calls and has no training noise. The nine-run goal applies only to the
+denoisers. Remasking repaired 34 groups and broke 32. No configuration reached
+the target. These are repeated synthetic checks on a familiar split.
+
+[Matched protocol](docs/adr/0030-binding-families.md) ·
+[Original criteria](docs/adr/0031-binding-revisit.md) ·
+[Remasking and order bound](docs/adr/0032-remasking.md) ·
+[Projects awaiting code review](docs/gptr-diffusion/COLLECTION-S06.md#какие-проекты-ещё-ждут-проверки-кода)
+
+To recount from the committed journals without model weights, run these commands
+from the repository root in the CPU environment.
+
+```bash
+python -B -m tools.verify_origins
+python -B -m tools.compare_decoding --verify
+python -B -m tools.revisit_binding --verify
+python -B -m tools.compare_families --verify
+python -B -m tools.compare_remask --verify
+```
 
 ## Compare on CPU
 
@@ -789,7 +828,7 @@ The demo refuses to overwrite checkpoints. Keep local artifacts under `train_pro
 We thank the authors whose work shaped these models and experiments. Each arXiv
 ID links to our notes and the relevant pages in the [local PDF library](todo/SDLC_GPTR_DIFFUSION.md#поиск-из-проекта-модели).
 
-| Paper and version | How it helped | Repository cited by the authors |
+| Paper and version | How it helped | Related implementation or project |
 |---|---|---|
 | von Rütte et al., *Generalized Interpolating Discrete Diffusion* [2503.04482v2](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We used the forward process and Eq. 12 to implement [uniform token replacement and the reverse transition](diffusion/uniform.py). We also checked [training state and RNG restoration](https://github.com/dvruette/gidd/blob/f67acc961cc858cc69e8e6d91e7eb67a0a79151c/gidd/checkpoints.py#L74-L114). | [dvruette/gidd](https://github.com/dvruette/gidd) |
 | von Rütte et al., *Scaling Behavior of Discrete Diffusion Language Models* [2512.10858v3](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We adapted Eq. 5 with `p(λ) = 1` for [GIDD training](diffusion/uniform.py) and [tested the weighting](tests/test_uniform.py) when a replacement matches the original token. | [gidd-easydel · `compute_loss`](https://github.com/dvruette/gidd-easydel/blob/6525e88f9be3b1af5bc1ead83cecfcf7d282de1e/gidd_easydel/diffusion_trainer/_fn.py#L52) |
@@ -820,6 +859,9 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Fang et al., *Dataset-Level Metrics Mask Non-Determinism* [2604.13413v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#начальные-веса-и-зашумление) | Table 16 motivated our [check of deviations from additive effects](tools/cross_routing.py) on the training grid. | [FVA, single-factor calculation](https://github.com/fangzy96/FVA/blob/4913a3e41e56440b8d4982c0e8fcdf6dac616f43/plot_fva_level.py#L300-L366) |
 | Bolatov et al., *Optimizers for Diffusion Models* [2609.23055v1](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | Table 5 guided the [paired learning-rate check](tools/compare_step.py) at fixed training cost. | [diffusion-baselines, trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) |
 | Pham et al., *Language Diffusion Models are Associative Memories Capable of Retrieving Unseen Data* [2604.26841v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | The optimizer settings helped us isolate the step size from warmup and gradient clipping. | [Lemon-cmd, defaults](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/configs/config.yaml#L59-L75) |
+| *MD4* [2406.04329v4](docs/gptr-diffusion/COLLECTION-S06.md#как-выбирали-механизм-маскирования) | The training and reveal equations helped us check the linear schedule and the loss weight on masked slots. | [MD4 sampler](https://github.com/google-deepmind/md4/blob/b9fbf29216f818cccff46cb5727199f86f35593e/md4/models/diffusion/md4.py#L275-L304) |
+| Jia et al. [2511.18159v2](docs/gptr-diffusion/COLLECTION-S06.md#что-меняет-оценку-стабильности) | Separating noise sources motivated the counts of empty rows and active weights. | The linked StableDLLM implementation was unavailable during review. |
+| Wang et al., *ReMDM* [2503.00307v4](docs/adr/0032-remasking.md) | Equations 6 and 7 gave us a way to reopen tokens while preserving each step's marginal mask rate. | [Independent implementation we checked](https://github.com/samsongourevitch/rev_udm/blob/45ff086105568534065b645e3ddb4955efdd2412/src/ddm.py#L551-L599) |
 | Miele et al., *Basil 1B* [2612.37545v1](docs/gptr-diffusion/COLLECTION-S06.md#семь-работ-описывают-смешанные-схемы) | Table 17 informed our [split-QKV Muon pilot](docs/adr/0026-binding-muon.md). The [training state](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/train.py#L292-L303) informed our checkpoint checks. | [Basil, optimizer groups](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/components/optimizer.py#L162-L188) |
 | *MV-Split* [2605.06169v1](docs/gptr-diffusion/COLLECTION-S06.md#отбор-по-динамике-и-градиентам) | Lemma 1 motivated a [gradient check](docs/adr/0027-binding-duration.md#два-пути-градиента) for attention with equal values and direct supervision. | [Residual normalization](https://github.com/erwold/mv-split/blob/2ab9ddfc3781e0c8054d694810f7a9772ee16991/dit.py#L66-L123) |
 | Hsieh et al., *EDIT* [2512.00670v1](docs/gptr-diffusion/COLLECTION-S06.md#как-код-повлиял-на-эксперимент) | The projection-level analysis motivated [separate measurements of gradients and parameter changes](tools/trace_routing.py). | [EDIT, moment logger](https://github.com/louisYen/EDIT/blob/64fa15ec68c01e112f289bd52a0e4aad425afdc2/SFT/analysis/adamw_lora_logger_callback.py#L40-L81) |
