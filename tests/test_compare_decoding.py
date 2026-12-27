@@ -85,3 +85,28 @@ def test_trace_validation_rejects_relabeling_and_missing_or_invalid_observations
     bad["hidden"]["8"].pop()
     with pytest.raises(ValueError):
         check(bad)
+
+
+def test_metrics_compare_identical_groups_and_draws_with_exact_end_token():
+    from tools.compare_decoding import metrics
+    from diffusion.binding_control import comparison_data
+    from diffusion.sft import noomo_tokenizer
+
+    rows, group = comparison_data(noomo_tokenizer())[1]["common"]
+    expected = group.batch.tokens[:, -2:].tolist()
+    i = next(i for i, r in enumerate(rows) if len(r.order) == 2)
+    broken = deepcopy(expected)
+    broken[i][1] = broken[i][0]
+    assert broken[i] != expected[i]
+    probs = [[.75, .8]]*len(rows)
+    step = dict(raw_p=probs, post_p=probs, clean=expected, mode=expected, sample=expected)
+    trials = []
+    for d in range(701, 706):
+        final = dict(step, sample=broken, mode=broken if d == 701 else expected)
+        trials.append(dict(decode_seed=d, visible={"1": [step], "8": [step]*7+[final]}))
+    r = metrics(trials, rows, expected)
+    assert [r["counts"][k]["four"] for k in ("s1", "m1", "s8", "m8")] == [90, 90, 85, 89]
+    assert r["counts"]["s8"]["eight"] == 40
+    assert r["contrasts"]["last8"] == dict(gain=4, loss=0, both=85, net=4)
+    assert r["steps"]["clean_to_mode"] == dict(gain=0, loss=1, both=89, net=-1)
+    assert r["steps"]["sample"]["lost"] == [0]*6+[5]
