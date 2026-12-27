@@ -690,6 +690,30 @@ python -B -m tools.compare_step --workers 3 --fit-missing
 python -B -m tools.compare_step --workers 3 --output train_products/step-check
 ```
 
+## When did the model start selecting the right field?
+
+We replayed all nine supervised AdamW runs. Every final weight digest
+matched. Across 14 probes on familiar examples, 17/17 first reached
+9 of 90 complete groups at update 300 and 23/42 at update 360.
+Both kept that level through update 498. Each of the other seven
+runs completed at most one group at any probe. The two successful
+runs showed larger key-matrix updates between steps 240 and 360.
+We identified this interval after seeing the curves. Causality remains open.
+
+In a paired CPU pilot, we used Muon for hidden matrices and kept the
+shared token matrix and vectors on AdamW. The hybrid improved individual
+two-fact answers in all seven previously unsuccessful settings. It
+completed zero held groups in all nine settings, including the two
+previously successful ones. We keep AdamW at 0.001 as the control.
+The pilot tested one fixed configuration per method.
+
+- [Training trajectories, gradient norms and reproduction](docs/adr/0025-binding-trajectory.md)
+- [Split Muon protocol, all nine results and offline verification](docs/adr/0026-binding-muon.md)
+- [Local repository map and source review](docs/gptr-diffusion/COLLECTION-S06.md).
+  From the model checkout, run `python -B -m tools.repo_evidence --library C:/git/sdlc/.arxiv`
+  with the local index and README queue. Open `.arxiv/repo-review/evidence.html`
+  to filter by topic, paper, review status or verified code.
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.

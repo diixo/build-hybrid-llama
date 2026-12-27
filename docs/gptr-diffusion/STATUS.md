@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md) | Проверить динамику выбора по ходу обучения на CPU. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md), [траектории](../adr/0025-binding-trajectory.md), [Muon](../adr/0026-binding-muon.md) | Проверить влияние длительности на CPU. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1542,8 +1542,45 @@ python -B -m tools.compare_step --workers 3 --output docs/experiments/binding-st
 
 Команды записи соответствуют первым запускам. См. [воспроизведение сетки](../adr/0023-binding-cross.md#воспроизведение)
 и [проверки шага](../adr/0024-binding-step.md#воспроизведение) для
-новой копии. Далее [проверить траектории обучения](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--когда-расходятся-траектории-обучения).
+новой копии. См. [результаты по траекториям](../adr/0025-binding-trajectory.md).
 Пока остаёмся на CPU, E2 не использовали.
+
+## S06 · повтор обучения, указатель реализаций и Muon
+
+27 декабря 2026. Старт `3bfcc57`. Рабочее дерево чистое, использованы
+CPU, FP32, Python 3.10.8 и torch 2.8.0 с отключённой CUDA. Токенизатор,
+данные и протокол ADR-0023, хеши в отчётах. Протоколы `1599fd4`,
+`010bd81`, код `2bc114b`, `a6120a4`, карта `432a95d`, тесты `4a501bc`.
+Исследователи читали локальные статьи, README и выбранные реализации.
+[Подробный разбор и воспроизведение поиска](COLLECTION-S06.md)
+содержит версии, страницы, виды экспериментов и ограничения.
+
+- [ADR-0025](../adr/0025-binding-trajectory.md). Повторены девять
+  обучений AdamW, все хеши совпали. В 747 циклах и 126 срезах
+  два запуска достигли порога четвёрок на common и сохранили результат.
+  Остальные семь не превысили 1/90. Ретроспективный счётчик 269/315
+  одинаковых восьмёрок подтверждён независимо из токенов.
+- [ADR-0026](../adr/0026-binding-muon.md). Девять новых обучений
+  гибрида сопоставлены с теми же запусками AdamW. Все девять имеют
+  ноль четвёрок на held. Планируем измерить [влияние длительности отдельно](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--отличить-позднее-обучение-от-застревания).
+- RED. В целевых тестах отсутствовали observer, инструменты измерения,
+  гибридный оптимизатор и карта. Живая проверка обнаружила разницу
+  между первым двухтокенным окном и ожидаемым полем одной буквы.
+  Сверяем букву при первом вызове и проверяем полное окно после генерации.
+- GREEN. Команда `python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=train_products/collection-s06-tests.xml`.
+  Собрано и пройдено 313, пропусков нет. Отдельно пройдены 13 проверок
+  математического эталона и проверка 34 файлов библиотеки на 5 064 записи.
+- Проверены 23 варианта порчи в памяти отдельных процессов с лимитом
+  55 секунд, сравнением исходника и изменённого кода до исполнения,
+  перезагрузкой модуля и проверкой файла. Среди них замена головы Q/K,
+  отказ от разбиения QKV, шага полинома и проверок версии, SHA и страниц.
+  Пропуск второго вопроса прошёл на симметричных тестовых данных.
+  После добавления асимметричных CE этот вариант тоже обнаружен.
+- Независимые ревью привели к тестам измерителя, защите от неверного
+  чекпойнта, явному ID у кода, разбору ссылок без статьи и проверке
+  полноты индекса. Повторные проверки выполнены. Отдельная проверка
+  локальной карты подтверждает 3 383 строки и 5 502 привязки к страницам.
+  Ручной анализ всей коллекции продолжается. GPU и E2 отложены.
 
 ## Шаблон записи для следующего изменения
 
@@ -1610,6 +1647,15 @@ python -B -m tools.compare_step --workers 3 --output docs/experiments/binding-st
 | S06 · variance decomposition, seed | [Fang и соавт., табл. 16](../../../sdlc/.arxiv/pdf/2604.13413v2.pdf#page=22) | С. 7 и метаданные | Остаток в таблице 3 × 3 | [Однофакторный расчёт FVA](https://github.com/fangzy96/FVA/blob/4913a3e41e56440b8d4982c0e8fcdf6dac616f43/plot_fva_level.py#L300-L366) | Для двух факторов свой расчёт, test_orthogonal_components_for_pure_and_mixed_tables |
 | S06 · optimizers, AdamW | [Bolatov и соавт., с. 23](../../../sdlc/.arxiv/pdf/2609.23055v1.pdf#page=23) | С. 1–2, 25 и метаданные | Разделить величину шага и расписание | [Trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) | test_actual_adamw_step_and_checkpoint_identity |
 | S06 · associative memory, optimizer | [Pham и соавт., с. 13](../../../sdlc/.arxiv/pdf/2604.26841v2.pdf#page=13) | PDF с. 1 и README | Проверка настроек AdamW | [configure_optimizers](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/trainer_base.py#L394-L404) | Проверили только величину шага, test_both_learning_rates_reach_the_right_model_and_records |
+| S06 · Basil | [2612.37545v1, с. 38](../../../sdlc/.arxiv/pdf/2612.37545v1.pdf#page=38) | PDF с. 1 | Разбиение Q/K/V и масштаб обновления | [_scale, _orthogonalize](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/components/muon.py#L158-L193) | test_muon_partition_tied_matrix_and_two_steps_of_split_nesterov |
+| S06 · HobbyLM | [2610.34582v1, с. 6](../../../sdlc/.arxiv/pdf/2610.34582v1.pdf#page=6) | PDF с. 1 | Открытый тренер и выпуск 1B — разные объекты | [build_optimizers](https://github.com/harishsg993010/HobbyLM/blob/0f3ce2be2027d7e13e728d97fb21c3582ed37bd8/hobbylm/optim.py#L59-L98) | Общая матрица ровно один раз на AdamW |
+| S06 · EDIT | [2512.00670v1, с. 3](../../../sdlc/.arxiv/pdf/2512.00670v1.pdf#page=3) | PDF с. 1 | Различать отношение моментов и фактическое приращение | [AdamWLoRAMonitorCallback.on_log](https://github.com/louisYen/EDIT/blob/64fa15ec68c01e112f289bd52a0e4aad425afdc2/SFT/analysis/adamw_lora_logger_callback.py#L40-L81) | test_monitor_measures_selected_qk_gradient_and_real_step_over_six_updates |
+| S06 · ELF | [2605.10938v3, с. 28](../../../sdlc/.arxiv/pdf/2605.10938v3.pdf#page=28) | PDF с. 1 | Сравнение схем с собственным подбором, непрерывная генерация | [get_optimizer](https://github.com/lillian039/ELF/blob/5ad6bbbdd324c4ed5a914605aacc0ab7f975fba1/src/utils/train_utils.py#L48-L67) | Бюджет подбора зафиксирован отдельно, ADR-0026 |
+| S06 · DantinoX | [2609.17535v1, с. 5](../../../sdlc/.arxiv/pdf/2609.17535v1.pdf#page=5) | PDF с. 1 | Ветви с разными условиями ограничения градиентов | [build_optimizer](https://github.com/winstonsmith1897/DantinoX/blob/84a59ae0c5f7306f4e2869f4e138f0257aa520e7/dantinox/training/optimizer.py#L81-L111) | Оставить обработку градиента неизменной |
+| S06 · Readouts | [2606.08810v3, с. 81](../../../sdlc/.arxiv/pdf/2606.08810v3.pdf#page=81) | PDF с. 3 | Сверить журнал, знаменатели, последний шаг | [verify.py](https://github.com/dodoxxb/continuous-language-readouts/blob/dd78146f318ad19bb020702109797a796d8dd1be/evidence/confirmatory/verify.py#L19-L57) | test_wrong_final_or_training_replay_is_not_reportable |
+| S06 · DiffAR | [2612.30417v2, с. 13](../../../sdlc/.arxiv/pdf/2612.30417v2.pdf#page=13) | PDF с. 24 | Авторский проект в конце PDF, разбиение MLA для 16B не подтверждено | [get_megatron_muon_optimizer](https://github.com/BellXP/DiffAR/blob/943a2e112895bf8ba382f124af5f6c92415ba8e9/third_party/Megatron-LM/megatron/core/optimizer/muon.py#L430-L496) | test_topic_matches_are_page_and_version_specific_not_author_claims |
+| S06 · Muon | [2612.30417v2, с. 9](../../../sdlc/.arxiv/pdf/2612.30417v2.pdf#page=9) | PDF с. 9 | Библиографическая ссылка на библиотеку, масштаб другой | [muon_update](https://github.com/KellerJordan/Muon/blob/f98f1cacc0263b04290753e32be8d498c1efc806/muon.py#L4-L38) | test_muon_update_polynomial_scale_and_orientation |
+| S06 · DreamingGoose | [2609.34253v1, с. 8](../../../sdlc/.arxiv/pdf/2609.34253v1.pdf#page=8) | PDF с. 8 | Скрипт Anatomy, раздельные потоки | [run_trial](https://github.com/JIBSIL/dualgoose/blob/8ca624a465e22a26583716399ef9a216da1f5627/scripts/long_retrieval_probe.py#L67-L132) | test_live_probe_replays_native_windows_without_touching_training_rng |
 
 Для [ADR-0020](../adr/0020-binding-attention.md) сравнили разбиение QKV,
 RoPE и выходную проекцию в `modeling_gptr.py` исходной базы `b01cb95`

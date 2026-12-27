@@ -1,0 +1,1073 @@
+{
+  "experiment": "S06 split Muon + AdamW v1",
+  "arm": "varied",
+  "steps": 498,
+  "seeds": [
+    17,
+    23,
+    42
+  ],
+  "block": 1,
+  "head": 0,
+  "margin": 2e-05,
+  "decode_steps": 8,
+  "decode_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "data_sha256": {
+    "matched": "4cb6499bb0e3744767a37a7574f68ec5d8caf880bbe0366fc1dbf48451feaf68",
+    "varied": "810dcd19d3529561cde9f941d6f9853129f2b10f4a40684a73ce1c11fcc3e591",
+    "common": "cc3733b7e7acac50a2911af97608a6b3a7d6ed9b6dd64cd6fec06cb479b0beeb",
+    "held": "f012f84b90d8834f0c7592fc8322520b859c200529ac2c367d5e5a2ff339666a"
+  },
+  "tokenizer_sha256": "84523add89ffc6fb419656a1f5b9ea9bd6f63d8e65e6daf991b304f9b23fcc8c",
+  "source_sha256": "cc1024464aff8ee1aa38d7b3d1fc351d7c349665daafa356bd70f8e8c1955b5a",
+  "runs": [
+    {
+      "method": "ce_route",
+      "seed": 17,
+      "noise_seed": 17,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 177,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 174,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.10381920083045464,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 177,
+            "double_n": 1080,
+            "double": 433,
+            "two_n": 540,
+            "two": 2,
+            "letter_two": 3,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 522,
+            "two_given_copy": 2,
+            "same": 534,
+            "presented": 866
+          },
+          "routes": 2,
+          "mass": 0.10733317388803065,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-17-muon-v1.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "f04d8dfb5d77d6f8f02b1beb76fa61aaf65279762d0f5cbddc4cd7033e02d177",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b"
+    },
+    {
+      "method": "ce_route",
+      "seed": 17,
+      "noise_seed": 23,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 175,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 350
+          },
+          "routes": 1,
+          "mass": 0.10858060840816623,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 487,
+            "two_n": 540,
+            "two": 4,
+            "letter_two": 4,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 4,
+            "same": 533,
+            "presented": 972
+          },
+          "routes": 1,
+          "mass": 0.10804060400419757,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-17-noise-23-muon-v1.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "f74141396bb38c70331caca20b67af402a6ddf5f720921a3377da1d61b959b1c",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f"
+    },
+    {
+      "method": "ce_route",
+      "seed": 17,
+      "noise_seed": 42,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 2,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 180,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 1,
+          "mass": 0.11063335419281153,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 180,
+            "double_n": 1080,
+            "double": 491,
+            "two_n": 540,
+            "two": 2,
+            "letter_two": 1,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 540,
+            "two_given_copy": 2,
+            "same": 535,
+            "presented": 977
+          },
+          "routes": 1,
+          "mass": 0.11096742926180295,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-17-noise-42-muon-v1.pt",
+      "initial_sha256": "377f732aa446895c854529cfa1c3676f0263eccf4cb2b18609fc6aefd5d4f444",
+      "weights_sha256": "32f951c6781ba1db12618fdb5f6c367947dae913b139f9db9d087f3f7033f403",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6"
+    },
+    {
+      "method": "ce_route",
+      "seed": 23,
+      "noise_seed": 17,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 1,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.11131021039378937,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 474,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 10,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 1,
+            "same": 528,
+            "presented": 952
+          },
+          "routes": 2,
+          "mass": 0.11308064360351415,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-23-noise-17-muon-v1.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "923be61573a3909fd7e578e091327bb5a80c9171b3ccb860822d88e42a9282c6",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b"
+    },
+    {
+      "method": "ce_route",
+      "seed": 23,
+      "noise_seed": 23,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 175,
+            "two_n": 180,
+            "two": 1,
+            "letter_two": 2,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 1,
+            "same": 179,
+            "presented": 348
+          },
+          "routes": 0,
+          "mass": 0.1106978799600881,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 493,
+            "two_n": 540,
+            "two": 3,
+            "letter_two": 8,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 3,
+            "same": 531,
+            "presented": 988
+          },
+          "routes": 1,
+          "mass": 0.11510242064016615,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-23-muon-v1.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "7ad6deb289326a76665051402fb72c90d87a904984c976d4516784ee6b3dcfc2",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f"
+    },
+    {
+      "method": "ce_route",
+      "seed": 23,
+      "noise_seed": 42,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 177,
+            "two_n": 180,
+            "two": 1,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 1,
+            "same": 179,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.10950271409272923,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 488,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 4,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 1,
+            "same": 538,
+            "presented": 976
+          },
+          "routes": 0,
+          "mass": 0.11507740446582641,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-23-noise-42-muon-v1.pt",
+      "initial_sha256": "9b439a8d5ffd55aa8fd96358d20384afa101162bbb26e741fd0f41023a45c9e2",
+      "weights_sha256": "8441cbc424587140c79f383508c8890c1f73dceb13ec1c857540abeed17a145f",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6"
+    },
+    {
+      "method": "ce_route",
+      "seed": 42,
+      "noise_seed": 17,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 5,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 176,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 0,
+          "mass": 0.10544453992492168,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 178,
+            "double_n": 1080,
+            "double": 470,
+            "two_n": 540,
+            "two": 2,
+            "letter_two": 9,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 528,
+            "two_given_copy": 2,
+            "same": 529,
+            "presented": 941
+          },
+          "routes": 1,
+          "mass": 0.10269483461073203,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-42-noise-17-muon-v1.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "188d7f01f73d1c6d7ac379bdf8674a15b6e0b38b2915c1ef2d44c02a9b359790",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "80754919f2e06f735f24896d286c6670207132d09162bfde85d8fdf65fc1cef8",
+      "rng_sha256": "2c9aec2afa72a8de0265f52f7cdfb0e2d84b399bdcd4b6a30f018428e2012c8b"
+    },
+    {
+      "method": "ce_route",
+      "seed": 42,
+      "noise_seed": 23,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 175,
+            "double_n": 360,
+            "double": 172,
+            "two_n": 180,
+            "two": 2,
+            "letter_two": 0,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 170,
+            "two_given_copy": 2,
+            "same": 176,
+            "presented": 344
+          },
+          "routes": 0,
+          "mass": 0.10157640242927612,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 175,
+            "double_n": 1080,
+            "double": 452,
+            "two_n": 540,
+            "two": 0,
+            "letter_two": 0,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 512,
+            "two_given_copy": 0,
+            "same": 534,
+            "presented": 908
+          },
+          "routes": 0,
+          "mass": 0.10136144055235419,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-42-noise-23-muon-v1.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "37f8bc2ef899fe99ec1a213e99b774283aa907816c4c7c70e70aa7141cf07a5a",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "fe350a9d2a4ec06bb3e96ba9b038e9cfab16fa289689efc6b85e795c84601b28",
+      "rng_sha256": "852e5f8c0e942c90e738aba487e1b31196a708aa8f10e9347b76a04d4ac9da6f"
+    },
+    {
+      "method": "ce_route",
+      "seed": 42,
+      "noise_seed": 42,
+      "summary": {
+        "common": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 360,
+            "double": 176,
+            "two_n": 180,
+            "two": 0,
+            "letter_two": 4,
+            "four_n": 90,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 45,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 178,
+            "two_given_copy": 0,
+            "same": 180,
+            "presented": 352
+          },
+          "routes": 1,
+          "mass": 0.10533098901593956,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GH": 0,
+            "IJ": 0,
+            "KL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        },
+        "held": {
+          "counts": {
+            "single_n": 180,
+            "single": 179,
+            "double_n": 1080,
+            "double": 464,
+            "two_n": 540,
+            "two": 1,
+            "letter_two": 7,
+            "four_n": 270,
+            "four": 0,
+            "letter_four": 0,
+            "eight_n": 135,
+            "eight": 0,
+            "letter_eight": 0,
+            "eligible": 534,
+            "two_given_copy": 1,
+            "same": 536,
+            "presented": 928
+          },
+          "routes": 1,
+          "mass": 0.1076904775747772,
+          "by_family": {
+            "AB": 0,
+            "CD": 0,
+            "EF": 0
+          },
+          "by_combination": {
+            "GI": 0,
+            "GJ": 0,
+            "GK": 0,
+            "HJ": 0,
+            "HK": 0,
+            "HL": 0,
+            "IK": 0,
+            "IL": 0,
+            "JL": 0
+          },
+          "by_draw": {
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0
+          }
+        }
+      },
+      "checkpoint": "varied-ce-route-42-muon-v1.pt",
+      "initial_sha256": "6225c4355f675c35edba2de18799d5d292dad439ff10138f9f3a56513e4b549f",
+      "weights_sha256": "edcd83f003c3ba2925c5b3a5ea44acdd460014eaf5a7c6523635b30ecae39232",
+      "schedule_sha256": "3d149d0b38eb8428918607e75eb54a035110923f1f15dfe48a1152bf6ad87ad9",
+      "inputs_sha256": "0afa6abfbdb75538840d80abd60367be1fa69e36e4194a4cae6bcb9d2e89e052",
+      "rng_sha256": "64b06443fb9b39cbcfd52e94bdae470bb750ff464577d5b6650dcbcaefb9feb6"
+    }
+  ],
+  "analysis": {
+    "vs_ce": {
+      "adamw": {
+        "primary": 2,
+        "magnitude": 2
+      },
+      "hybrid": {
+        "primary": 0,
+        "magnitude": 0
+      }
+    },
+    "strict": false,
+    "deltas": [
+      {
+        "seed": 17,
+        "noise_seed": 17,
+        "improved": false,
+        "common": {
+          "single": -1,
+          "four": -88,
+          "eight": -44
+        },
+        "held": {
+          "single": -1,
+          "four": -263,
+          "eight": -131
+        }
+      },
+      {
+        "seed": 17,
+        "noise_seed": 23,
+        "improved": false,
+        "common": {
+          "single": 9,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 9,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 17,
+        "noise_seed": 42,
+        "improved": false,
+        "common": {
+          "single": 6,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 6,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 23,
+        "noise_seed": 17,
+        "improved": false,
+        "common": {
+          "single": -2,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": -2,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 23,
+        "noise_seed": 23,
+        "improved": false,
+        "common": {
+          "single": 2,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 2,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 23,
+        "noise_seed": 42,
+        "improved": false,
+        "common": {
+          "single": 0,
+          "four": -85,
+          "eight": -42
+        },
+        "held": {
+          "single": 0,
+          "four": -258,
+          "eight": -126
+        }
+      },
+      {
+        "seed": 42,
+        "noise_seed": 17,
+        "improved": false,
+        "common": {
+          "single": 2,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 2,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 42,
+        "noise_seed": 23,
+        "improved": false,
+        "common": {
+          "single": 1,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 1,
+          "four": 0,
+          "eight": 0
+        }
+      },
+      {
+        "seed": 42,
+        "noise_seed": 42,
+        "improved": false,
+        "common": {
+          "single": 3,
+          "four": 0,
+          "eight": 0
+        },
+        "held": {
+          "single": 3,
+          "four": 0,
+          "eight": 0
+        }
+      }
+    ]
+  },
+  "trials_sha256": "5da17ac4502835393164237f8ff0f31e111e329712ff4ade6b88ca203bc91aee"
+}
