@@ -25,11 +25,12 @@ Uniform with cross-entropy (CE) gave both exact answers in **176/180**
 paired checks. GIDD scored 0/180 on the same [small grid](docs/adr/0011-memory-grid.md).
 Both scored 0/180 with values absent from clean training data.
 
-With **two facts**, the model often copies one of the two letters but
-usually gives the same answer to different questions. The CE control
-solved **0/810** groups requiring both questions in both fact orders.
-These are repeated synthetic CPU probes. We have yet to demonstrate
-reliable fact selection or a quality or speed advantage over GPT-R.
+With **two facts**, one of three training runs learned to select the right
+value by key. It solved **263/270** groups requiring both questions in both
+fact orders on held combinations. The other two runs and all three CE
+controls solved **0/270** each. [The experiment](#can-supervising-one-attention-head-teach-fact-selection)
+failed our consistency criterion. These repeated synthetic CPU probes
+leave generalization and any advantage over GPT-R open.
 
 [Survey notes and verified code](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md)
 link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
@@ -592,6 +593,57 @@ python -B -m tools.audit_attention --workers 3 --output train_products/attention
 python -B -m tools.audit_binding_bridge --workers 3 --output train_products/bridge-check
 ```
 
+## Can supervising one attention head teach fact selection?
+
+Try the example from the [trial log](docs/experiments/binding-routing-v1/trials.jsonl)
+with training seed 17, sampling stream 101 and the held split. Ask
+`Код A?` and `Код B?` separately after each prompt. Only the key changes.
+Each cell gives the two generated letters in question order. All the
+answers in this example also ended with EOS.
+
+| Memory | Expected | CE | CE + attention supervision |
+|---|---|---|---|
+| A = G. B = I. | G, I | I, I | G, I |
+| B = I. A = G. | G, I | I, I | G, I |
+| A = I. B = G. | I, G | I, I | I, G |
+| B = G. A = I. | I, G | I, I | I, G |
+
+During training we use the visible question key to identify the requested
+field. For prompts with two facts we [add a loss](diffusion/binding_routing.py)
+on the attention scores of one fixed head in the second block. It favors
+the requested value over the other value. Generation still starts from
+noise, uses the full allowed vocabulary and receives no field labels.
+
+| Training seed | One fact, CE to supervised / 180 | Common groups / 90 | Held groups / 270 | Held groups with both assignments / 135 |
+|---|---:|---:|---:|---:|
+| 17 | 178 → 178 | 0 → 88 | 0 → 263 | 0 → 131 |
+| 23 | 174 → 176 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 42 | 178 → 176 | 0 → 0 | 0 → 0 | 0 → 0 |
+
+Each arrow compares CE with the supervised objective. One group needs
+four exact answers including EOS. Exchanging the values doubles this to
+eight. Held combines familiar letters in nine pairs absent from training.
+These prompts have already informed several experiments.
+
+The [prespecified test](docs/adr/0022-binding-routing.md) required gains
+on both splits and no loss on single facts for **every** seed. Two seeds
+showed no gain and seed 42 lost two single answers. We keep the CE control.
+The [report](docs/experiments/binding-routing-v1/report.json) includes
+the per-family and per-stream results. Use the check in the ADR to verify
+the counts offline without weights. To reproduce the six models on CPU
+in the original environment, use a clean checkout and a fresh output path.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = ""
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+foreach ($seed in 17, 23, 42) {
+    python -B -m tools.compare_routing --fit-seed $seed
+    if ($LASTEXITCODE) { throw "Training or control check failed for $seed" }
+}
+python -B -m tools.compare_routing --workers 3 --output train_products/routing-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -643,10 +695,13 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Jeon et al., *A Theoretical Analysis of Why Masked Diffusion Models Mitigate the Reversal Curse* [2602.02133v3](docs/adr/0020-binding-attention.md#источники-и-воспроизведение) | Figure 2 motivated checking the [sum of projected values by position](diffusion/binding_attention.py). | No repository link found in the local PDF. |
 | Khanna et al., *Mercury* [2506.17298v1](docs/adr/0021-binding-bridge.md#основание) | The example in Section 2.1 prompted a [paired test of posterior mixing](tools/audit_binding_bridge.py) in our own Uniform channel. | No Mercury implementation found in the report. |
 | Ye et al., *Sumi* [2606.19005v1](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md#sumi--равномерный-шум-с-нуля) | We cross-checked the order of normalization in our control sampler. | [tohoku-nlp/sumi, ancestral step](https://github.com/tohoku-nlp/sumi/blob/e6a306146613a36b49b64097b0052c4301dfc3a5/src/sumi_eval/sampling.py#L162-L203) |
+| Bourouis et al., *Unlocking 3D in Video DiTs* [2612.16999v1](docs/adr/0022-binding-routing.md#основания-r03) | Equations 5 and 6 motivated a [two-field loss on rotated queries and keys](diffusion/binding_routing.py) alongside token prediction. | No implementation link found in the local PDF. |
+| Catruna and Radoi, *Induction in Both Directions* [2607.15893v2](docs/adr/0022-binding-routing.md#основания-r03) | Figure 5 helped us [measure which key a head prefers](tools/compare_routing.py) separately from the final decoded answer. | TransformerLens is a library cited in the paper. |
 
 We checked repository links in the local PDFs. Pinned sources are documented in
 the [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl) and
 the [survey notes](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md).
+The [experiment log](docs/gptr-diffusion/STATUS.md) records additional code checks.
 We implemented the methods locally and did not run the authors’ code.
 
 ## CPU checks

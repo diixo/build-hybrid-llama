@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md) | Проверить обучение выбору позиции на CPU. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md) | Разделить начальные веса и обучающий шум на CPU. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1424,6 +1424,70 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --collect-
 python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
 ```
 
+## S06 · обучение одной головы выбирать поле
+
+Зафиксировали [протокол ADR-0022](../adr/0022-binding-routing.md)
+в `8cf724f` до обучения. База `846003b`. В `f3be6af`
+[метки и функция потерь](../../diffusion/binding_routing.py) добавлены
+только к обучению Uniform CE на varied. В `0100685` добавлено
+[парное сравнение](../../tools/compare_routing.py). В `c1a0ae7`
+сохранены [результаты](../experiments/binding-routing-v1/report.json)
+и [60 записей](../experiments/binding-routing-v1/trials.jsonl).
+У каждого прогона 498 обновлений, один поток CPU, FP32, Python 3.10.8,
+PyTorch 2.8.0+cu126, tokenizers 0.22.2. Веса остаются локальными.
+
+- Исследователи сверили локальные публикации и две реализации из R03.
+  Независимо проверили баланс меток во всех 216 строках цикла.
+  В каждом блоке 12 одиночных, 12 запросов к первому и 12 ко второму
+  полю. Для выбора позиции достаточно префикса.
+- Результат для seed 17, 23, 42 по четвёркам с EOS в common равен
+  88, 0, 0 из 90 и в held 263, 0, 0 из 270. У всех контролей нули.
+  На seed 17 при обоих назначениях значений верна 131 из 135 восьмёрок
+  held. На seed 42 одиночных ответов 176 вместо 178 из 180. Первичный
+  критерий и порог величины не пройдены. Сохраняем исходную CE для
+  сравнений на этих примерах. GPU и E2 не использовали.
+- Обучение без добавки воспроизвело прежние веса и предсказания
+  ADR-0014. С добавкой входы каждого шага и состояние генератора
+  совпали с контролем. Все шесть моделей заново обучены с нуля
+  во временном каталоге. Повторились хеши начальных и конечных весов,
+  входов, расписания и состояния генератора. Это проверка повторяемости
+  на тех же seed.
+- Ревьюер независимо восстановил группы из журнала. В 4 320 парах
+  со скрытым ключом совпали первые и конечные окна. На шести моделях
+  повторились 10 800 первых предсказаний букв. Независимый расчёт весов
+  в FP64 по входам SDPA из FP32 расходится с журналом не более чем на
+  4,27 × 10⁻⁷ по одной компоненте. Минимальное расстояние модуля разности
+  весов до порога больше 1,45 × 10⁻⁶. Округление в этой проверке
+  не меняет решения.
+- Две группы по четыре новых теста сначала упали на отсутствии реализации.
+  Затем прошли 8/8 и шесть смежных тестов. Ревьюер показал, что
+  перестановка столбцов внимания и открытый вопрос могли пройти
+  тесты. Добавили сверку с SDPA на единичных векторах и проверку
+  переданной маски. Повторное ревью подтвердило обе правки. Ещё
+  одна подмена выявила неоднозначную проверку ошибки при попадании
+  буквы в исходный шум. Теперь проверяем конкретную причину отказа.
+- В отдельной копии обнаружены все 20 подмен, включая знак, масштаб,
+  позицию, голову, отсечение градиента, игнорирование EOS и изменение
+  критериев. Для каждой проверены diff, компиляция, падение выбранного
+  теста с таймаутом 70 секунд и побайтовое восстановление. До и после
+  прошли 8/8. Каждое из восьми исключений обязательного теста отклонено.
+  Итоговый локальный прогон прошёл 282/282 без пропусков.
+  Второй ревьюер сверил обе таблицы и 16 окон примера README с
+  токенами префикса и ответа, а также неизменность исходного протокола.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_binding_routing.py tests/test_compare_routing.py
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --collect-only
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.compare_routing --workers 3 --output docs/experiments/binding-routing-v1
+```
+
+Команда записи выше относится к первому запуску. Для нового запуска
+используйте [команды обучения и новый каталог](../adr/0022-binding-routing.md#воспроизведение).
+Следующая [проверка на CPU](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--отделить-начальные-веса-от-обучающего-шума)
+разделит seed начальных весов и обучающего шума. Три диагональные
+ячейки пока не позволяют определить причину расхождения.
+
 ## Шаблон записи для следующего изменения
 
 - Задача и критерии. Указать связанные R, M и ADR.
@@ -1481,6 +1545,10 @@ python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml
 | S06 · cancellation | [Bai и соавт., с. 4 и 28](../../../sdlc/.arxiv/pdf/2610.09416v1.pdf#page=28) | В локальной библиотеке связь с Git не найдена | Знак и величина по отдельности | Код не найден | Порядок норм и сумм, test_rms_ordered_ratios_and_zero_denominators |
 | S06 · reverse transition | [Mercury, с. 4, §2.1](../../../sdlc/.arxiv/pdf/2506.17298v1.pdf#page=4) | Текст, аннотации, поиск по ID | Смесь апостериорных переходов | [Проверка ссылок и границы](SURVEY-REVIEW-2026-12-27.md#что-взяли-из-mercury) | Обе позиции и шаги, test_posterior_adjusts_both_current_ids_and_resets_for_each_triple |
 | S06 · uniform diffusion | [Sumi, с. 1–3](../../../sdlc/.arxiv/pdf/2606.19005v1.pdf#page=1) | PDF с. 1 и обратный поиск по tohoku-nlp/sumi | Порядок нормировки в контроле | [_ancestral_step](https://github.com/tohoku-nlp/sumi/blob/e6a306146613a36b49b64097b0052c4301dfc3a5/src/sumi_eval/sampling.py#L162-L203) | Сохранение контроля, test_raw_paths_are_replayed_before_a_paired_comparison |
+| S06 · query-key, contrastive, supervision | [Bourouis и соавт., с. 4, (5)–(6)](../../../sdlc/.arxiv/pdf/2612.16999v1.pdf#page=4) | Текст, аннотации и поиск по ID, ссылки на код не нашли | Дополнительная цель после поворота Q и K | Реализация в проекте, [forward_scores](../../diffusion/binding_routing.py) | Проверка по блоку, test_route_backward_matches_whole_block_independent_rope |
+| S06 · induction, QK | [Catruna и Radoi, с. 6–8, рис. 5](../../../sdlc/.arxiv/pdf/2607.15893v2.pdf#page=6) | TransformerLens в списке литературы | Проверка предпочтения отдельно от точности генерации | Авторскую реализацию не нашли | test_pair_switch_requires_both_questions_and_four_requires_both_orders |
+| S06 · associative recall, shuffle | [DreamingGoose, с. 3 и 8](../../../sdlc/.arxiv/pdf/2609.34253v1.pdf#page=3) | Связанный проект из PDF, отдельный опыт Anatomy | Старая цель при перестановке как отрицательный контроль | [DualGoose, make_batch и run_trial](https://github.com/JIBSIL/dualgoose/blob/8ca624a465e22a26583716399ef9a216da1f5627/scripts/dg_c9_harden.py#L69-L162) | У нас при обмене значениями меняется эталон, проверка восьмёрок в ADR-0022 |
+| S06 · subject, relation, attention | [Guo и соавт., с. 4, табл. 1](../../../sdlc/.arxiv/pdf/2610.27580v1.pdf#page=4) | PDF с. 1 и 10, запрос Guoyuchen1/dlm-factual-access | Граница причинной интерпретации | [edge_mask, sdpa_mask и surgery_ie](https://github.com/Guoyuchen1/dlm-factual-access/blob/5ef77a920e8bd01eefbf74dd995f87302fcc04c9/mechanism/surgery.py#L20-L109) | Подстановку активаций не переносили. Маску сверили в test_native_prediction_and_hidden_sampler_on_untrained_cpu |
 
 Для [ADR-0020](../adr/0020-binding-attention.md) сравнили разбиение QKV,
 RoPE и выходную проекцию в `modeling_gptr.py` исходной базы `b01cb95`
