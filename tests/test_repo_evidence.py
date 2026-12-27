@@ -140,3 +140,29 @@ def test_evidence_cards_name_the_paper_behind_decisions_and_code():
     html = Path(ev.__file__).with_suffix(".html").read_text(encoding="utf8")
     assert "r.decision.paper" in html and "r.decision.source" in html
     assert "pin.version" in html
+
+
+def test_masking_policy_and_training_variance_match_separate_pdf_pages():
+    from tools.repo_evidence import search
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE VIRTUAL TABLE pages USING fts5(version UNINDEXED,page UNINDEXED,body)")
+        db.executemany("INSERT INTO pages VALUES ('a',?,?)", [
+            (1, "masked discrete diffusion"), (2, "remasking"), (3, "Re-masked tokens"),
+            (4, "masking schedule"), (5, "gradient variance"), (6, "diffusion"),
+            (7, "loss variance of masked diffusion"), (8, "diffusion and gradient variance"),
+            (9, "masking ratio"), (10, "training loss variance in classification"),
+            (11, "remask"), (12, "masking noise")])
+        hits = search(db)["a"]
+    assert hits["masking"] == [1, 4, 7, 9]
+    assert hits["remask"] == [2, 3, 11]
+    assert hits["variance"] == [7, 8]
+
+
+def test_map_distinguishes_missing_source_links_from_readme_queue():
+    from pathlib import Path
+    from tools import repo_evidence as ev
+    html = Path(ev.__file__).with_suffix(".html").read_text(encoding="utf8")
+    for k in ("masking", "remask", "variance"):
+        assert k + ':"' in html
+    assert 'value="unverified"' in html
+    assert 'scope==="unverified" && (r.pins.length || r.sources.some(s=>s.code))' in html

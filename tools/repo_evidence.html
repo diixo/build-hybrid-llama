@@ -26,6 +26,7 @@ article p{margin:.4em 0} small{font-size:14px;color:#506574}
 <select id="topic" aria-label="Тема"><option value="">Все темы</option></select>
 <select id="scope" aria-label="Привязка"><option value="">Любая привязка</option>
 <option value="early">Ссылка на с. 1–3</option><option value="pins">Разбор кода S06</option>
+<option value="unverified">Нет привязки к коду</option>
 <option value="registry">Код в прежнем реестре</option><option value="indirect">Нет адреса в PDF</option></select>
 <select id="status" aria-label="README"><option value="">Все статусы README</option></select>
 </nav><div id="count" aria-live="polite"></div><div id="list"></div>
@@ -35,6 +36,7 @@ article p{margin:.4em 0} small{font-size:14px;color:#506574}
 const data = /*DATA*/;
 const el = id => document.getElementById(id);
 const topics = {optimizer:"Muon и AdamW", gradients:"Градиенты", dynamics:"Динамика обучения",
+  masking:"Маскирование", remask:"Повторное маскирование", variance:"Дисперсия градиента и потерь",
   retrieval:"Выбор по ключу", uniform:"Равномерный шум", attention:"Внимание"};
 const states = {reviewed:"Есть разбор README", unread:"В кеше, ждёт разбора",
   stale:"Перепроверить запись", pending:"В очереди", unavailable:"README недоступен", manual:"Ручная проверка"};
@@ -95,6 +97,7 @@ function update() {
     if (scope==="early" && r.origin!=="early") return false;
     if (scope==="indirect" && r.origin!=="indirect") return false;
     if (scope==="pins" && !r.pins.length) return false;
+    if (scope==="unverified" && (r.pins.length || r.sources.some(s=>s.code))) return false;
     if (scope==="registry" && !r.sources.some(s=>s.code)) return false;
     if (t && !r.early.includes(t) && (scope==="early" || !r.other.includes(t))) return false;
     return !q || JSON.stringify(r).toLowerCase().includes(q);

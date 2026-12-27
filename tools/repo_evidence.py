@@ -21,6 +21,9 @@ TOPICS = {
     "dynamics": '"training dynamics" AND (attention OR retriev* OR "phase transition")',
     "retrieval": '"associative recall" OR "key value retrieval" OR "induction heads" OR "variable binding" OR "factual recall"',
     "uniform": '"uniform diffusion" OR ("uniform noise" AND ("discrete diffusion" OR "diffusion language"))',
+    "masking": '"masked diffusion" OR "masked discrete diffusion" OR "masking schedule" OR "masking ratio"',
+    "remask": 'remask* OR "re mask"*',
+    "variance": '("gradient variance" OR "loss variance") AND (diffusion OR mask*)',
     "attention": '"attention entropy" OR "attention collapse" OR "attention saturation"',
 }
 TERMS = r"\b(muon|adamw|uniform diffusion|gradient norm|induction heads|associative recall|training dynamics)\b"
