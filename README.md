@@ -707,8 +707,22 @@ completed zero held groups in all nine settings, including the two
 previously successful ones. We keep AdamW at 0.001 as the control.
 The pilot tested one fixed configuration per method.
 
+Doubling the supervised AdamW run to 996 updates brought two more
+models above the familiar-task threshold. On held combinations, those
+models went from zero to 225 and 214 complete groups out of 270.
+The two previous leaders reached 270/270 each. **Only 2 of 9 runs
+passed the held threshold of 244/270**, short of the target of seven.
+None of three fresh seed pairs passed.
+
+In a follow-up check on the frozen weights, taking the most likely
+letter and EOS at the first call cleared the same threshold in 4 of
+9 runs. Our eight-transition sampler cleared it in 2 of 9. The next
+CPU check will separate the effect of transition count from the final
+sampling rule. These results use synthetic prompts and fixed draws.
+
 - [Training trajectories, gradient norms and reproduction](docs/adr/0025-binding-trajectory.md)
 - [Split Muon protocol, all nine results and offline verification](docs/adr/0026-binding-muon.md)
+- [Duration results, key updates and offline checks](docs/adr/0027-binding-duration.md)
 - [Local repository map and source review](docs/gptr-diffusion/COLLECTION-S06.md).
   From the model checkout, run `python -B -m tools.repo_evidence --library C:/git/sdlc/.arxiv`
   with the local index and README queue. Open `.arxiv/repo-review/evidence.html`
@@ -742,7 +756,7 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 
 | Paper and version | How it helped | Repository cited by the authors |
 |---|---|---|
-| von Rütte et al., *Generalized Interpolating Discrete Diffusion* [2503.04482v2](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We used the forward process and Eq. 12 to implement [uniform token replacement and the reverse transition](diffusion/uniform.py). | [dvruette/gidd](https://github.com/dvruette/gidd) |
+| von Rütte et al., *Generalized Interpolating Discrete Diffusion* [2503.04482v2](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We used the forward process and Eq. 12 to implement [uniform token replacement and the reverse transition](diffusion/uniform.py). We also checked [training state and RNG restoration](https://github.com/dvruette/gidd/blob/f67acc961cc858cc69e8e6d91e7eb67a0a79151c/gidd/checkpoints.py#L74-L114). | [dvruette/gidd](https://github.com/dvruette/gidd) |
 | von Rütte et al., *Scaling Behavior of Discrete Diffusion Language Models* [2512.10858v3](docs/adr/0004-diffusion-variants.md#обоснование-и-источники) | We adapted Eq. 5 with `p(λ) = 1` for [GIDD training](diffusion/uniform.py) and [tested the weighting](tests/test_uniform.py) when a replacement matches the original token. | [gidd-easydel · `compute_loss`](https://github.com/dvruette/gidd-easydel/blob/6525e88f9be3b1af5bc1ead83cecfcf7d282de1e/gidd_easydel/diffusion_trainer/_fn.py#L52) |
 | Sahoo et al., *Simple and Effective Masked Diffusion Language Models* [2406.07524v2](docs/gptr-diffusion/MATH.md#m2-что-предсказывает-сеть) | Our Masked baseline keeps visible tokens fixed and uses [weighted cross-entropy on hidden positions](diffusion/objective.py). | [mdlm · `_loss`](https://github.com/kuleshov-group/mdlm/blob/22cd7e54c2f27c21971297ca6186c26896de8bb8/diffusion.py#L896) |
 | Gourevitch, Janati, et al., *Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation* [2605.22765v1](docs/gptr-diffusion/RECHECK-2026-12-26.md#локальные-основания-и-границы-проверки) | Eq. 11 helped us [test whether the sampler counts the observed token twice](tools/audit_ce_bridge.py) on frozen CE models. | [samsongourevitch/rev_udm](https://github.com/samsongourevitch/rev_udm) |
@@ -771,7 +785,8 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Fang et al., *Dataset-Level Metrics Mask Non-Determinism* [2604.13413v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#начальные-веса-и-зашумление) | Table 16 motivated our [check of deviations from additive effects](tools/cross_routing.py) on the training grid. | [FVA, single-factor calculation](https://github.com/fangzy96/FVA/blob/4913a3e41e56440b8d4982c0e8fcdf6dac616f43/plot_fva_level.py#L300-L366) |
 | Bolatov et al., *Optimizers for Diffusion Models* [2609.23055v1](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | Table 5 guided the [paired learning-rate check](tools/compare_step.py) at fixed training cost. | [diffusion-baselines, trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) |
 | Pham et al., *Language Diffusion Models are Associative Memories Capable of Retrieving Unseen Data* [2604.26841v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | The optimizer settings helped us isolate the step size from warmup and gradient clipping. | [Lemon-cmd, defaults](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/configs/config.yaml#L59-L75) |
-| Miele et al., *Basil 1B* [2612.37545v1](docs/gptr-diffusion/COLLECTION-S06.md#семь-работ-описывают-смешанные-схемы) | Table 17 informed our [split-QKV Muon pilot](docs/adr/0026-binding-muon.md) and the test for shared token weights. | [Basil, optimizer groups](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/components/optimizer.py#L162-L188) |
+| Miele et al., *Basil 1B* [2612.37545v1](docs/gptr-diffusion/COLLECTION-S06.md#семь-работ-описывают-смешанные-схемы) | Table 17 informed our [split-QKV Muon pilot](docs/adr/0026-binding-muon.md). The [training state](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/train.py#L292-L303) informed our checkpoint checks. | [Basil, optimizer groups](https://github.com/Rhine-AI-Lab/basil/blob/823abb28f4d30b6ea71697af0dfc868ebd112259/src/basil_train/titan/components/optimizer.py#L162-L188) |
+| *MV-Split* [2605.06169v1](docs/gptr-diffusion/COLLECTION-S06.md#отбор-по-динамике-и-градиентам) | Lemma 1 motivated a [gradient check](docs/adr/0027-binding-duration.md#два-пути-градиента) for attention with equal values and direct supervision. | [Residual normalization](https://github.com/erwold/mv-split/blob/2ab9ddfc3781e0c8054d694810f7a9772ee16991/dit.py#L66-L123) |
 | Hsieh et al., *EDIT* [2512.00670v1](docs/gptr-diffusion/COLLECTION-S06.md#как-код-повлиял-на-эксперимент) | The projection-level analysis motivated [separate measurements of gradients and parameter changes](tools/trace_routing.py). | [EDIT, moment logger](https://github.com/louisYen/EDIT/blob/64fa15ec68c01e112f289bd52a0e4aad425afdc2/SFT/analysis/adamw_lora_logger_callback.py#L40-L81) |
 
 We checked repository links in the local PDFs. Pinned sources are documented in

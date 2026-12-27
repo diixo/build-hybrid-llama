@@ -78,3 +78,493 @@ K — 32 строки проекции ключей выбранной голо�
 об агрегации направлений. Здесь измеряется путь фактических полных
 весов при постоянном шаге. Ни один из этих источников не задаёт
 порог 0,012 для нашей модели.
+
+## Результат
+
+**Порог 244/270 на held прошли те же 2 из 9 пар. Цель 7 из 9 не достигнута.**
+Удвоение числа обновлений помогло ещё двум моделям выбирать факт
+на знакомых заданиях. На отложенных сочетаниях они получили 225/270
+и 214/270. В остальных пяти ячейках максимум 1/270.
+Ни одна из трёх новых пар не прошла порог.
+
+Веса / шум обозначают семена двух генераторов для инициализации
+и случайных замен. Первые девять строк образуют исходную сетку.
+Последние три проверяют перенос прогноза по K на новые пары.
+Успех в группе требует правильной буквы и EOS во всех ответах.
+
+| Веса / шум | Held /270 на 498 | Held /270 на 996 | Восьмёрки /135 | Один факт /180 | Два факта /1080 | Common /90 | Впервые ≥9 | Впервые ≥162 | Переключения /180 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17/17 | 263 | 270 | 135 | 180 | 1080 | 90 | 300 | 360 | 180 |
+| 17/23 | 0 | 225 | 105 | 179 | 1033 | 88 | 738 | — | 0 |
+| 17/42 | 0 | 1 | 0 | 178 | 709 | 0 | — | — | 0 |
+| 23/17 | 0 | 0 | 0 | 179 | 399 | 0 | — | — | 0 |
+| 23/23 | 0 | 0 | 0 | 178 | 398 | 0 | — | — | 0 |
+| 23/42 | 258 | 270 | 135 | 180 | 1080 | 90 | 360 | 360 | 180 |
+| 42/17 | 0 | 0 | 0 | 178 | 226 | 0 | — | — | 0 |
+| 42/23 | 0 | 214 | 101 | 180 | 1012 | 90 | 858 | 858 | 180 |
+| 42/42 | 0 | 0 | 0 | 180 | 322 | 0 | — | — | 0 |
+| 59/73 | — | 0 | 0 | 180 | 400 | 0 | — | — | 0 |
+| 83/97 | — | 10 | 1 | 180 | 623 | 7 | — | — | 0 |
+| 109/127 | — | 0 | 0 | 180 | 261 | 0 | — | — | 0 |
+
+Восьмёрки, одиночные и двухфактные ответы приведены на held при
+996. Проверка одного факта повторяется на common. Три последних
+столбца относятся к common. Указаны первые наблюдавшиеся шаги
+достижения порогов для четвёрок и для переключений головы 0 блока 1
+при первой оценке окна, затем число переключений при 996.
+Прочерк означает отсутствие старого измерения или достижения порога.
+
+- Оба ранних успеха сохранились. На held у 17/17 прирост 7 групп,
+  у 23/42 — 12. Все 135 восьмёрок верны у каждой из двух моделей.
+- Из семи прежних неудач две достигли ≥9/90 на common и непрерывно
+  удерживали этот уровень на оставшихся срезах. На шаге 738
+  у 17/23 стало 75/90, на шаге 858 у 42/23 стало 90/90.
+  У 17/23 к концу 88/90, хотя на 978 было 90/90.
+- Для исходного квадрата одиночные ответы составили 1 612/1 620
+  вместо 1 581/1 620. В 23/17 результат снизился со 180 до 179.
+  Двухфактные ответы выросли с 4 428 до 6 259 из 9 720,
+  четвёрки с 521 до 980 из 2 430, восьмёрки с 257 до 476 из 1 215.
+  Суммарный прирост четвёрок по строкам весов 17, 23, 42 равен
+  233, 12, 214. По столбцам шума — 7, 439, 13 соответственно.
+  Оба поздних успеха разделяют шум 23. Девять ячеек нельзя
+  интерпретировать как девять независимых наблюдений из популяции.
+- На новых парах верны 540/540 простых ответов. Лишь у 83/97
+  получились полные группы на held (10/270 и 1/135 восьмёрок).
+  На common её максимум 7/90. Задачи и потоки декодирования общие.
+
+<details>
+<summary>Все 132 среза, число полных четвёрок на common из 90</summary>
+
+| Веса / шум | 120 | 240 | 300 | 360 | 480 | 498 | 618 | 738 | 858 | 978 | 996 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17/17 | 0 | 0 | 47 | 86 | 88 | 88 | 89 | 90 | 90 | 90 | 90 |
+| 17/23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 75 | 88 | 90 | 88 |
+| 17/42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 23/17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 23/23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 23/42 | 0 | 1 | 1 | 81 | 84 | 85 | 88 | 90 | 90 | 90 | 90 |
+| 42/17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 42/23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 90 | 90 | 90 |
+| 42/42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 59/73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 83/97 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 5 | 7 | 7 |
+| 109/127 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+</details>
+
+## Предсказывает ли изменение K успех
+
+В окне 241–360 три новых значения $D_K$ лежат между 0,00706 и
+0,00835. Три отрицательных прогноза совпали с исходом. Правило
+«никто не пройдёт» даёт здесь те же 3/3. Нет ни одного положительного
+случая для оценки чувствительности. При повторном применении порога
+на каждом полном окне до первого достижения получаем следующие числа.
+
+| Группа и проверка | Верных «да» | Ложных «да» | Верных «нет» | Пропусков |
+|---|---:|---:|---:|---:|
+| 7 прежних неудач, окна после 498 → следующая проба common | 1 | 1 | 20 | 1 |
+| 3 новые пары, все допустимые окна → следующая проба common | 0 | 3 | 21 | 0 |
+| 3 новые пары, 241–360 → held при 996 | 0 | 0 | 3 | 0 |
+
+У 42/23 значение 0,01582 в конце окна 738 предшествует переходу к
+858. У 17/23 перед переходом к 738 значение всего 0,00590 на 618.
+У 17/42 сигнал 0,01393 на 978 не сопровождался переходом к 996.
+Для трёх новых пар все ложные сигналы пришлись на окно 1–120.
+Не считаем совпадение на одном срезе опережением. Последнее раннее окно
+заканчивается на 480 и прогнозирует результат на 498. Переход к 618
+не имел бы допустимого нового предсказателя. Окна зависят друг от друга.
+Для остановки обучения порог не используем.
+
+<details>
+<summary>Проверки Q и K для окна 241–360 и все срабатывания порога</summary>
+
+G обозначает среднюю норму градиента, D — среднюю норму шага.
+Пик — максимальная общая норма градиента за те же 120 шагов.
+В последней колонке перечислены концы всех окон с $D_K>0{,}012$,
+включая неподходящие для опережающего прогноза.
+
+| Веса / шум | G для Q | G для K | D для Q | D для K | R для K | Пик | Сигналы |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 17/17 | 0,14335 | 0,06727 | 0,01039 | 0,01660 | 0,64196 | 10,32928 | 120, 360 |
+| 17/23 | 0,15224 | 0,06462 | 0,00754 | 0,00794 | 0,20953 | 1,67280 | 120 |
+| 17/42 | 0,18790 | 0,06470 | 0,00810 | 0,00870 | 0,23697 | 1,79650 | 120, 978 |
+| 23/17 | 0,20386 | 0,07023 | 0,00922 | 0,00933 | 0,25371 | 2,28296 | 120 |
+| 23/23 | 0,21279 | 0,07085 | 0,00808 | 0,00818 | 0,23695 | 1,87477 | 120 |
+| 23/42 | 0,16583 | 0,05249 | 0,01042 | 0,01519 | 0,65715 | 48,44368 | 120, 360 |
+| 42/17 | 0,18936 | 0,05061 | 0,00826 | 0,00807 | 0,27939 | 2,13495 | 120 |
+| 42/23 | 0,19099 | 0,03726 | 0,00725 | 0,00629 | 0,24082 | 1,62529 | 120, 738 |
+| 42/42 | 0,19575 | 0,04762 | 0,00832 | 0,00866 | 0,23617 | 1,62864 | 120 |
+| 59/73 | 0,17900 | 0,05314 | 0,00692 | 0,00719 | 0,23331 | 1,61684 | 120 |
+| 83/97 | 0,19166 | 0,06574 | 0,00802 | 0,00707 | 0,22456 | 2,21394 | 120 |
+| 109/127 | 0,20146 | 0,05910 | 0,00914 | 0,00835 | 0,25744 | 2,29842 | 120 |
+
+Проверили средние и границы для всех 96 окон. Прямой повторный
+расчёт расстояний по сохранённым концам доступен для 60 окон
+(48 поздних и 12 ранних у новых пар). Для остальных 36 ранних
+окон сохранились журналы, начальные и конечные матрицы всех
+промежуточных окон на диск не записывали.
+
+</details>
+
+## Что увидели на первом проходе
+
+Дополнительный анализ после основной оценки. Две поздние модели
+не прошли по финальной генерации. Вопрос в том, доступен ли правильный
+ответ до первого случайного перехода. В журнале `first` хранит
+только букву. Поэтому на весах шага 996 повторили первую оценку
+обоих токенов на точно тех же тройках префиксов и том же входном шуме.
+Сверили каждую букву с журналом. Для каждой из 12 моделей на held
+верны все 1 080 EOS в ответах на два факта как при первом argmax,
+так и в конце генерации.
+
+| Пара | Первый argmax /270 | Итог восьми переходов /270 | Оба верны | Только argmax | Только итог | Голова 0 /540 | Голова 1 /540 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 17/17 | 270 | 270 | 270 | 0 | 0 | 540 | 540 |
+| 17/23 | 262 | 225 | 224 | 38 | 1 | 0 | 0 |
+| 23/42 | 270 | 270 | 270 | 0 | 0 | 540 | 540 |
+| 42/23 | 253 | 214 | 208 | 45 | 6 | 527 | 540 |
+
+Среди других пяти ячеек исходной сетки первый argmax дал 0/270
+в каждой. У трёх новых пар — соответственно 0, 13 и 0.
+При выборе по максимуму на первом проходе порог преодолевают
+4/9 и 0/3. Для заранее согласованной генерации остаётся 2/9 и 0/3.
+На первом проходе это оценка чистого ответа из шума. Восьмишаговый
+алгоритм выбирает промежуточные токены случайно. Из этих данных
+нельзя установить, на каком шаге возникла ошибка или что её вызвало.
+
+Последние столбцы показывают, сколько пар вопросов в первом окне
+переключили предпочтение на правильную позицию значения с запасом
+более $2\cdot10^{-5}$ для каждого вопроса. Головы блока 1 проверены
+для четырёх показанных моделей. Для головы 0 совпали все исходные
+веса внимания из журнала. При сравнении двух полей без запаса у
+17/23 голова 0 оба раза предпочла левое поле в 344 парах и правое
+в 196. Голова 1 во всех 540 парах предпочла правое. При этом обе
+буквы первого argmax верны в 532/540 парах. У 42/23 без запаса
+обе головы дают 540/540. В 13 парах с недостаточным запасом у
+головы 0 суммарное внимание к двум полям хотя бы для одного вопроса
+было меньше $2\cdot10^{-5}$.
+
+Таким образом, смена лидера **между двумя позициями значений** в
+этих головах на первом вызове не является необходимым признаком
+правильного ответа. Другие позиции, непрерывные изменения весов,
+содержимое V и остаточные связи остаются возможными путями сигнала.
+Эти наблюдения не показывают, что обучение выбору поля можно убрать.
+
+<details>
+<summary>Повтор на сохранённых весах всех 12 моделей</summary>
+
+Используется исходный каталог `ROOT`. Для отдельного повтора подставить
+свой путь в `ROOT`. Для проверки голов выполнить второй фрагмент
+в том же однопоточном процессе.
+
+```python
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+import torch
+from diffusion import binding_routing as route
+from diffusion.binding import contrasts
+from diffusion.binding_control import comparison_data
+from diffusion.real import _build
+from diffusion.sft import noomo_tokenizer, support
+from diffusion.training import weight_digest
+from tools.compare_duration import OUTPUT, ROOT, folder
+from tools.compare_routing import letter_weights
+
+torch.set_num_threads(1)
+tok = noomo_tokenizer()
+allowed = support(tok)
+rows, group = comparison_data(tok)[1]["held"]
+target = group.batch.tokens[:, -2:].tolist()
+prefix, valid = group.batch.tokens[:, :-2], group.batch.valid[:, :-2]
+raw = (OUTPUT / "trials.jsonl").read_bytes()
+report = json.loads((OUTPUT / "report.json").read_bytes())
+assert sha256(raw).hexdigest() == report["trials_sha256"]
+pairs = contrasts(rows)["key"]
+for run, trial in zip(report["runs"], map(json.loads, raw.splitlines()), strict=True):
+    cell = run["seed"], run["noise_seed"]
+    model = _build("uniform_diffusion", tok, allowed, cell[0]).eval().requires_grad_(False)
+    path = folder(ROOT, cell) / run["checkpoint"]
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True)["model"])
+    assert weight_digest(model) == run["final"]["weights_sha256"]
+    cnt = Counter()
+    for r in trial["records"]:
+        if r["split"] != "held":
+            continue
+        noise = torch.tensor(r["noise"])
+        mask = torch.ones_like(noise, dtype=torch.bool)
+        windows = []
+        for start in range(0, len(rows), len(noise)):
+            part = slice(start, start + len(noise))
+            out = model(torch.cat((prefix[part], noise), 1),
+                        attention_mask=torch.cat((valid[part], mask), 1), logits_to_keep=2)
+            first = out.logits.masked_fill(~allowed, -torch.inf).argmax(-1)
+            windows.extend(first.tolist())
+        assert [x[0] for x in windows] == r["first"]
+        groups = defaultdict(list)
+        for i, row in enumerate(rows):
+            if len(row.order) == 2:
+                cnt["first_eos"] += windows[i][1] == target[i][1]
+                cnt["last_eos"] += r["sample"][i][1] == target[i][1]
+                groups[tuple(sorted(zip(row.order, row.values)))].append(i)
+        assert len(groups) == 54
+        for idx in groups.values():
+            a = all(windows[i] == target[i] for i in idx)
+            b = all(r["sample"][i] == target[i] for i in idx)
+            cnt["both"] += a and b
+            cnt["first_only"] += a and not b
+            cnt["last_only"] += b and not a
+    print(cell, dict(cnt), flush=True)
+```
+
+```python
+for run, trial in zip(report["runs"], map(json.loads, raw.splitlines()), strict=True):
+    cell = run["seed"], run["noise_seed"]
+    if cell not in ((17, 17), (17, 23), (23, 42), (42, 23)):
+        continue
+    model = _build("uniform_diffusion", tok, allowed, cell[0]).eval().requires_grad_(False)
+    path = folder(ROOT, cell) / run["checkpoint"]
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True)["model"])
+    assert weight_digest(model) == run["final"]["weights_sha256"]
+    for head in (0, 1):
+        hits = sign = left = right = first = 0
+        original = route.HEAD
+        try:
+            route.HEAD = head
+            for r in trial["records"]:
+                if r["split"] != "held":
+                    continue
+                a = letter_weights(model, allowed, prefix, valid, r)
+                if head == 0:
+                    assert a == r["attention"]
+                def delta(i):
+                    p = rows[i].order.index(rows[i].query)
+                    return a[i][p] - a[i][1-p]
+                for i, j in pairs:
+                    hits += min(delta(i), delta(j)) > 2e-5
+                    sign += min(delta(i), delta(j)) > 0
+                    left += all(a[k][0] > a[k][1] for k in (i, j))
+                    right += all(a[k][1] > a[k][0] for k in (i, j))
+                    first += all(r["first"][k] == target[k][0] for k in (i, j))
+        finally:
+            route.HEAD = original
+        print(cell, head, hits, sign, left, right, first, flush=True)
+```
+
+</details>
+
+## Два пути градиента
+
+Дополнительная проверка после фиксации протокола. На выбор порога
+и результат опыта не влияет. В [MV-Split, с. 6](../../../sdlc/.arxiv/pdf/2605.06169v1.pdf#page=6)
+рассмотрен предельный случай одинаковых векторов значений.
+Проверим следствие для [нашего штрафа](../../diffusion/binding_routing.py).
+
+У одного запроса для всех доступных позиций положим
+$a=\operatorname{softmax}(z)$, $y=\sum_i a_i v_i$,
+$g=\partial L_{\mathrm{token}}/\partial y$. Внутри головы до выходной
+проекции и без dropout рассматриваем частную производную по оценкам
+$z$ при фиксированных $V$. Так как
+$\partial a_j/\partial z_i=a_j(\mathbf 1_{i=j}-a_i)$, получаем
+
+$$
+\frac{\partial L_{\mathrm{token}}}{\partial z_i}
+= a_i\langle g,v_i-y\rangle,\qquad
+\|\nabla_z L_{\mathrm{token}}\|_1
+\le \|g\|_2 \sqrt{\sum_i a_i\|v_i-y\|_2^2}.
+$$
+
+Вторая оценка следует из неравенства Коши для взвешенной суммы
+с $\sum_i a_i=1$. Если все $v_i$ равны, этот вклад нулевой.
+Это утверждение не требует совпадения букв в самом тексте.
+
+Для примера с двумя фактами у позиции ответа есть ещё прямой путь.
+Пусть $F=\{4,8\}$, $t\in F$ — позиция правильного значения,
+$b=\operatorname{softmax}(z_F)$. При весе добавки 1 и нормировке
+по двум токенам ответа и $B$ строкам полное выражение равно
+
+$$
+\frac{\partial L}{\partial z_i}
+= a_i\langle g,v_i-y\rangle
+ + \frac{\mathbf 1_{i\in F}}{2 B}(b_i-\mathbf 1_{i=t}),
+$$
+
+где $b_i=0$ вне $F$. В $g$ уже учтена нормировка токенной CE.
+Для одного факта второй член отсутствует. При одинаковых $v_i$
+и равных оценках полей добавка даёт $-1/(4B)$ на правильной
+позиции и $+1/(4B)$ на другой. Ненулевая производная по оценке
+не гарантирует большого шага K. Для этого важны запрос, проекция,
+сумма вкладов разных примеров и моменты AdamW. Схлопывание значений
+в обученной модели из этой формулы не следует.
+
+На 120 синтетических примерах в FP64 для $B=1$ сопоставили сумму
+обоих путей с автодифференцированием. Число позиций 2, 5 и 20,
+оба положения цели, одинаковые или случайные значения. Максимальная
+абсолютная ошибка $1{,}23\cdot 10^{-15}$ с округлением вверх.
+Линейный функционал $g^\top y$ задаёт произвольную входящую
+производную. В этом контроле два поля перенумерованы как 0 и 1.
+
+<details>
+<summary>Численная проверка двух путей</summary>
+
+```python
+import torch
+from diffusion.binding_routing import penalty
+
+dtype = torch.float64
+rng = torch.Generator().manual_seed(2701)
+worst = 0.
+for n in [2, 5, 20]:
+    for equal in [False, True]:
+        for t in [0, 1]:
+            for j in range(10):
+                def rnd(*dims):
+                    return torch.randn(*dims, generator=rng, dtype=dtype)
+
+                z = rnd(n).requires_grad_()
+                val = rnd(n, 32)
+                if equal:
+                    val[:] = val[0].clone()
+                g = rnd(32)
+                a = z.softmax(0)
+                y = a @ val
+                direct = z[:2].softmax(0).detach().clone()
+                direct[t] -= 1
+                expect = a * ((val-y) @ g)
+                extra = torch.zeros_like(z)
+                extra[:2] = direct / 2
+                cost = g @ y + penalty(z[:2].view(1, 2), torch.tensor([t]))
+                dz, = torch.autograd.grad(cost, z)
+                bound = g.norm() * torch.sqrt(a @ (val-y).square().sum(1))
+                assert expect.abs().sum() <= bound + 1e-12
+                if equal:
+                    assert expect.norm() <= 1e-12 and extra.norm() > 0
+                error = (dz - expect - extra).abs().max().item()
+                worst = max(error, worst)
+                assert error < 1e-12
+print("120 checks, max error", worst)
+```
+
+</details>
+
+## Как проверить расчёт
+
+Протокол зафиксирован в `d343185` до обучения. Первые 498 обновлений
+каждой из девяти пар совпали с архивом по всем пяти отпечаткам.
+Все 747 записей за шесть обновлений совпали с [предыдущим журналом](../experiments/binding-trajectory-v1/trials.jsonl).
+На шаге 498 завершено 83 цикла, на 996 — 166. Оба следующих
+батча были бы первыми в своём цикле. Продолжение с шага 499
+не перезапускает ни оптимизатор, ни поток замен.
+
+Для 17/17 и 23/17 дополнительно восстановили веса, два момента,
+счётчики, генератор и позицию из файла 498. Повторили 498 обновлений
+в отдельном процессе без измерителя Q/K. Для каждой пары побитно
+совпали все поданные токены, итоговые веса, генератор и состояния
+AdamW по всем 20 параметрам с градиентами. Воспроизводимый короткий
+[тест восстановления](../../tests/test_binding_duration.py) делает
+независимый цикл из шести шагов.
+
+### Запуск на CPU
+
+Из корня репозитория модели. Локальный опыт выполнен в Python 3.10.8
+с PyTorch 2.8.0+cu126 на CPU. Контрольные суммы сериализации привязаны
+к среде. Оригинальные `.pt` не нужны. Исходные отчёты ADR-0023 и
+ADR-0025 и локальный токенизатор обязательны. Пути должны быть новыми.
+Снимки двенадцати запусков заняли около 1,87 ГиБ.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = ""
+$env:HF_HUB_OFFLINE = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+python -B -m tools.train_duration --workers 4 --root train_products/duration-replay
+python -B -m tools.compare_duration --workers 4 --root train_products/duration-replay --output train_products/duration-report
+```
+
+[Отчёт](../experiments/binding-duration-v1/report.json) содержит
+отпечатки входов, состояний AdamW и весов, результаты по парам и
+контрольную сумму [журнала](../experiments/binding-duration-v1/trials.jsonl).
+В каждой из 12 строк находятся 166 циклов, восемь окон, 11 срезов
+common и десять финальных генераций с контролем скрытого вопроса
+для тех же потоков шума. Промежуточные срезы common используют
+только видимые вопросы. Для held оцениваются только финальные веса.
+У старых пар также доступна прежняя оценка на шаге 498 из ADR-0023.
+
+### Источники и границы переноса
+
+[Проверенные фрагменты шести проектов](../gptr-diffusion/COLLECTION-S06.md#что-проверили-перед-продлением-до-996-шагов)
+включают восстановление состояния, расписание и измерение обновлений.
+В этом опыте до момента полного обучения всех пар сохраняли снимки
+состояния, входы и показатели оптимизации. Генерация не расходовала обучающий шум.
+
+### Пересчёт по ответам без обучения
+
+Из корня проекта выполнить следующий код в Python. Используются
+только файлы из Git и установленные зависимости. Сверяются архивы,
+пары с невидимым ключом и числа полных групп, включая EOS. Повтор
+градиентов, скрытых логитов и независимое измерение расстояний между
+матрицами требуют весов.
+
+<details>
+<summary>Контрольный подсчёт по журналу</summary>
+
+```python
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+
+from diffusion.binding import contrasts
+from diffusion.binding_control import comparison_data
+from diffusion.sft import noomo_tokenizer
+from tools.compare_duration import ALL, CELLS, OUTPUT, analyze, check_draws, verdict
+from tools.train_duration import controls, check_prefix, window
+
+raw = (OUTPUT / "trials.jsonl").read_bytes()
+report = json.loads((OUTPUT / "report.json").read_bytes())
+assert sha256(raw).hexdigest() == report["trials_sha256"]
+assert verdict(report["runs"]) == report["analysis"]
+reference = controls()
+_, evaluation = comparison_data(noomo_tokenizer())
+
+for cell, run, trial in zip(ALL, report["runs"], map(json.loads, raw.splitlines()), strict=True):
+    assert cell == (trial["seed"], trial["noise_seed"])
+    cycles = trial["cycles"]
+    assert [c["step"] for c in cycles] == list(range(6, 997, 6))
+    if cell in CELLS:
+        check_prefix(run["half"], cycles[:83], reference[cell])
+    for w in trial["windows"]:
+        assert w == window(cycles, w["end"], w["distance"])
+    check_draws(trial["records"], cell[0])
+    for split, (rows, group) in evaluation.items():
+        expected = group.batch.tokens[:, -2:].tolist()
+        counts = Counter()
+        switches = 0
+        for r in (x for x in trial["records"] if x["split"] == split):
+            ok = [a == b for a, b in zip(r["sample"], expected, strict=True)]
+            groups, swaps, routed = defaultdict(list), defaultdict(list), {}
+            for i, row in enumerate(rows):
+                if len(row.order) == 1:
+                    counts["single"] += ok[i]
+                    continue
+                counts["double"] += ok[i]
+                groups[tuple(sorted(zip(row.order, row.values)))].append(ok[i])
+                swaps[row.family, tuple(sorted(row.values))].append(ok[i])
+                j = row.order.index(row.query)
+                a = r["attention"][i]
+                routed[i] = a[j] - a[1-j] > 2e-5
+            for name, size, groupset in (("four", 4, groups), ("eight", 8, swaps)):
+                assert all(len(g) == size for g in groupset.values())
+                counts[name] += sum(map(all, groupset.values()))
+            for i, j in contrasts(rows)["key"]:
+                assert all(r[f][i] == r[f][j] for f in ("hidden_first", "hidden_sample"))
+                switches += routed[i] and routed[j]
+        reported = run["summary"][split]
+        assert all(reported["counts"][k] == v for k, v in counts.items())
+        assert switches == reported["routes"]
+    held = run["summary"]["held"]["counts"]["four"]
+    assert run["analysis"] == analyze(trial["points"], trial["windows"], held)
+    print(cell, held, run["analysis"]["common"])
+print(report["analysis"])
+```
+
+</details>
