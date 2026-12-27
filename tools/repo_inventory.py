@@ -25,6 +25,28 @@ def norm(url):
     return url.strip().rstrip("/").lower().removesuffix(".git")
 
 
+# A queue hint only. A citation in someone else's survey is not enough.
+CATALOGUE = re.compile(r"(?:^|[-_.])(?:survey|awesome|papers|paper[-_.]arxiv)(?:$|[-_.])", re.I)
+LANGUAGE = re.compile(r"dllms?|(?:^|[-_.])dlms?(?:$|[-_.])|text|nlp|discrete|llm|[-_.]lm[-_.]", re.I)
+
+
+def survey_priority(url, sources, analysis=None):
+    project = norm(url).removeprefix(BASE)
+    name = project.rsplit("/", 1)[-1]
+    direct = any(re.search(r"\bsurvey\b", s.get("title", ""), re.I)
+                 and (s.get("metadata") or any(1 in pages for pages in s.get("pdf", {}).values()))
+                 for s in sources)
+    # 2505.05215v1 p. 1 explicitly labels this repository "Survey Project".
+    identified = project == "taylorjocelyn/diffusion-model-quantization"
+    screen_hit = (analysis and "survey" in analysis.get("topics", {})
+                  and analysis.get("arxiv_count", 0) >= 10)
+    if not (CATALOGUE.search(name) or direct or identified or screen_hit):
+        return None
+    if LANGUAGE.search(name) and re.search("diffusion|dlms?|dllms?", name):
+        return -3
+    return -2 if "survey" in name or direct or identified else -1
+
+
 def inventory(library, research=RESEARCH, extra=None):
     known, edges, _ = sources(research)
     aliases = dict(RENAMED)
@@ -76,6 +98,10 @@ def inventory(library, research=RESEARCH, extra=None):
     if extra:
         for row in read_rows(extra):
             add(row["repo"], 45, source=row["source"])
+    for key, items in origins.items():
+        priority = survey_priority(key, items)
+        if priority is not None:
+            priorities[key] = priority
     for key in sorted(origins, key=lambda x: (priorities[x], x)):
         yield dict(url=key, priority=priorities[key], sources=origins[key])
 

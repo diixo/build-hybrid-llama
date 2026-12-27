@@ -206,3 +206,46 @@ def test_does_not_follow_urls_outside_the_readme_endpoint():
                 "/repos/a/x/y/readme", "/repos/org/project/contents"):
         with pytest.raises(ValueError):
             rr.get(bad)
+
+
+def test_survey_rank_uses_project_not_owner_or_citation_and_preserves_normal_order(tmp_path):
+    from tools.repo_inventory import BASE, inventory, survey_priority
+    refs = [dict(repo=BASE+"o/"+name, status="candidate", pdf={"annotation": [n]}, metadata=False)
+            for name, n in [("plain", 1), ("cited", 4), ("diffusion-lm-papers", 4)]]
+    (tmp_path/"pdf_repositories.jsonl").write_text(json.dumps(
+        dict(version="2506.13759v5", title="A survey of language models", repositories=refs))+"\n", encoding="utf8")
+    jobs = {x["url"]: x["priority"] for x in inventory(tmp_path)}
+    assert jobs[BASE+"o/diffusion-lm-papers"] < jobs[BASE+"o/plain"] < 0 < jobs[BASE+"o/cited"]
+    assert jobs[BASE+"liqiiiii/dllm-survey"] < jobs[BASE+"xrazymee/shared-causal-binding-interface"]
+    assert survey_priority(BASE+"o/awesome-text-diffusion", []) < survey_priority(BASE+"o/awesome_vision", []) < 0
+    assert survey_priority(BASE+"bansky-cl/diffusion-nlp-paper-arxiv", []) < 0
+    assert survey_priority(BASE+"taylorjocelyn/diffusion-model-quantization", []) < 0
+    for name in ("survey/model", "o/awesomebump", "o/method"):
+        assert survey_priority(BASE+name, [{"source": "Survey README.md L1"}]) is None
+
+
+def test_live_priority_changes_only_pending_ranks_without_bypassing_quota(tmp_path):
+    from tools import repo_review as rr
+    base = "https://github.com/o/"
+    db = queue(tmp_path, tuple(base+n for n in ("alpha", "beta", "video-survey", "awesome-dllm")))
+    with db:
+        db.execute("UPDATE jobs SET priority=40")
+        db.execute("UPDATE jobs SET status='unavailable' WHERE url=?", (base+"video-survey",))
+        db.execute("UPDATE jobs SET status='cached',body=? WHERE url=?", (b"ok", base+"alpha"))
+        db.execute("UPDATE pace SET deadline=900,requests=11,failures=1")
+    def rows():
+        return [dict(r) for r in db.execute("SELECT * FROM jobs ORDER BY url")]
+    expected = rows()
+    pace = dict(db.execute("SELECT * FROM pace").fetchone())
+    assert rr.prioritize(tmp_path) == [base+"awesome-dllm"]
+    assert rr.prioritize(tmp_path) == []
+    assert dict(db.execute("SELECT * FROM pace").fetchone()) == pace
+    assert db.execute("SELECT count(*) FROM history").fetchone()[0] == 0
+    assert state(db)["priority"] < 0
+    expected[1]["priority"] = state(db)["priority"]
+    assert rows() == expected
+    assert rr.step(db, 800, lambda *_: pytest.fail("too soon")) == "wait"
+    requests = []
+    rr.step(db, 901, lambda path: (requests.append(path) or (200, {}, payload())))
+    assert requests == ["/repos/o/awesome-dllm/readme"]
+    db.close()

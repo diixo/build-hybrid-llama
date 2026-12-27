@@ -16,7 +16,7 @@ import sys
 import time
 
 from tools.arxiv_index import LIBRARY
-from tools.repo_inventory import BASE, inventory, screen
+from tools.repo_inventory import BASE, inventory, screen, survey_priority
 
 
 HOME = LIBRARY / "repo-review"
@@ -76,6 +76,21 @@ def seed(db, items):
                 ON CONFLICT(url) DO UPDATE SET sources=excluded.sources,priority=excluded.priority
             """, (url, path, item["priority"], json.dumps(item["sources"]),
                   "pending" if valid else "manual", "" if valid else "outside GitHub or invalid name"))
+
+
+def prioritize(root):
+    """Only adjust queued ranks. Safe alongside the original worker during a cooldown."""
+    changes = []
+    with closing(sqlite3.connect((root/"review.sqlite3").resolve().as_uri()+"?mode=rw",
+                                 uri=True, timeout=10)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        for url, old, sources in db.execute(
+                "SELECT url,priority,sources FROM jobs WHERE status='pending'").fetchall():
+            rank = survey_priority(url, json.loads(sources))
+            if rank is not None and rank < old:
+                changes.append((rank, url))
+        db.executemany("UPDATE jobs SET priority=? WHERE status='pending' AND url=?", changes)
+    return [url for _, url in sorted(changes)]
 
 
 def get(path):
@@ -265,7 +280,7 @@ def work(db, root, fetch, limit=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["init", "run", "status", "stop", "resume", "show"])
+    parser.add_argument("action", choices=["init", "run", "status", "stop", "resume", "show", "prioritize"])
     parser.add_argument("--library", type=Path, default=LIBRARY)
     parser.add_argument("--extra", type=Path)
     parser.add_argument("--repo", help="owner/name")
@@ -278,6 +293,10 @@ def main():
         return
     if args.action != "init" and not (HOME / "review.sqlite3").is_file():
         parser.error("Run init first")
+    if args.action == "prioritize":
+        changes = prioritize(HOME)
+        print(json.dumps(dict(promoted=len(changes), urls=changes), indent=2))
+        return
     if args.action == "status":
         print((HOME / "status.json").read_text(encoding="utf8"))
         return
