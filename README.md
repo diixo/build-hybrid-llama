@@ -25,12 +25,14 @@ Uniform with cross-entropy (CE) gave both exact answers in **176/180**
 paired checks. GIDD scored 0/180 on the same [small grid](docs/adr/0011-memory-grid.md).
 Both scored 0/180 with values absent from clean training data.
 
-With **two facts**, one of three training runs learned to select the right
-value by key. It solved **263/270** groups requiring both questions in both
-fact orders on held combinations. The other two runs and all three CE
-controls solved **0/270** each. [The experiment](#can-supervising-one-attention-head-teach-fact-selection)
-failed our consistency criterion. These repeated synthetic CPU probes
-leave generalization and any advantage over GPT-R open.
+With **two facts**, supervising one head worked on two of nine combinations
+of initial weights and training noise. They solved **263/270** and
+**258/270** held groups, each requiring both questions in both fact orders.
+In the seven other combinations the supervised model solved no groups
+and answered fewer individual two-fact questions correctly than its CE
+control. [The crossed experiment](#does-the-result-survive-new-training-noise)
+shows that the effect is unstable on this synthetic template. Generalization
+and any advantage over GPT-R remain open.
 
 [Survey notes and verified code](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md)
 link the two literature lists to a [local PDF index](docs/gptr-diffusion/SURVEY-INDEX-2026-12-27.tsv).
@@ -644,6 +646,50 @@ foreach ($seed in 17, 23, 42) {
 python -B -m tools.compare_routing --workers 3 --output train_products/routing-check
 ```
 
+## Does the result survive new training noise?
+
+We reused the three diagonal pairs above and trained six new pairs on CPU.
+Rows fix the initial weights. Columns fix all token corruptions during training.
+Each entry counts complete held groups out of 270 for the supervised model.
+Plain CE scored zero in every cell.
+
+| Weights / noise | 17 | 23 | 42 |
+|---|---:|---:|---:|
+| 17 | **263** | 0 | 0 |
+| 23 | 0 | 0 | **258** |
+| 42 | 0 | 0 | 0 |
+
+Keeping only the initial weights or only the corruption stream of the
+original 17/17 run failed to preserve the result. One new pair, 23/42,
+passed both criteria. It solved 126/135 held groups when we also swapped
+the two values. The same head preferred the correct field in both
+questions in 540/540 pairs, even though the two fields received only
+28.53% of its attention on average.
+
+We also checked whether a smaller **AdamW** learning rate would help.
+For the three pairs chosen before evaluation, the held scores changed
+from 0, 258, 0 to 0, 0, 0. Single-fact answers fell from 523/540 to
+245/540 when the constant rate changed from 0.001 to 0.0003. The result
+applies to 498 updates. It leaves longer schedules and other optimizers
+untested. We retain the original learning rate and the plain CE control.
+
+[ADR-0023](docs/adr/0023-binding-cross.md) includes the full table,
+the decomposition and an [offline check](docs/adr/0023-binding-cross.md#проверка-журналов)
+of both experiments without checkpoints. [ADR-0024](docs/adr/0024-binding-step.md)
+specifies the step-size test. See the [paper and code review](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md)
+for source revisions and limits. To reproduce both in the original CPU
+environment, use a clean checkout and fresh output paths.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = ""
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+python -B -m tools.cross_routing --workers 3 --fit-missing
+python -B -m tools.cross_routing --workers 3 --output train_products/cross-check
+python -B -m tools.compare_step --workers 3 --fit-missing
+python -B -m tools.compare_step --workers 3 --output train_products/step-check
+```
+
 ## Original masked smoke test
 
 Run the original fixed-mask check separately from the repository root.
@@ -697,6 +743,10 @@ ID links to our notes and the relevant pages in the [local PDF library](todo/SDL
 | Ye et al., *Sumi* [2606.19005v1](docs/gptr-diffusion/SURVEY-REVIEW-2026-12-27.md#sumi--равномерный-шум-с-нуля) | We cross-checked the order of normalization in our control sampler. | [tohoku-nlp/sumi, ancestral step](https://github.com/tohoku-nlp/sumi/blob/e6a306146613a36b49b64097b0052c4301dfc3a5/src/sumi_eval/sampling.py#L162-L203) |
 | Bourouis et al., *Unlocking 3D in Video DiTs* [2612.16999v1](docs/adr/0022-binding-routing.md#основания-r03) | Equations 5 and 6 motivated a [two-field loss on rotated queries and keys](diffusion/binding_routing.py) alongside token prediction. | No implementation link found in the local PDF. |
 | Catruna and Radoi, *Induction in Both Directions* [2607.15893v2](docs/adr/0022-binding-routing.md#основания-r03) | Figure 5 helped us [measure which key a head prefers](tools/compare_routing.py) separately from the final decoded answer. | TransformerLens is a library cited in the paper. |
+| Kumar and Deb, *Sample Complexity Bounds for Categorical Markov Random Fields via Discrete Diffusions* [2610.02128v1](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#начальные-веса-и-зашумление) | Separate generators on p. 33 helped us [match noisy inputs across initializations](diffusion/binding_schedule.py). | No implementation link found in the local PDF. |
+| Fang et al., *Dataset-Level Metrics Mask Non-Determinism* [2604.13413v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#начальные-веса-и-зашумление) | Table 16 motivated our [check of deviations from additive effects](tools/cross_routing.py) on the training grid. | [FVA, single-factor calculation](https://github.com/fangzy96/FVA/blob/4913a3e41e56440b8d4982c0e8fcdf6dac616f43/plot_fva_level.py#L300-L366) |
+| Bolatov et al., *Optimizers for Diffusion Models* [2609.23055v1](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | Table 5 guided the [paired learning-rate check](tools/compare_step.py) at fixed training cost. | [diffusion-baselines, trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) |
+| Pham et al., *Language Diffusion Models are Associative Memories Capable of Retrieving Unseen Data* [2604.26841v2](docs/gptr-diffusion/OPTIMIZER-REVIEW-2026-12-27.md#оптимизатор-и-размер-шага) | The optimizer settings helped us isolate the step size from warmup and gradient clipping. | [Lemon-cmd, defaults](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/configs/config.yaml#L59-L75) |
 
 We checked repository links in the local PDFs. Pinned sources are documented in
 the [code index](docs/gptr-diffusion/research/pdf_code_refs.jsonl) and

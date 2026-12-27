@@ -15,7 +15,7 @@
 | S03 | 436766a | passed (CPU) | R-ATTN, обе реализации, 1 и 2 головы, изоляция сегментов | Измерения CUDA отдельно |
 | S04 | 50cfe1b | passed (CPU) | 9 проверок M1–M4, градиенты и нормировка | Многопроцессное накопление отдельно |
 | S05 | 963ba9e | passed (local) | MaskedDiffusionTransformer, 10 тестов, проверен gpt-noomo-32k | Сохранение оптимизатора и возобновление в S06 |
-| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md) | Разделить начальные веса и обучающий шум на CPU. GPU отложен |
+| S06 | с a7dd11e | in progress | E0, [перепроверка](RECHECK-2026-12-26.md), [вероятности](../adr/0013-binding-probabilities.md), [GPT-R](../adr/0014-gptr-binding.md), [штраф за выбор](../adr/0015-binding-choice.md), [влияние буквы](../adr/0016-binding-observation.md), [первый выбор](../adr/0017-binding-onset.md), [восемь условий](../adr/0018-binding-factors.md), [скрытый сигнал](../adr/0019-binding-signal.md), [внимание](../adr/0020-binding-attention.md), [генерация](../adr/0021-binding-bridge.md), [обучение выбору](../adr/0022-binding-routing.md), [веса и шум](../adr/0023-binding-cross.md), [шаг AdamW](../adr/0024-binding-step.md) | Проверить динамику выбора по ходу обучения на CPU. GPU отложен |
 | S07 | — | planned | — | — |
 | S08 | — | planned | — | — |
 | S09 | — | planned | — | — |
@@ -1484,9 +1484,66 @@ python -B -m tools.compare_routing --workers 3 --output docs/experiments/binding
 
 Команда записи выше относится к первому запуску. Для нового запуска
 используйте [команды обучения и новый каталог](../adr/0022-binding-routing.md#воспроизведение).
-Следующая [проверка на CPU](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--отделить-начальные-веса-от-обучающего-шума)
-разделит seed начальных весов и обучающего шума. Три диагональные
-ячейки пока не позволяют определить причину расхождения.
+В [следующей проверке](../adr/0023-binding-cross.md) разделили seed
+начальных весов и обучающего шума.
+
+## S06 · раздельный выбор весов, шума и шага
+
+База `6adc2bb`. Перед новыми парами в `59c8ef5` зафиксирован
+[ADR-0023](../adr/0023-binding-cross.md), перед оценкой в `61329c5`
+[ADR-0024](../adr/0024-binding-step.md). Исследователи сверили локальные
+PDF и код авторов, см. [поиск и ревизии R03](OPTIMIZER-REVIEW-2026-12-27.md).
+Реализации в `a698ab7`, `86220ac` и `f9ecda3`. Отчёты, журналы и
+математика в `225acfb`. Условия CPU и версии библиотек как в ADR-0022.
+
+- Из 18 моделей в [сетке](../experiments/binding-cross-v1/report.json)
+  шесть повторно оценены, 12 обучены с нуля. Критерии прошли 17/17 и
+  23/42, соответственно 263 и 258 из 270 четвёрок held. Только второй
+  успех новый. Остальные семь моделей с добавкой уступили CE по
+  отдельным вопросам о двух фактах. Оставляем CE контролем. Нельзя
+  выделить одну удачную инициализацию или один поток замен.
+- Для [проверки AdamW](../experiments/binding-step-v1/report.json)
+  обучили ещё три модели с теми же входами, меняя лишь постоянный шаг.
+  При 0,0003 относительно 0,001 число четвёрок изменилось на 0, −258,
+  0. При 498 шагах снижать величину шага оснований нет. Сравнение
+  с другим оптимизатором остаётся открытым.
+- Независимо проверены хеши 18 моделей сетки и разложение с помощью
+  матричных проекторов на 250 таблицах. Критерий шага проверен на
+  1 000 синтетических таблицах. Отдельный ревьюер без счётчиков проекта
+  восстановил токены, группировку, разности, 60 записей диагонали
+  и 30 повторных контрольных записей. Для 21 уникальной модели
+  пересчитал начальный вызов на CPU со скрытым ключом. В 15 120
+  парах совпали полные векторы логитов обеих выходных позиций.
+  В журнале совпали 37 800 начальных окон и попарно все конечные
+  скрытые ответы. Повторная независимая генерация всех восьми
+  переходов не проводилась.
+- До реализации упали группы из 3, 4 и 2 тестов. После ревью добавлены
+  два теста, проверяющие, какие параметры доходят до модели и какие
+  записываются в отчёт. Исправлены слабые проверки порядка пар,
+  раздела и ошибок SHA-256. При повторном ревью подмены распознаны.
+  В изолированных копиях обнаружены 20/20 основных подмен, 3/3
+  подмен идентификаторов и 11/11 в проверке шага. Контрольные прогоны
+  до и после соответственно 7/7, 8/8 и 3/3. Сверяли diff, компиляцию,
+  падение нужного теста с таймаутом 95 секунд и восстановление байтов.
+- При исключении каждого из 11 обязательных тестов коллекция отклонена.
+  Локально прошли 293/293, JUnit без ошибок и пропусков.
+  После уточнения тестовых данных повторно прошли 21/21 профильных
+  и смежных тестов. Критерии качества модели и успех тестов различаются.
+
+```powershell
+python -B -m pytest -q --tb=short -p no:cacheprovider tests/test_binding_cross.py tests/test_cross_routing.py tests/test_routing_step.py tests/test_compare_routing.py tests/test_binding_routing.py tests/test_binding_schedule.py
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --collect-only
+python -B -m pytest -p no:cacheprovider -q tests --require-core-tests --junitxml=results.xml
+python -B -m tools.cross_routing --workers 3 --output docs/experiments/binding-cross-v1
+python -B -m tools.compare_step --workers 3 --fit-missing
+if ($LASTEXITCODE) {exit $LASTEXITCODE}
+python -B -m tools.compare_step --workers 3 --output docs/experiments/binding-step-v1
+```
+
+Команды записи соответствуют первым запускам. См. [воспроизведение сетки](../adr/0023-binding-cross.md#воспроизведение)
+и [проверки шага](../adr/0024-binding-step.md#воспроизведение) для
+новой копии. Далее [проверить траектории обучения](../../todo/SDLC_GPTR_DIFFUSION.md#следующий-шаг-s06--когда-расходятся-траектории-обучения).
+Пока остаёмся на CPU, E2 не использовали.
 
 ## Шаблон записи для следующего изменения
 
@@ -1549,6 +1606,10 @@ python -B -m tools.compare_routing --workers 3 --output docs/experiments/binding
 | S06 · induction, QK | [Catruna и Radoi, с. 6–8, рис. 5](../../../sdlc/.arxiv/pdf/2607.15893v2.pdf#page=6) | TransformerLens в списке литературы | Проверка предпочтения отдельно от точности генерации | Авторскую реализацию не нашли | test_pair_switch_requires_both_questions_and_four_requires_both_orders |
 | S06 · associative recall, shuffle | [DreamingGoose, с. 3 и 8](../../../sdlc/.arxiv/pdf/2609.34253v1.pdf#page=3) | Связанный проект из PDF, отдельный опыт Anatomy | Старая цель при перестановке как отрицательный контроль | [DualGoose, make_batch и run_trial](https://github.com/JIBSIL/dualgoose/blob/8ca624a465e22a26583716399ef9a216da1f5627/scripts/dg_c9_harden.py#L69-L162) | У нас при обмене значениями меняется эталон, проверка восьмёрок в ADR-0022 |
 | S06 · subject, relation, attention | [Guo и соавт., с. 4, табл. 1](../../../sdlc/.arxiv/pdf/2610.27580v1.pdf#page=4) | PDF с. 1 и 10, запрос Guoyuchen1/dlm-factual-access | Граница причинной интерпретации | [edge_mask, sdpa_mask и surgery_ie](https://github.com/Guoyuchen1/dlm-factual-access/blob/5ef77a920e8bd01eefbf74dd995f87302fcc04c9/mechanism/surgery.py#L20-L109) | Подстановку активаций не переносили. Маску сверили в test_native_prediction_and_hidden_sampler_on_untrained_cpu |
+| S06 · initialization seeds | [Kumar и Deb, с. 33](../../../sdlc/.arxiv/pdf/2610.02128v1.pdf#page=33) | Поиск по ID, ссылки на код нет | Согласование искажений | [fit](../../diffusion/binding_schedule.py) | test_crossed_inputs_replay_the_column_and_keep_the_row |
+| S06 · variance decomposition, seed | [Fang и соавт., табл. 16](../../../sdlc/.arxiv/pdf/2604.13413v2.pdf#page=22) | С. 7 и метаданные | Остаток в таблице 3 × 3 | [Однофакторный расчёт FVA](https://github.com/fangzy96/FVA/blob/4913a3e41e56440b8d4982c0e8fcdf6dac616f43/plot_fva_level.py#L300-L366) | Для двух факторов свой расчёт, test_orthogonal_components_for_pure_and_mixed_tables |
+| S06 · optimizers, AdamW | [Bolatov и соавт., с. 23](../../../sdlc/.arxiv/pdf/2609.23055v1.pdf#page=23) | С. 1–2, 25 и метаданные | Разделить величину шага и расписание | [Trainer](https://github.com/armanbolatov/diffusion-baselines/blob/de0b9f747e59399696e08a62ecaee1e075493314/src/trainer.py#L49-L100) | test_actual_adamw_step_and_checkpoint_identity |
+| S06 · associative memory, optimizer | [Pham и соавт., с. 13](../../../sdlc/.arxiv/pdf/2604.26841v2.pdf#page=13) | PDF с. 1 и README | Проверка настроек AdamW | [configure_optimizers](https://github.com/Lemon-cmd/Associative-Memory-and-Language-Diffusion/blob/0ff8cf067bd3346df1986a8d5045e5f9cd06fd17/trainer_base.py#L394-L404) | Проверили только величину шага, test_both_learning_rates_reach_the_right_model_and_records |
 
 Для [ADR-0020](../adr/0020-binding-attention.md) сравнили разбиение QKV,
 RoPE и выходную проекцию в `modeling_gptr.py` исходной базы `b01cb95`
