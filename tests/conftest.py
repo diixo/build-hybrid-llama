@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_repo_archives.py::test_archives_only_never_extracts_even_when_complete",
+    "tests/test_repo_archives.py::test_four_parallel_zips_before_any_unpack",
+    "tests/test_repo_archives.py::test_one_404_blocks_every_extraction_until_recovered",
     "tests/test_repo_archives.py::test_same_archive_and_repo_names_have_independent_verified_trees",
     "tests/test_repo_archives.py::test_low_space_and_partial_download_do_not_consume_a_job",
     "tests/test_repo_archives.py::test_resume_after_stop_retains_source_and_matches_the_index",

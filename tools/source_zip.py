@@ -1,4 +1,5 @@
 """Read public source ZIPs as data and publish an isolated snapshot (ADR-0036)."""
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 import os
@@ -146,16 +147,40 @@ def revision(comment, final):
     return sha or (match[1].lower() if match else "")
 
 
-def unpack(job, root, archive, final, *, reserve=RESERVE):
+def publish_directory(tmp, dest, root, reserve):
+    # A just-written file can briefly be held without delete sharing on Windows.
+    for attempt in range(7):
+        if os.path.lexists(dest):
+            raise FileExistsError(dest)
+        try:
+            tmp.rename(dest)
+            break
+        except PermissionError:
+            if attempt == 6:
+                raise
+            time.sleep(0.125 * 2**attempt)
+            guard(root, reserve=reserve)
+
+
+@contextmanager
+def checked_archive(archive, expected_digest):
+    with plain(archive).open("rb") as f:
+        size, digest = hashes(f)
+        if expected_digest is not None and digest != expected_digest:
+            raise ValueError("Archive changed before extraction")
+        with zipfile.ZipFile(f) as z:
+            yield z, size, digest
+
+
+def unpack(job, root, archive, final, *, reserve=RESERVE, expected_digest=None):
     check_redirect(job.url, final)
     dest = destination(root, job, create=True)
     if os.path.lexists(dest):
         raise FileExistsError(dest)
     guard(root, reserve=reserve)
-    with plain(archive).open("rb") as f:
-        size, digest = hashes(f)
     files, changes, links = [], {}, []
-    with zipfile.ZipFile(archive) as z, TemporaryDirectory(dir=root, prefix=".unpack-") as work:
+    with (checked_archive(archive, expected_digest) as (z, size, digest),
+          TemporaryDirectory(dir=root, prefix=".unpack-") as work):
         rev = revision(z.comment, final)
         entries = z.infolist()
         if len(entries) > 200_000:
@@ -191,18 +216,7 @@ def unpack(job, root, archive, final, *, reserve=RESERVE):
                     renamed=changes, links_as_text=links)
         (tmp/"source.json").write_text(json.dumps(meta, indent=2)+"\n", encoding="utf8")
         guard(root, reserve=reserve)
-        # A just-written file can briefly be held without delete sharing on Windows.
-        for attempt in range(7):
-            if os.path.lexists(dest):
-                raise FileExistsError(dest)
-            try:
-                tmp.rename(dest)
-                break
-            except PermissionError:
-                if attempt == 6:
-                    raise
-                time.sleep(0.125 * 2**attempt)
-                guard(root, reserve=reserve)
+        publish_directory(tmp, dest, root, reserve)
     return meta
 
 

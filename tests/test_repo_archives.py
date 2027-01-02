@@ -143,7 +143,7 @@ def test_resume_after_stop_retains_source_and_matches_the_index(tmp_path):
     r = ar.run(tmp_path, root, fetch=stop, interval=0)
     assert r["phase"]=="stopped" and r["counts"]=={"pending":2}
     r = ar.run(tmp_path, root, resume=True, limit=1, fetch=fake_fetch, interval=0)
-    assert r["counts"]=={"ready":1,"pending":1}
+    assert r["counts"]=={"archived":1,"pending":1} and not (root/"github.com").exists()
     calls = []
     def next_job(job, path, root, reserve):
         calls.append(job.url)
@@ -154,10 +154,12 @@ def test_resume_after_stop_retains_source_and_matches_the_index(tmp_path):
     assert calls == [B]
     text = (root/"index.tsv").read_text(encoding="utf-8-sig")
     assert A in text and B in text and text.count(REV)==2
-    assert not list(root.rglob("*.zip"))
+    assert len(list(root.rglob("*.zip"))) == 2 and "zip_path" in text
     (root/"github.com/alpha/diffusion/src/README.md").write_text("edited")
     r = ar.run(tmp_path, root, fetch=next_job, interval=0)
     assert calls==[B] and r["counts"]=={"ready":1,"failed":1}
+    assert r["archived"] == 2 and r["extracted"] == 1
+    assert (root/"index.tsv").read_text(encoding="utf-8-sig").count("\tverified\t") == 2
 
 
 def test_low_space_and_partial_download_do_not_consume_a_job(tmp_path, monkeypatch):
@@ -228,7 +230,7 @@ def test_space_for_small_projects_survives_one_oversized_zip(tmp_path):
             raise ar.SpaceError("Project too large for current free space")
         return fake_fetch(job,path,root,reserve)
     r = ar.run(tmp_path,root,fetch=one_large,interval=0,reserve=0)
-    assert r["phase"]=="low_space" and r["counts"]=={"waiting_space":1,"ready":1}
+    assert r["phase"]=="low_space" and r["counts"]=={"waiting_space":1,"archived":1} and r["extracted"]==0
     assert ar.run(tmp_path,root,fetch=fake_fetch,interval=0,resume=True)["counts"]=={"ready":2}
 
 
@@ -248,9 +250,15 @@ def test_early_stop_and_recovery_of_unindexed_directory(tmp_path):
     source = tmp_path/"repo.zip"
     source.write_bytes(bundle())
     ar.unpack(job,root,source,job.link)
+    def pinned(job, path, root, reserve):
+        assert job.link == A+"/archive/"+REV+".zip"
+        path.write_bytes(source.read_bytes())
+        return job.link
+    before = (root/job.folder/"source.json").read_bytes()
+    assert ar.run(tmp_path,root,fetch=pinned)["phase"]=="done"
+    assert (root/job.folder/"source.json").read_bytes() == before
     def never(*args):
-        pytest.fail("Already unpacked")
-    assert ar.run(tmp_path,root,fetch=never)["phase"]=="done"
+        pytest.fail("Already downloaded")
     (root/"STOP").touch()
     assert ar.run(tmp_path,root,fetch=never)["phase"]=="stopped"
 
@@ -298,7 +306,7 @@ def test_bad_receipt_is_isolated_and_never_relabels_the_snapshot(tmp_path, bad):
         meta["resolved_url"] = "https://example.org/shadow"
     receipt.write_text(json.dumps(meta), encoding="utf8")
     result = ar.run(tmp_path,root,fetch=fake_fetch,interval=0)
-    assert result["counts"]=={"failed":1,"ready":1}
+    assert result["counts"]=={"failed":1,"archived":1} and result["extracted"]==0
     assert json.loads(receipt.read_bytes()) == meta
 
 
@@ -336,3 +344,190 @@ def test_publication_retries_a_transient_windows_lock_and_never_replaces(tmp_pat
     with pytest.raises(FileExistsError):
         ar.unpack(job,tmp_path,archive,job.link)
     assert len(calls)==2
+
+
+def test_four_parallel_zips_before_any_unpack(tmp_path, monkeypatch):
+    from threading import Barrier
+    root = tmp_path/"out"
+    urls = [f"https://github.com/team{i}/diffusion" for i in range(5)]
+    jobs = listing(tmp_path, urls)
+    barrier = Barrier(4, timeout=4)
+    def parallel(job, path, root, reserve):
+        if job.url != urls[-1]:
+            barrier.wait()
+        return fake_fetch(job, path, root, reserve)
+    original = ar.unpack
+    started = []
+    def after_all(*args, **kwargs):
+        assert all((root/"archives"/j.folder/"source.zip").is_file() for j in jobs)
+        started.append(args[0].url)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(ar, "unpack", after_all)
+    r = ar.run(tmp_path, root, fetch=parallel, workers=4, interval=0)
+    assert r["phase"] == "done" and r["archived"] == r["extracted"] == 5
+    assert started == urls
+    for j in jobs:
+        package = root/"archives"/j.folder
+        with zipfile.ZipFile(package/"source.zip") as z:
+            assert z.read("repo-main/README.md").decode() == j.url
+        assert json.loads((package/"archive.json").read_bytes())["url"] == j.url
+        assert (root/j.folder/"src/README.md").read_text() == j.url
+
+
+def test_one_404_blocks_every_extraction_until_recovered(tmp_path, monkeypatch):
+    root = tmp_path/"out"
+    jobs = listing(tmp_path, [A,B])
+    calls = []
+    def missing(job, path, root, reserve):
+        calls.append(job.url)
+        if job.url == A:
+            raise ar.HTTPError(job.link, 404, "missing", {}, None)
+        return fake_fetch(job, path, root, reserve)
+    def forbidden(*args):
+        pytest.fail("Even the extraction phase must wait for all ZIPs")
+    with monkeypatch.context() as patch:
+        patch.setattr(ar.Collection, "extract", forbidden)
+        r = ar.run(tmp_path, root, fetch=missing, interval=0)
+    assert r["counts"] == {"archived":1, "failed":1}
+    assert r["extracted"] == 0 and r["phase"] == "incomplete"
+    assert "HTTP 404" in (root/"index.tsv").read_text(encoding="utf-8-sig")
+    assert (root/"archives"/jobs[1].folder/"source.zip").is_file()
+    assert not (root/jobs[1].folder).exists()
+    assert ar.run(tmp_path,root,fetch=missing,interval=0)["extracted"] == 0
+    assert sorted(calls) == [A,B]
+    assert ar.run(tmp_path,root,fetch=fake_fetch,interval=0,retry=True)["extracted"] == 2
+
+
+def test_recheck_saved_zip_before_extraction_never_clobbers(tmp_path):
+    root = tmp_path/"out"
+    jobs = listing(tmp_path, [A,B])
+    r = ar.run(tmp_path, root, fetch=fake_fetch, interval=0, limit=1)
+    assert r["archived"] == 1 and r["extracted"] == 0
+    path = root/"archives"/jobs[0].folder/"source.zip"
+    edited = bundle([("README.md", b"edited")])
+    path.write_bytes(edited)
+    r = ar.run(tmp_path,root,fetch=fake_fetch,interval=0)
+    assert r["counts"] == {"failed":1,"archived":1} and r["extracted"] == 0
+    assert path.read_bytes() == edited
+
+
+def test_refetch_rejects_head_drift_for_existing_tree(tmp_path):
+    root = tmp_path/"out"
+    root.mkdir()
+    job, = listing(tmp_path, [A])
+    path = tmp_path/"first.zip"
+    path.write_bytes(bundle())
+    meta = ar.unpack(job,root,path,job.link)
+    def drift(job, path, root, reserve):
+        assert job.link == A+"/archive/"+REV+".zip"
+        path.write_bytes(bundle().replace(REV.encode(), b"b"*40))
+        return job.link
+    r = ar.run(tmp_path,root,fetch=drift,interval=0)
+    assert r["archived"] == 0 and r["counts"] == {"failed":1}
+    assert ar.verify(job, root) == meta
+
+
+def test_sibling_success_cannot_cancel_global_cooldown(tmp_path):
+    from threading import Barrier
+    root = tmp_path/"out"
+    listing(tmp_path, [A,B])
+    pair = Barrier(2, timeout=4)
+    def limited(job, path, root, reserve):
+        pair.wait()
+        if job.url == A:
+            raise ar.HTTPError(job.link,429,"later",{"Retry-After":"2200"},None)
+        return fake_fetch(job,path,root,reserve)
+    r = ar.run(tmp_path,root,fetch=limited,workers=2,interval=0,limit=2)
+    assert r["counts"] == {"archived":1,"pending":1}
+    assert r["failures"] == 1 and r["extracted"] == 0
+    assert json.loads((root/"state.json").read_bytes())["deadline"] > ar.time.time()+2100
+
+
+@pytest.mark.parametrize("workers", [0,9])
+def test_worker_limits(tmp_path, workers):
+    listing(tmp_path, [A])
+    with pytest.raises(ValueError):
+        ar.run(tmp_path, tmp_path/"out", fetch=fake_fetch, workers=workers)
+
+
+def test_archives_only_never_extracts_even_when_complete(tmp_path, monkeypatch):
+    jobs = listing(tmp_path, [A,B])
+    root = tmp_path/"out"
+    def forbidden(*args, **kwargs):
+        pytest.fail("Must not enter extraction stage in archives-only mode")
+    with monkeypatch.context() as patch:
+        patch.setattr(ar, "unpack", forbidden)
+        for _ in range(2):
+            result = ar.run(tmp_path,root,interval=0,fetch=fake_fetch,archives_only=True)
+            assert result["phase"] == "archived" and result["archived"] == 2
+            assert result["requests"] == 2 and result["extracted"] == 0
+    assert all(not (root/job.folder).exists() for job in jobs)
+    assert ar.run(tmp_path,root,fetch=forbidden)["phase"] == "done"
+
+
+@pytest.mark.parametrize("archives_only", [False, True])
+def test_lost_archive_during_last_download_blocks_all_new_extraction(tmp_path, archives_only):
+    jobs = listing(tmp_path, [A,B])
+    root = tmp_path/"out"
+    def damaged(job, path, root, reserve):
+        if job.url == B:
+            (root/"archives"/jobs[0].folder/"source.zip").write_bytes(b"corrupted")
+        return fake_fetch(job,path,root,reserve)
+    result = ar.run(tmp_path,root,interval=0,workers=1,fetch=damaged,archives_only=archives_only)
+    assert result["phase"] == "incomplete" and result["archived"] == 1
+    assert not (root/"github.com").exists() and result["extracted"] == 0
+
+
+def test_change_after_check_cannot_publish_different_payload(tmp_path, monkeypatch):
+    jobs = listing(tmp_path, [A,B])
+    root = tmp_path/"out"
+    original = ar.unpack
+    def changed(job, root, archive, final, **kwargs):
+        if job.url == A:
+            archive.write_bytes(bundle([("README.md", b"unrelated")]))
+        return original(job, root, archive, final, **kwargs)
+    monkeypatch.setattr(ar,"unpack",changed)
+    result = ar.run(tmp_path,root,interval=0,fetch=fake_fetch)
+    assert result["phase"] == "incomplete" and result["archived"] == 1
+    assert all(not (root/job.folder).exists() for job in jobs)
+
+
+def test_worker_never_spends_reserved_space_while_another_writes(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from types import SimpleNamespace
+    from tools import archive_store
+    start = Barrier(2, timeout=4)
+    paths = [tmp_path/"a",tmp_path/"b"]
+    def free(root):
+        used = sum(path.stat().st_size for path in paths if path.exists())
+        return SimpleNamespace(free=ar.RESERVE+10-used)
+    monkeypatch.setattr(ar.shutil,"disk_usage", free)
+    def attempt(path):
+        start.wait()
+        try:
+            return archive_store.transfer(io.BytesIO(b"payload"),path,tmp_path,ar.RESERVE)
+        except ar.SpaceError:
+            return 0
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(attempt, paths)) == [0,7]
+    assert free(tmp_path).free == ar.RESERVE+3
+
+
+def test_zip_members_use_the_same_file_handle_as_the_digest(tmp_path, monkeypatch):
+    from tools import source_zip
+    job, = listing(tmp_path, [A])
+    path = tmp_path/"source.zip"
+    path.write_bytes(bundle())
+    original_hashes = source_zip.hashes
+    original_zip = zipfile.ZipFile
+    hashed = []
+    def hashing(stream, *args, **kwargs):
+        hashed.append(stream)
+        return original_hashes(stream, *args, **kwargs)
+    def opening(stream, *args, **kwargs):
+        assert stream is hashed[0] and not stream.closed
+        return original_zip(stream, *args, **kwargs)
+    monkeypatch.setattr(source_zip, "hashes", hashing)
+    monkeypatch.setattr(zipfile, "ZipFile", opening)
+    assert ar.unpack(job,tmp_path,path,job.link)["files"] == 1
