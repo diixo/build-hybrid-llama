@@ -810,6 +810,10 @@ python -B -m tools.diagnose_decoding --verify
   From the model checkout, run `python -B -m tools.repo_evidence --library C:/git/sdlc/.arxiv`
   with the local index and README queue. Open `.arxiv/repo-review/evidence.html`
   to filter by topic, paper, review status or verified code.
+- [Download and unpack the local repository list](docs/adr/0036-source-archives.md).
+  Open `.arxiv/repos/index.tsv` to match a project URL to its source folder,
+  commit and download status. Run `python -B -m tools.repo_archives status`
+  to check progress. The snapshots stay outside Git.
 
 ## Original masked smoke test
 
