@@ -811,9 +811,10 @@ python -B -m tools.diagnose_decoding --verify
   with the local index and README queue. Open `.arxiv/repo-review/evidence.html`
   to filter by topic, paper, review status or verified code.
 - [Download and unpack the local repository list](docs/adr/0036-source-archives.md).
-  Open `.arxiv/repos/index.tsv` to match a project URL to its source folder,
-  commit and download status. Run `python -B -m tools.repo_archives status`
-  to check progress. The snapshots stay outside Git.
+  Run `python -B -m tools.repo_archives resume --archives-only` to collect
+  ZIPs with up to four concurrent downloads. Check `.arxiv/repos/index.tsv`
+  for the URL, ZIP, source folder, revision and status. Extraction waits for
+  the entire list of ZIPs. Archives and snapshots stay outside Git.
 
 ## Original masked smoke test
 
