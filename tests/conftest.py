@@ -4,6 +4,9 @@ import pytest
 
 
 REQUIRED = {
+    "tests/test_repo_archives.py::test_same_archive_and_repo_names_have_independent_verified_trees",
+    "tests/test_repo_archives.py::test_low_space_and_partial_download_do_not_consume_a_job",
+    "tests/test_repo_archives.py::test_resume_after_stop_retains_source_and_matches_the_index",
     "tests/test_binding_exact.py::test_old_training_path_agrees_on_all_parameters_without_advancing_weights_or_rng",
     "tests/test_binding_exact.py::test_saved_audit_covers_every_initialization_and_checkpoint_in_the_original_report",
     "tests/test_binding_forcing.py::test_forcing_future_is_invisible_at_every_layer_and_teacher_is_unchanged",
